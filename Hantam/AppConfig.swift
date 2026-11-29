@@ -18,7 +18,6 @@ class AppConfig {
     static let buildNumber: String = "1"
     
     // MARK: - Settings flow items
-    static let emailSupport = "leeo@kakao.com"
     static let privacyURL: URL = URL(string: "https://m1zz.github.io/PixelMe/privacy.html")!
     static let termsAndConditionsURL: URL = URL(string: "https://m1zz.github.io/PixelMe/terms.html")!
     static let yourAppURL: URL = URL(string: "https://apps.apple.com/app/id6449769987")!

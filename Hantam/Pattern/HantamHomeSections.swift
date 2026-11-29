@@ -224,7 +224,7 @@ struct HantamSettingsView: View {
                     } label: {
                         Label("Restore Purchases", systemImage: "arrow.clockwise")
                     }
-                } header: { Text("Hantam Plus · Pro") }
+                }
 
                 if let gift = subscription.gift {
                     GiftRows(gift: gift, isPro: subscription.ownedTier == .pro)
@@ -240,15 +240,6 @@ struct HantamSettingsView: View {
                         Label(LeeoRoadmapText.entry, systemImage: "map")
                     }
                 } header: { Text("Support") }
-
-                Section {
-                    Link(destination: URL(string: "mailto:\(AppConfig.emailSupport)")!) {
-                        Label("Contact via Email", systemImage: "envelope")
-                    }
-                    Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                        Label("Instagram DM (@lee25_ios)", systemImage: "message")
-                    }
-                } header: { Text("Contact") }
 
                 Section {
                     Text("Perler, Hama, Artkal and DMC are trademarks of their owners. Hantam is not affiliated with them.")

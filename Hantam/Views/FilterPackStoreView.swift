@@ -83,10 +83,6 @@ private struct StoreHeaderView: View {
                     )
                 )
 
-            Text("Filter Packs")
-                .font(.title2.bold())
-                .foregroundColor(.white)
-
             Text("Unique filter + palette combos for every style")
                 .font(.subheadline)
                 .foregroundColor(.gray)
