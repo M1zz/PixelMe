@@ -245,7 +245,6 @@ struct HantamSettingsView: View {
                     Text("Perler, Hama, Artkal and DMC are trademarks of their owners. Hantam is not affiliated with them.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 } header: { Text("About") }
             }
             .navigationTitle(Text("Settings"))

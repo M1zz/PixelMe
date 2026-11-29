@@ -584,7 +584,7 @@ struct ExportSheetView: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section("PNG 내보내기") {
+                Section {
                     Button {
                         exportPNG()
                     } label: {
@@ -614,7 +614,7 @@ struct ExportSheetView: View {
                     }
                 }
 
-                Section("Aseprite") {
+                Section {
                     Button {
                         exportAseprite()
                     } label: {

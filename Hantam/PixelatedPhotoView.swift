@@ -1095,10 +1095,6 @@ struct AdvancedSettingsView: View {
                 .font(.headline)
                 .foregroundColor(.white)
 
-            Text("Reduce the number of colors in the image")
-                .font(.caption)
-                .foregroundColor(.gray)
-
             ForEach(ColorReductionType.allCases) { reduction in
                 Button {
                     manager.colorReduction = reduction
@@ -2576,19 +2572,13 @@ struct PhotoPreviewView: View {
     }
 
     private var ppImagePreview: some View {
-        VStack(spacing: 16) {
-            Image(uiImage: selectedImage)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(maxWidth: min(UIScreen.main.bounds.width - 48, 340))
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.08), lineWidth: 1))
-                .shadow(color: .black.opacity(0.4), radius: 20, x: 0, y: 10)
-
-            Text("Choose how to transform your photo")
-                .font(.system(size: 14))
-                .foregroundColor(.white.opacity(0.4))
-        }
+        Image(uiImage: selectedImage)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(maxWidth: min(UIScreen.main.bounds.width - 48, 340))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.08), lineWidth: 1))
+            .shadow(color: .black.opacity(0.4), radius: 20, x: 0, y: 10)
     }
 
     private var PixelizeButton: some View {

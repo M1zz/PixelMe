@@ -328,15 +328,8 @@ struct PatternMakerView: View {
 
     private var backgroundSection: some View {
         section(title: "Background") {
-            Toggle(isOn: $removeBackground) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Remove background")
-                    Text("Keep only the subject and leave the rest empty.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .disabled(isRemovingBackground)
+            Toggle("Remove background", isOn: $removeBackground)
+                .disabled(isRemovingBackground)
         }
     }
 
