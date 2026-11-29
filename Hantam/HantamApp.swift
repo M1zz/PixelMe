@@ -34,7 +34,11 @@ struct HantamApp: App {
                     ReviewManager.shared.trackAppLaunch()
                 }
                 .onOpenURL { url in
-                    handleAsepriteFile(url)
+                    if url.scheme == "com.leeo.pixelme", url.host == "handoff" {
+                        handleHandoff(url)
+                    } else {
+                        handleAsepriteFile(url)
+                    }
                 }
                 // App Store 이벤트 링크(<번들 ID>://paywall)로 열리면 요금제를 띄운다 (LeeoKit).
                 .leeoPaywallLink { PaywallView(reason: .homeBanner).environmentObject(manager) }
@@ -59,6 +63,16 @@ struct HantamApp: App {
         #else
         CreatorContentView()
         #endif
+    }
+
+    /// 다른 앱이 넘긴 그림(`com.leeo.pixelme://handoff/paste`): 클립보드에 그림이 있을 때만
+    /// 그 그림으로 도안 만들기를 연다. 저장은 사용자가 "도안 만들기" 를 눌러야 한다.
+    @MainActor
+    private func handleHandoff(_ url: URL) {
+        guard url.path == "/paste", UIPasteboard.general.hasImages,
+              let image = UIPasteboard.general.image,
+              image.size.width >= 8, image.size.height >= 8 else { return }
+        PatternRouter.shared.photo = .init(image: image)
     }
 
     private func handleAsepriteFile(_ url: URL) {
