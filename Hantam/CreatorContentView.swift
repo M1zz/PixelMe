@@ -196,10 +196,6 @@ struct CreatorContentView: View {
                     HantamEvent.track("home_pattern_tapped")
                     showPatternMaker = true
                 }
-                // 펼친 화면에서 도안이 아직 없으면 세 걸음 안내는 결과 쪽 판에 선다.
-                if !(fold.isUnfolded && patternStore.patterns.isEmpty) {
-                    PatternStepsRow()
-                }
 
                 // ── 2) 내 도안 ── (펼친 화면에서는 띄우지 않고 결과 쪽 판에 연다)
                 MyPatternsSection {

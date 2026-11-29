@@ -15,8 +15,8 @@ struct PixelatedPhotoView: View {
     @State private var paywallReason: PaywallReason?
     @State private var showSNSShare: Bool = false
     @State private var selectedTab: Int = 0
-    @State private var showShareSheet: Bool = false
-    @State private var shareBeforeAfter: Bool = false
+    @State private var showShareOptions: Bool = false
+    @State private var shareImage: ShareImage?
     @State private var isGeneratingVideo: Bool = false
     @State private var generatedVideoURL: URL?
     @State private var showVideoShareSheet: Bool = false
@@ -78,41 +78,10 @@ struct PixelatedPhotoView: View {
                             // Advanced button
                             AdvancedSettingsButton
 
-                            // Before/After toggle
-                            if manager.selectedImage != nil && manager.pixelatedImage != nil {
-                                Toggle(isOn: $shareBeforeAfter) {
-                                    HStack {
-                                        Image(systemName: "rectangle.split.2x1")
-                                        Text("비포/애프터로 공유")
-                                            .font(.system(size: 15))
-                                    }
-                                    .foregroundColor(.white)
-                                }
-                                .padding()
-                                .background(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .fill(Color(AppConfig.toolBackgroundColor))
-                                )
-                                
-                                if shareBeforeAfter,
-                                   let original = manager.selectedImage,
-                                   let pixelated = manager.pixelatedImage,
-                                   let comparison = BeforeAfterImageGenerator.generate(original: original, pixelated: pixelated) {
-                                    Image(uiImage: comparison)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(maxHeight: 180)
-                                        .cornerRadius(12)
-                                }
-                            }
-
                             // Action buttons
                             VStack(spacing: 12) {
                                 OpenInPixelEditorButton
-                                CreateReelButton
-                                ShareToSNSButton
-                                BeforeAfterShareButton
-                                EditButton
+                                ShareButton
                                 DownloadButton
                             }
                             .padding(.top, 15)
@@ -150,14 +119,8 @@ struct PixelatedPhotoView: View {
         .sheet(item: $paywallReason) { reason in
             PaywallView(reason: reason)
         }
-        .sheet(isPresented: $showShareSheet) {
-            if let original = manager.selectedImage,
-               let pixelated = manager.pixelatedImage {
-                let shareImage: UIImage = shareBeforeAfter
-                    ? (BeforeAfterImageGenerator.generate(original: original, pixelated: pixelated) ?? pixelated)
-                    : pixelated
-                ShareSheet(items: [shareImage])
-            }
+        .sheet(item: $shareImage) { item in
+            ShareSheet(items: [item.image])
         }
     }
 
@@ -756,24 +719,10 @@ struct PixelatedPhotoView: View {
         }
     }
 
-    private var CreateReelButton: some View {
+    /// 내보내기는 이 단추 하나다. 누르면 무엇으로 내보낼지(사진 · 비포/애프터 · 영상 · SNS 크기) 고른다.
+    private var ShareButton: some View {
         Button {
-            guard let original = manager.selectedImage,
-                  let pixelated = manager.pixelatedImage else { return }
-
-            isGeneratingVideo = true
-            videoGenerationError = nil
-
-            BeforeAfterVideoGenerator.generate(original: original, pixelated: pixelated, format: .reels) { result in
-                isGeneratingVideo = false
-                switch result {
-                case .success(let url):
-                    generatedVideoURL = url
-                    showVideoShareSheet = true
-                case .failure(let error):
-                    videoGenerationError = error.localizedDescription
-                }
-            }
+            showShareOptions = true
         } label: {
             HStack {
                 if isGeneratingVideo {
@@ -781,26 +730,33 @@ struct PixelatedPhotoView: View {
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         .scaleEffect(0.8)
                 } else {
-                    Image(systemName: "video.fill")
+                    Image(systemName: "square.and.arrow.up")
                 }
-                Text(isGeneratingVideo ? "Creating Reel..." : "Create Reel / TikTok")
+                Text(isGeneratingVideo ? "Creating Reel..." : "Share")
             }
-            .font(.system(size: 15, weight: .bold))
+            .font(.system(size: 16, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
-            .frame(height: 48)
+            .frame(height: 50)
             .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.pink.opacity(0.7), Color.orange.opacity(0.7)],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.blue)
             )
         }
         .disabled(manager.pixelatedImage == nil || isGeneratingVideo)
+        .confirmationDialog("Share", isPresented: $showShareOptions) {
+            Button("Photo") {
+                guard let pixelated = manager.pixelatedImage else { return }
+                shareImage = ShareImage(image: pixelated)
+            }
+            // 비포/애프터 사진 · 영상은 원본 사진이 있을 때만 만들 수 있다.
+            if manager.selectedImage != nil {
+                Button("Share Before/After") { shareComparison() }
+                Button("Create Reel / TikTok") { createReel() }
+            }
+            Button("Share to SNS") { showSNSShare = true }
+            Button("Cancel", role: .cancel) {}
+        }
         .sheet(isPresented: $showVideoShareSheet) {
             if let videoURL = generatedVideoURL {
                 VideoShareSheet(videoURL: videoURL)
@@ -816,56 +772,30 @@ struct PixelatedPhotoView: View {
         }
     }
 
-    private var ShareToSNSButton: some View {
-        Button {
-            showSNSShare = true
-        } label: {
-            HStack {
-                Image(systemName: "square.and.arrow.up")
-                Text("Share to SNS")
-            }
-            .font(.system(size: 16, weight: .bold))
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.purple)
-            )
-        }
-        .disabled(manager.pixelatedImage == nil)
-        .accessibilityLabel("SNS 공유")
-        .accessibilityHint("SNS 사이즈 프리셋을 선택하고 공유합니다")
+    private func shareComparison() {
+        guard let original = manager.selectedImage,
+              let pixelated = manager.pixelatedImage else { return }
+        let comparison = BeforeAfterImageGenerator.generate(original: original, pixelated: pixelated)
+        shareImage = ShareImage(image: comparison ?? pixelated)
     }
 
-    private var BeforeAfterShareButton: some View {
-        Button {
-            guard let original = manager.selectedImage,
-                  let pixelated = manager.pixelatedImage else { return }
-            
-            let shareImage: UIImage
-            if shareBeforeAfter,
-               let comparison = BeforeAfterImageGenerator.generate(original: original, pixelated: pixelated) {
-                shareImage = comparison
-            } else {
-                shareImage = pixelated
+    private func createReel() {
+        guard let original = manager.selectedImage,
+              let pixelated = manager.pixelatedImage else { return }
+
+        isGeneratingVideo = true
+        videoGenerationError = nil
+
+        BeforeAfterVideoGenerator.generate(original: original, pixelated: pixelated, format: .reels) { result in
+            isGeneratingVideo = false
+            switch result {
+            case .success(let url):
+                generatedVideoURL = url
+                showVideoShareSheet = true
+            case .failure(let error):
+                videoGenerationError = error.localizedDescription
             }
-            showShareSheet = true
-        } label: {
-            HStack {
-                Image(systemName: shareBeforeAfter ? "rectangle.split.2x1" : "square.and.arrow.up")
-                Text(shareBeforeAfter ? "Share Before/After" : "Share")
-            }
-            .font(.system(size: 16, weight: .bold))
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.blue)
-            )
         }
-        .disabled(manager.pixelatedImage == nil)
     }
 
     private var DownloadButton: some View {
@@ -887,32 +817,6 @@ struct PixelatedPhotoView: View {
         }
         .accessibilityLabel("다운로드")
         .accessibilityHint("픽셀 아트를 사진 앨범에 저장합니다")
-    }
-
-    private var EditButton: some View {
-        Button {
-            // Extract pixel data from pixelated image
-            print("🎨 [PixelatedPhotoView] Extracting pixel data...")
-            manager.extractPixelDataFromImage()
-            // Signal to dismiss photo preview sheet
-            manager.shouldDismissPhotoPreview = true
-            // Close all modals and return to Pixel Creator
-            manager.fullScreenMode = nil
-        } label: {
-            HStack {
-                Image(systemName: "square.grid.3x3.fill.square")
-                Text("Use this Pixel")
-            }
-            .font(.system(size: 16, weight: .bold))
-            .foregroundColor(manager.pixelBoardSize == nil ? .gray : .white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(manager.pixelBoardSize == nil ? Color.gray.opacity(0.5) : Color.blue)
-            )
-        }
-        .disabled(manager.pixelBoardSize == nil)
     }
 
     // MARK: - Open in Pixel Editor
@@ -945,6 +849,12 @@ struct PixelatedPhotoView: View {
             }
         }
     }
+}
+
+/// 공유 시트에 넘길 그림 한 장
+private struct ShareImage: Identifiable {
+    let id = UUID()
+    let image: UIImage
 }
 
 // MARK: - Tab Button Component
