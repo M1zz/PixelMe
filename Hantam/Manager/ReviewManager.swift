@@ -41,7 +41,7 @@ class ReviewManager {
 
     /// 의미 있는 사용자 액션 완료 시 호출
     /// - 이미지 변환 완료, 내보내기/저장, 공유 등 만족 순간에 호출
-    func trackCompletedAction() {
+    @MainActor func trackCompletedAction() {
         let count = UserDefaults.standard.integer(forKey: completedActionsKey) + 1
         UserDefaults.standard.set(count, forKey: completedActionsKey)
         requestReviewIfAppropriate()
@@ -50,7 +50,7 @@ class ReviewManager {
     // MARK: - Review Request Logic
 
     /// 조건을 만족하면 리뷰 요청
-    private func requestReviewIfAppropriate() {
+    @MainActor private func requestReviewIfAppropriate() {
         let completedActions = UserDefaults.standard.integer(forKey: completedActionsKey)
         let requestCount = UserDefaults.standard.integer(forKey: reviewRequestCountKey)
         let appLaunches = UserDefaults.standard.integer(forKey: appLaunchCountKey)
@@ -74,13 +74,13 @@ class ReviewManager {
         requestReview()
     }
 
-    private func requestReview() {
+    @MainActor private func requestReview() {
         guard let scene = UIApplication.shared.connectedScenes
             .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else {
             return
         }
 
-        SKStoreReviewController.requestReview(in: scene)
+        AppStore.requestReview(in: scene)
 
         // 요청 기록 업데이트
         UserDefaults.standard.set(Date(), forKey: lastReviewRequestKey)

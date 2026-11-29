@@ -2538,7 +2538,7 @@ struct PhotoPreviewView: View {
                 .environmentObject(manager)
             }
         }
-        .onChange(of: manager.fullScreenMode) { newValue in
+        .onChange(of: manager.fullScreenMode) { _, newValue in
             if newValue == .applyFilter {
                 presentationMode.wrappedValue.dismiss()
             }
