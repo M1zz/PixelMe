@@ -27,7 +27,7 @@ Photo to Fuse Bead Pattern
 
 ### 키워드
 
-maker,tapestry,alpha,beads,sprite,8bit,keychain,kandi,pegboard,mosaic,pixel art,diy,melty,pet,craft
+maker,tapestry,alpha,kids,sprite,8bit,keychain,kandi,pegboard,mosaic,pixel art,diy,melty,pet,craft
 
 ### 프로모션 텍스트
 
@@ -93,7 +93,7 @@ https://m1zz.github.io/PixelMe/ko/
 
 ### 키워드
 
-구슬공예,손공예,수예,픽셀도안,색번호,비즈공예,비즈도안,도트도안,십자수패턴,퍼즐비즈,비즈아트,보석십자수,크로스스티치,만들기,키링만들기,액자,DIY,반려동물
+구슬공예,손공예,수예,픽셀도안,색번호,비즈공예,도트도안,십자수패턴,퍼즐비즈,비즈아트,보석십자수,크로스스티치,만들기,키링만들기,액자,DIY,반려동물,도트아트,자수,픽셀아트,뜨개
 
 ### 프로모션 텍스트
 
@@ -291,7 +291,7 @@ Hantam：拼豆与十字绣图纸
 
 ### 키워드
 
-钥匙扣,布艺,材料包,照片转像素,串珠,手工diy,像素画生成,拼豆图,图纸生成,拼豆图纸生成,像素头像,刺绣,8bit,手工,网格,编织,手作,针线,色号,宠物,DIY,马赛克,亲子,毛线,动漫
+钥匙扣,布艺,材料包,照片转像素,串珠,手工diy,拼豆图,像素头像,刺绣,8bit,手工,网格,编织,手作,针线,色号,宠物,DIY,马赛克,亲子,毛线,动漫,像素艺术,珠子,点阵图,儿童手工
 
 ### 프로모션 텍스트
 
@@ -357,7 +357,7 @@ Hantam：拼豆與十字繡圖紙
 
 ### 키워드
 
-拼豆,燙珠,十字繡,刺繡,像素,像素畫,手作,圖紙,鑰匙圈,寵物,照片,馬賽克,色號,DIY,8bit,親子,兒童,列印,編織,吊飾,禮物,頭像,卡通,動漫,針線,布藝,網格,圖案,材料包,毛線
+燙珠,刺繡,手作,鑰匙圈,寵物,馬賽克,色號,DIY,8bit,親子,兒童,列印,編織,吊飾,禮物,頭像,卡通,動漫,針線,布藝,網格,圖案,材料包,毛線,珠子,手工,像素頭像,點陣,手工藝,繡花
 
 ### 프로모션 텍스트
 
@@ -555,7 +555,7 @@ Aus Fotos: Perlen & Kreuzstich
 
 ### 키워드
 
-Pixelart,Sticken,Basteln,Schlüsselanhänger,Haustier,Porträt,Mosaik,DIY,8bit,Kinder,Steckperlen
+Pixelart,Sticken,Basteln,Schlüsselanhänger,Haustier,Porträt,Mosaik,DIY,8bit,Kinder,Steckperlen,Hobby
 
 ### 프로모션 텍스트
 
@@ -621,7 +621,7 @@ Photo en grille point de croix
 
 ### 키워드
 
-pixel art,broderie,loisirs créatifs,porte-clés,animal,portrait,mosaïque,DIY,8bit,enfant,perles
+pixel art,broderie,loisirs créatifs,porte-clés,animal,portrait,mosaïque,DIY,8bit,enfant,canevas,déco
 
 ### 프로모션 텍스트
 
@@ -687,7 +687,7 @@ Da foto a schema punto croce
 
 ### 키워드
 
-pixel art,ricamo,perline da stirare,hobby creativi,portachiavi,animale,ritratto,mosaico,fai da te
+pixel art,ricamo,stirare,hobby creativi,portachiavi,animale,ritratto,mosaico,fai da te,bambini,8bit
 
 ### 프로모션 텍스트
 
@@ -753,7 +753,7 @@ Sua foto em ponto cruz
 
 ### 키워드
 
-pixel art,bordado,miçanga de passar,artesanato,chaveiro,pet,retrato,mosaico,DIY,8bit,criança
+pixel art,bordado,artesanato,chaveiro,pet,retrato,mosaico,DIY,8bit,criança,contas,crochê,presente
 
 ### 프로모션 텍스트
 
@@ -819,7 +819,7 @@ Hantam: แพตเทิร์นลูกปัด
 
 ### 키워드
 
-พิกเซลอาร์ต,ลูกปัดรีด,งานฝีมือ,พิกเซล,พวงกุญแจ,สัตว์เลี้ยง,ภาพเหมือน,โมเสก,DIY,8bit,งานปัก
+พิกเซลอาร์ต,ลูกปัดรีด,งานฝีมือ,พิกเซล,พวงกุญแจ,สัตว์เลี้ยง,ภาพเหมือน,โมเสก,DIY,8bit,งานปัก,ปักผ้า
 
 ### 프로모션 텍스트
 
@@ -885,7 +885,7 @@ Biến ảnh thành pixel art
 
 ### 키워드
 
-thêu chữ thập,hạt nhựa,thủ công,móc khóa,thú cưng,chân dung,mosaic,DIY,8bit,trẻ em,in,kết cườm,tranh
+chữ thập,thủ công,móc khóa,thú cưng,chân dung,mosaic,DIY,8bit,trẻ em,in,kết cườm,tranh,quà tặng
 
 ### 프로모션 텍스트
 
@@ -951,7 +951,7 @@ Z fotky křížkový steh
 
 ### 키워드
 
-pixel art,žehlicí korálky,výšivka,tvoření,klíčenka,mazlíček,portrét,mozaika,DIY,8bit,děti,tisk
+pixel art,žehlicí korálky,výšivka,tvoření,klíčenka,mazlíček,portrét,mozaika,DIY,8bit,děti,tisk,hobby
 
 ### 프로모션 텍스트
 
@@ -1083,7 +1083,7 @@ Hantam: σχέδια με χάντρες
 
 ### 키워드
 
-pixel art,κέντημα,χάντρες σιδερώματος,χειροτεχνία,πίξελ,μπρελόκ,κατοικίδιο,πορτρέτο,μωσαϊκό,DIY
+pixel art,κέντημα,παιδιά,χειροτεχνία,πίξελ,μπρελόκ,κατοικίδιο,πορτρέτο,μωσαϊκό,DIY,8bit,δώρο,πλέξιμο
 
 ### 프로모션 텍스트
 
@@ -1413,7 +1413,7 @@ Zdjęcie na haft krzyżykowy
 
 ### 키워드
 
-pixel art,koraliki do prasowania,rękodzieło,brelok,zwierzak,portret,mozaika,DIY,8bit,dzieci
+pixel art,koraliki do prasowania,rękodzieło,brelok,zwierzak,portret,mozaika,DIY,8bit,dzieci,hobby
 
 ### 프로모션 텍스트
 
@@ -1545,7 +1545,7 @@ Fotoğrafını kanaviçeye çevir
 
 ### 키워드
 
-piksel sanat,ütülenebilir boncuk,nakış,el işi,anahtarlık,evcil hayvan,portre,mozaik,DIY,8bit,çocuk
+piksel sanat,ütülenebilir,nakış,el işi,anahtarlık,evcil hayvan,portre,mozaik,DIY,8bit,çocuk,hobi
 
 ### 프로모션 텍스트
 
