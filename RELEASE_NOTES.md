@@ -3,6 +3,183 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내. 언어마다 항목 수와 순서를 맞춘다.
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+다른 앱에서 보낸 그림으로 도안을 바로 만들어요
+겹치던 안내를 줄여 화면이 더 깔끔해요
+의견 보내는 창이 더 쓰기 쉬워졌어요
+작은 문제를 고쳐 더 안정적이에요
+
+### App Store (en-US)
+
+Make a pattern from another app's image
+Cleaner screens with less repeated text
+Sending feedback is now simpler
+Small fixes for a smoother app
+
+### App Store (Japanese)
+
+ほかのアプリから届いた画像で図案を作れます
+重複していた案内を減らし、画面がすっきりしました
+ご意見を送る画面が使いやすくなりました
+細かな不具合を直し、より安定しました
+
+### App Store (en-GB)
+
+Make a pattern from another app's image
+Cleaner screens with less repeated text
+Sending feedback is now simpler
+Small fixes for a smoother app
+
+### App Store (zh-Hans)
+
+可用其他 App 传来的图片直接制作图纸
+减少了重复的提示，界面更清爽
+反馈窗口更好用了
+修复了一些小问题，运行更稳定
+
+### App Store (zh-Hant)
+
+可用其他 App 傳來的圖片直接製作圖紙
+減少重複的提示，畫面更清爽
+意見回饋視窗更好用了
+修正了一些小問題，運作更穩定
+
+### App Store (Russian)
+
+Схемы из картинок других приложений
+Экраны стали чище, без повторов
+Отправлять отзывы стало проще
+Мелкие исправления, работа стабильнее
+
+### App Store (es-ES)
+
+Crea patrones con imágenes de otras apps
+Pantallas más limpias, sin repeticiones
+Enviar comentarios ahora es más fácil
+Pequeñas correcciones y más estabilidad
+
+### App Store (de-DE)
+
+Vorlagen aus Bildern anderer Apps machen
+Aufgeräumtere Ansichten ohne Doppelungen
+Feedback senden ist jetzt einfacher
+Kleine Fehler behoben, stabiler
+
+### App Store (fr-FR)
+
+Créez un modèle depuis une autre app
+Des écrans plus clairs, sans répétitions
+Envoyer un avis est plus simple
+Petites corrections, plus de stabilité
+
+### App Store (Italian)
+
+Crea schemi con immagini da altre app
+Schermate più pulite, senza ripetizioni
+Inviare un feedback è più semplice
+Piccole correzioni, più stabilità
+
+### App Store (pt-BR)
+
+Crie padrões com imagens de outros apps
+Telas mais limpas, sem textos repetidos
+Enviar feedback ficou mais simples
+Pequenas correções e mais estabilidade
+
+### App Store (Thai)
+
+สร้างแพทเทิร์นจากรูปที่ส่งมาจากแอปอื่น
+หน้าจอสะอาดตาขึ้น ไม่มีข้อความซ้ำ
+ส่งความคิดเห็นได้ง่ายขึ้น
+แก้ไขจุดเล็ก ๆ ให้เสถียรขึ้น
+
+### App Store (Vietnamese)
+
+Tạo mẫu từ ảnh gửi từ ứng dụng khác
+Màn hình gọn hơn, bớt nội dung lặp lại
+Gửi góp ý giờ đơn giản hơn
+Sửa lỗi nhỏ, hoạt động ổn định hơn
+
+### App Store (Czech)
+
+Vzory z obrázků z jiných aplikací
+Přehlednější obrazovky bez opakování
+Odeslání zpětné vazby je jednodušší
+Drobné opravy a vyšší stabilita
+
+### App Store (Danish)
+
+Lav mønstre af billeder fra andre apps
+Renere skærme uden gentagelser
+Det er blevet nemmere at sende feedback
+Små rettelser og bedre stabilitet
+
+### App Store (Greek)
+
+Σχέδια από εικόνες άλλων εφαρμογών
+Πιο καθαρές οθόνες χωρίς επαναλήψεις
+Η αποστολή σχολίων έγινε πιο απλή
+Μικρές διορθώσεις, πιο σταθερή χρήση
+
+### App Store (Finnish)
+
+Tee kaavioita muiden appien kuvista
+Selkeämmät näkymät ilman toistoa
+Palautteen lähettäminen on helpompaa
+Pieniä korjauksia, vakaampi toiminta
+
+### App Store (Indonesian)
+
+Buat pola dari gambar app lain
+Layar lebih rapi tanpa teks berulang
+Mengirim masukan kini lebih mudah
+Perbaikan kecil, lebih stabil
+
+### App Store (Norwegian)
+
+Lag mønstre av bilder fra andre apper
+Ryddigere skjermer uten gjentakelser
+Det er enklere å sende tilbakemelding
+Små rettelser og bedre stabilitet
+
+### App Store (nl-NL)
+
+Patronen van beelden uit andere apps
+Rustigere schermen zonder herhaling
+Feedback sturen is nu eenvoudiger
+Kleine verbeteringen, stabieler
+
+### App Store (Polish)
+
+Wzory z obrazów z innych aplikacji
+Czytelniejsze ekrany bez powtórzeń
+Wysyłanie opinii jest teraz prostsze
+Drobne poprawki i większa stabilność
+
+### App Store (Swedish)
+
+Gör mönster av bilder från andra appar
+Renare vyer utan upprepningar
+Det är enklare att skicka feedback
+Små rättningar och bättre stabilitet
+
+### App Store (Turkish)
+
+Başka uygulamadan gelen görselle desen
+Tekrarsız, daha sade ekranlar
+Geri bildirim göndermek artık daha kolay
+Küçük düzeltmelerle daha kararlı
+
+### App Store (Arabic)
+
+اصنع نقشة من صورة مرسلة من تطبيق آخر
+شاشات أوضح بلا نصوص مكررة
+إرسال ملاحظاتك صار أسهل
+إصلاحات صغيرة وأداء أكثر ثباتًا
+
 ## 2.1.8
 
 ### 앱스토어 (한국어)
