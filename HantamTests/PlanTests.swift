@@ -45,6 +45,8 @@ final class PlanTests: XCTestCase {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Hantam/Hantam.storekit")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path),
+                          "실기기에서는 레포의 원본 파일을 읽을 수 없다 — 시뮬레이터 · 맥에서 본다")
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let products = json["products"] as? [[String: Any]] ?? []
         let groups = json["subscriptionGroups"] as? [[String: Any]] ?? []
