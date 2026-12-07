@@ -9,17 +9,13 @@ import SwiftUI
 import StoreKit
 import LeeoKit
 
-/// 로고 · 이름 · 설정 버튼.
+/// 로고 · 설정 버튼. 앱 이름은 적지 않는다.
 struct HantamHomeHeader: View {
     let onSettings: () -> Void
 
     var body: some View {
         HStack(spacing: 10) {
             BeadHeartMark(size: 34)
-            Text("Hantam")
-                .font(.title.weight(.heavy))
-                .foregroundStyle(Color.hantamInk)
-                .accessibilityAddTraits(.isHeader)
             Spacer()
             Button(action: onSettings) {
                 Image(systemName: "gearshape.fill")
