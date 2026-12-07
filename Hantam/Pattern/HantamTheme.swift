@@ -9,37 +9,29 @@ import SwiftUI
 import UIKit
 
 extension Color {
-    /// 빨간 실 — 주 버튼 · 강조.
-    static let hantamAccent = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 1.00, green: 0.45, blue: 0.40, alpha: 1)
-        : UIColor(red: 0.80, green: 0.24, blue: 0.21, alpha: 1) })
+    // 실 색 — Assets.xcassets 의 colorset(기본 · 고대비 · 어두운 화면 · 둘 다).
+    // 글자 색은 바탕 대비 4.5:1, 고대비에서는 7:1 이상.
 
-    /// 흰 글자를 얹는 빨간 바탕(주 버튼 · 큰 카드). 어두운 화면에서도 같은 색이라 흰 글자 대비 4.5:1 을 지킨다.
-    static let hantamAccentFill = Color(red: 0.80, green: 0.24, blue: 0.21)
+    /// 홍실 — 주 강조 글자 · 아이콘.
+    static let hantamAccent = Color("ThreadRed")
 
-    /// 겨자색 — 뱃지 · 보조 강조.
-    static let hantamMustard = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.98, green: 0.78, blue: 0.35, alpha: 1)
-        : UIColor(red: 0.86, green: 0.62, blue: 0.13, alpha: 1) })
+    /// 홍실 천 — 흰 글자를 얹는 빨간 바탕(주 버튼 · 큰 카드).
+    static let hantamAccentFill = Color("ThreadRedFill")
 
-    /// 청록 실 — 세 번째 색.
-    static let hantamTeal = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.36, green: 0.78, blue: 0.72, alpha: 1)
-        : UIColor(red: 0.10, green: 0.48, blue: 0.44, alpha: 1) })
+    /// 겨자실 — 뱃지 바탕(검은 글자) · 보조 강조.
+    static let hantamMustard = Color("ThreadMustard")
+
+    /// 청록실 — 단계 번호 · '사용 중' 표시.
+    static let hantamTeal = Color("ThreadTeal")
 
     /// 면천 바탕.
-    static let hantamBackground = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.10, green: 0.09, blue: 0.08, alpha: 1)
-        : UIColor(red: 0.98, green: 0.96, blue: 0.93, alpha: 1) })
+    static let hantamBackground = Color("Linen")
 
     /// 카드.
-    static let hantamCard = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.17, green: 0.15, blue: 0.14, alpha: 1)
-        : UIColor.white })
+    static let hantamCard = Color("LinenCard")
 
-    static let hantamInk = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(white: 0.95, alpha: 1)
-        : UIColor(red: 0.17, green: 0.13, blue: 0.11, alpha: 1) })
+    /// 먹실 — 본문 글자.
+    static let hantamInk = Color("InkThread")
 }
 
 /// 앱 고유 이벤트 이름. 허브는 이름만 받으므로 갈래는 이름 안에 `.` 으로 붙인다.
