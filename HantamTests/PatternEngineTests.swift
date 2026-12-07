@@ -121,3 +121,13 @@ final class PatternEngineTests: XCTestCase {
         XCTAssertEqual(back, p)
     }
 }
+
+/// 단축어 "인쇄용 PDF 만들기" 와 화면 내보내기가 함께 쓰는 파일 이름 — 파일 이름에 못 쓰는 글자는 '-' 로.
+final class PatternFileNameTests: XCTestCase {
+    @MainActor
+    func testUnsafeCharactersBecomeDashesAndEmptyFallsBack() {
+        XCTAssertEqual(PatternLibrary.fileName("버섯/별:하트?"), "버섯-별-하트-")
+        XCTAssertEqual(PatternLibrary.fileName("Mushroom"), "Mushroom")
+        XCTAssertEqual(PatternLibrary.fileName(""), "Hantam")
+    }
+}

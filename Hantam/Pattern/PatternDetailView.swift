@@ -549,11 +549,7 @@ struct PatternDetailView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { copiedList = false }
     }
 
-    private func safeFileName(_ s: String) -> String {
-        let bad = CharacterSet(charactersIn: "/\\?%*|\"<>:")
-        let cleaned = s.components(separatedBy: bad).joined(separator: "-")
-        return cleaned.isEmpty ? "Hantam" : cleaned
-    }
+    private func safeFileName(_ s: String) -> String { PatternLibrary.fileName(s) }
 }
 
 // MARK: - 색 바꾸기
