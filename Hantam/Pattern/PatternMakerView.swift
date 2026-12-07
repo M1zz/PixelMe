@@ -32,6 +32,8 @@ struct PatternMakerView: View {
     private let startWithPicker: Bool
     private let initialImage: UIImage?
     @State private var showPicker = false
+    /// 새 짜임(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인 미리 써 보기). 꺼져 있으면 지금 화면 그대로다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     init(startWithPicker: Bool = true, initialImage: UIImage? = nil) {
         self.startWithPicker = startWithPicker
@@ -55,9 +57,24 @@ struct PatternMakerView: View {
     private var chooseSide: some View {
         NavigationStack {
             ZStack {
-                Color.hantamBackground.ignoresSafeArea()
+                (newDesign ? Color(.systemGroupedBackground) : Color.hantamBackground).ignoresSafeArea()
                 if original == nil {
                     emptyState
+                } else if newDesign {
+                    // 새 짜임: 시스템 양식. 설명 글은 빼고 고를 것만 남긴다.
+                    Form {
+                        if !fold.isUnfolded {
+                            Section { previewCard }
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets())
+                        }
+                        materialSection
+                        sizeSection
+                        colorSection
+                        if settings.material.kind == .thread { fabricSection }
+                        backgroundSection
+                    }
+                    .safeAreaInset(edge: .bottom) { createButton }
                 } else {
                     ScrollView {
                         VStack(spacing: 18) {
@@ -169,7 +186,7 @@ struct PatternMakerView: View {
 
     private var previewImageBox: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 16).fill(Color.hantamCard)
+            RoundedRectangle(cornerRadius: 16).fill(newDesign ? Color.clear : Color.hantamCard)
             if let previewImage {
                 Image(uiImage: previewImage)
                     .resizable()
@@ -211,9 +228,11 @@ struct PatternMakerView: View {
                     settings.maxColors = m.defaultMaxColors
                     HantamEvent.track("pattern_material.\(m.rawValue)")
                 }
-                Text(settings.material.kindName)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                if !newDesign {
+                    Text(settings.material.kindName)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
     }
@@ -222,7 +241,29 @@ struct PatternMakerView: View {
 
     private var sizeSection: some View {
         let m = settings.material
-        return section(title: "Size") {
+        return section(title: "Size", showsTitle: !newDesign) {
+            if newDesign {
+                // 빠른 선택지는 시스템 메뉴 한 줄로. 잠긴 크기를 고르면 그 자리에서 요금제를 연다.
+                Picker(selection: Binding(
+                    get: { settings.longestSide },
+                    set: { side in
+                        if !bigAllowed && side > m.freeMaxSide { paywallReason = .patternSize } else { settings.longestSide = side }
+                    }
+                )) {
+                    ForEach(Array(Set(m.sizePresets + [settings.longestSide])).sorted(), id: \.self) { side in
+                        if !bigAllowed && side > m.freeMaxSide {
+                            Label { sizeName(side) } icon: { Image(systemName: "lock") }.tag(side)
+                        } else {
+                            sizeName(side).tag(side)
+                        }
+                    }
+                } label: {
+                    Text("Size")
+                }
+                Stepper(value: $settings.longestSide, in: m.minSide...(bigAllowed ? m.proMaxSide : m.freeMaxSide)) {
+                    Text("Longest side: \(settings.longestSide)")
+                }
+            } else {
             VStack(alignment: .leading, spacing: 12) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -262,7 +303,18 @@ struct PatternMakerView: View {
                     }
                 }
             }
+            }
         }
+    }
+
+    /// 크기 한 줄의 이름 — 칸 수와 보드 장수(비즈) 또는 완성 길이(십자수).
+    private func sizeName(_ side: Int) -> Text {
+        if let b = settings.material.boardSize {
+            let n = (side + b - 1) / b
+            return Text(verbatim: "\(side) · ") + Text("\(n * n) boards")
+        }
+        let cm = Double(side) / (Double(settings.fabricCount) / 2.54)
+        return Text(verbatim: "\(side) · " + String(format: "%.0f cm", cm))
     }
 
     private func sizeChip(side: Int, locked: Bool, selected: Bool) -> some View {
@@ -308,9 +360,11 @@ struct PatternMakerView: View {
                     Text("Colors")
                 }
                 .accessibilityValue(Text("Up to \(settings.maxColors) colors"))
-                Text("Fewer colors means fewer bags of beads to buy.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                if !newDesign {
+                    Text("Fewer colors means fewer bags of beads to buy.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
     }
@@ -348,10 +402,16 @@ struct PatternMakerView: View {
         .disabled(preview == nil || isWorking)
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
-        .background(Color.hantamBackground.opacity(0.95))
+        .background((newDesign ? Color(.systemGroupedBackground) : Color.hantamBackground).opacity(0.95))
     }
 
-    private func section<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    @ViewBuilder
+    private func section<Content: View>(title: LocalizedStringKey, showsTitle: Bool = true,
+                                        @ViewBuilder content: () -> Content) -> some View {
+        if newDesign {
+            // 줄 이름이 곧 제목인 묶음(크기)은 제목을 한 번만 쓴다.
+            Section { content() } header: { if showsTitle { Text(title) } }
+        } else {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
@@ -362,6 +422,7 @@ struct PatternMakerView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 16))
+        }
     }
 
     // MARK: - 동작

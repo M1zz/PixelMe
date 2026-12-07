@@ -31,6 +31,8 @@ struct CreatorContentView: View {
     @ObservedObject private var patternStore = PatternStore.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.foldLayout) private var fold
+    /// 새 짜임(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인 미리 써 보기). 꺼져 있으면 지금 화면 그대로다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     // MARK: - Main rendering function
     var body: some View {
@@ -99,9 +101,25 @@ struct CreatorContentView: View {
         // 아이폰 듀오를 펴면 고르는 쪽(가로면 왼쪽, 세로면 아래)에 홈, 결과 쪽에 내 도안이 선다.
         // 접혀 있거나 보통 아이폰이면 지금 화면 그대로다 (LeeoKit Fold).
         FoldSplitView {
-            ZStack {
-                Color.hantamBackground.ignoresSafeArea()
-                HomeScreenView
+            if newDesign {
+                // 새 짜임: 내 도안 목록 하나. 픽셀 아트 도구와 설정은 더 보기 메뉴에 있다 (→ PatternIndexHome.swift).
+                PatternIndexHome(
+                    onNew: {
+                        HantamEvent.track("home_pattern_tapped")
+                        showPatternMaker = true
+                    },
+                    onOpen: { if fold.isUnfolded { paneSelection = $0.id } else { openedPattern = $0 } },
+                    onSettings: { showHantamSettings = true },
+                    onPixelate: { viewModel.showPhotoPicker = true },
+                    onFollowAlong: { viewModel.showSampleGallery = true },
+                    onFreeDrawing: { showNewCanvasSheet = true },
+                    onImport: { showHomeAsepriteImporter = true }
+                )
+            } else {
+                ZStack {
+                    Color.hantamBackground.ignoresSafeArea()
+                    HomeScreenView
+                }
             }
         } result: {
             homeResultPane

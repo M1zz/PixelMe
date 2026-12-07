@@ -17,6 +17,9 @@ import LeeoKit
 
 extension HantamSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 화면 짜임 — 켠 사람에게만 보인다(기본 꺼짐). 모두에게 낼 때 `.shipped` 로 옮기고 옛 화면을 지운다.
+        .newDesign(),
+
         // MARK: 만들고 있어요
         .init(id: "gift", status: .building,
               title: NSLocalizedString("Gift Pro", comment: "Roadmap item: gift Pro"),

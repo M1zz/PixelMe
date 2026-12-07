@@ -33,6 +33,8 @@ struct PatternDetailView: View {
     private let justCreated: Bool
     /// 띄운 화면이 아니라 홈 옆 판에 서 있는가(아이폰 듀오를 폈을 때). 그러면 닫을 것이 없다.
     private let isPane: Bool
+    /// 새 짜임(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인 미리 써 보기). 꺼져 있으면 지금 화면 그대로다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     init(pattern: BeadPattern, initialStyle: PatternDisplayStyle = .preview, initialZoom: CGFloat = 1,
          justCreated: Bool = false, isPane: Bool = false) {
@@ -76,6 +78,10 @@ struct PatternDetailView: View {
 
     private var chooseSide: some View {
         NavigationStack {
+            Group {
+            if newDesign {
+                sheetBody
+            } else {
             ZStack {
                 Color.hantamBackground.ignoresSafeArea()
                 ScrollView {
@@ -98,6 +104,8 @@ struct PatternDetailView: View {
                     .padding(16)
                 }
             }
+            }
+            }
             .navigationTitle(pattern.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -105,6 +113,18 @@ struct PatternDetailView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: {
                             Label("Done", systemImage: "checkmark")
+                        }
+                    }
+                }
+                if newDesign {
+                    // 새 짜임: 가장 큰 일(인쇄용 도안) 하나만 아래 막대에. 나머지 내보내기는 더 보기 메뉴에 있다.
+                    ToolbarItem(placement: .bottomBar) {
+                        Button { exportPDF() } label: {
+                            // 아래 막대는 Label 의 글자를 숨긴다. 글자가 보여야 무엇을 내보내는지 안다.
+                            HStack(spacing: 6) {
+                                Image(systemName: canPrint ? "printer" : "lock").accessibilityHidden(true)
+                                Text("Printable pattern (PDF)")
+                            }
                         }
                     }
                 }
@@ -124,6 +144,15 @@ struct PatternDetailView: View {
                         }
                     }
                     Menu {
+                        if newDesign {
+                            Button { shareImage() } label: {
+                                Label("Share image", systemImage: "square.and.arrow.up")
+                            }
+                            Button { copyShoppingList() } label: {
+                                Label("Copy shopping list", systemImage: "cart")
+                            }
+                            Divider()
+                        }
                         Button { titleDraft = pattern.title; showRename = true } label: {
                             Label("Rename", systemImage: "pencil")
                         }
@@ -189,8 +218,10 @@ struct PatternDetailView: View {
             .padding(8)
         }
         .frame(height: fit == nil ? min(max(h + 16, 220), 460) : nil)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(isEditing ? Color.hantamAccent : Color.clear, lineWidth: 2))
+        // 새 짜임에서는 종이 한 장처럼 모서리가 반듯하다.
+        .background(Color.white, in: RoundedRectangle(cornerRadius: newDesign ? 0 : 16))
+        .overlay(RoundedRectangle(cornerRadius: newDesign ? 0 : 16)
+            .stroke(isEditing ? Color.hantamAccent : (newDesign ? Color(.separator) : Color.clear), lineWidth: isEditing ? 2 : 1))
         .gesture(
             MagnificationGesture()
                 .onChanged { v in zoom = min(6, max(0.5, baseZoom * v)) }
@@ -220,9 +251,11 @@ struct PatternDetailView: View {
     private var brushPalette: some View {
         let symbols = pattern.symbols
         return VStack(alignment: .leading, spacing: 8) {
-            Text("Tap a square to change it")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            if !newDesign {
+                Text("Tap a square to change it")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     Button { brush = -1 } label: {
@@ -356,34 +389,7 @@ struct PatternDetailView: View {
             }
             .padding(.bottom, 8)
             ForEach(pattern.colorUsage, id: \.index) { u in
-                Button { replacing = ReplaceTarget(index: u.index) } label: {
-                    HStack(spacing: 12) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 6).fill(u.color.color)
-                                .frame(width: 34, height: 34)
-                                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.black.opacity(0.1)))
-                            Text(symbols[u.index] ?? "")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(u.color.isLight ? Color.black : Color.white)
-                        }
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(u.color.code).font(.subheadline.weight(.semibold))
-                            Text(u.color.name).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Text("\(u.count)")
-                            .font(.subheadline.monospacedDigit().weight(.semibold))
-                        Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.tertiary)
-                            .accessibilityHidden(true)
-                    }
-                    .foregroundStyle(Color.hantamInk)
-                    .padding(.vertical, 7)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-                .accessibilityHint(Text("Swap this color for another"))
-                .accessibilityInputLabels([Text(u.color.code), Text(u.color.name)])
+                colorRow(u, symbol: symbols[u.index])
                 Divider()
             }
             Text("Perler, Hama, Artkal and DMC are trademarks of their owners. Colors on screen may differ slightly from the real thing.")
@@ -393,6 +399,82 @@ struct PatternDetailView: View {
         }
         .padding(14)
         .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    /// 색 한 줄 — 기호, 색 번호, 이름, 개수. 누르면 그 색을 통째로 바꾼다.
+    private func colorRow(_ u: (index: Int, color: PatternColor, count: Int), symbol: String?) -> some View {
+        Button { replacing = ReplaceTarget(index: u.index) } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 6).fill(u.color.color)
+                        .frame(width: 34, height: 34)
+                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.black.opacity(0.1)))
+                    Text(symbol ?? "")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(u.color.isLight ? Color.black : Color.white)
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(u.color.code).font(.subheadline.weight(.semibold))
+                    Text(u.color.name).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Text("\(u.count)")
+                    .font(.subheadline.monospacedDigit().weight(.semibold))
+                Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.hantamInk)
+            .padding(.vertical, 7)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Swap this color for another"))
+        .accessibilityInputLabels([Text(u.color.code), Text(u.color.name)])
+    }
+
+    // MARK: - 새 짜임 (도안 종이)
+
+    /// 도안 종이 한 장의 순서 그대로 — 위에 모눈 도안, 아래에 색 번호 표.
+    /// 내보내기는 화면에서 빠져 아래 막대(인쇄용 도안)와 더 보기 메뉴(이미지 · 구매 목록)로 갔다.
+    private var sheetBody: some View {
+        let symbols = pattern.symbols
+        return List {
+            if !isSaved {
+                Button { paywallReason = .patternSaveLimit } label: {
+                    Label("This pattern isn’t saved", systemImage: "tray")
+                }
+            }
+            Section {
+                // 펼친 화면에서는 결과 쪽 판에 크게 서므로 여기서는 그리지 않는다.
+                if !fold.isUnfolded {
+                    chart()
+                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 4, trailing: 16))
+                        .listRowSeparator(.hidden)
+                }
+                stylePicker
+                    .listRowSeparator(.hidden)
+                if isEditing {
+                    brushPalette
+                        .listRowSeparator(.hidden)
+                }
+                Text(PatternRenderer.infoLines(for: pattern).joined(separator: " · "))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                if justCreated, subscription.ownedTier == .pro, let tipJar = subscription.tipJar {
+                    LeeoTipAskSlot<HantamSpec>(tipJar: tipJar, reached: HantamTipMoments.reachedNow)
+                        .listRowSeparator(.hidden)
+                }
+            }
+            Section {
+                ForEach(pattern.colorUsage, id: \.index) { u in
+                    colorRow(u, symbol: symbols[u.index])
+                }
+            } header: {
+                Text("Colors you need")
+            }
+        }
+        .listStyle(.plain)
     }
 
     // MARK: - 동작
