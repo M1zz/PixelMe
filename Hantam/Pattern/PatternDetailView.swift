@@ -116,18 +116,6 @@ struct PatternDetailView: View {
                         }
                     }
                 }
-                if newDesign {
-                    // 새 짜임: 가장 큰 일(인쇄용 도안) 하나만 아래 막대에. 나머지 내보내기는 더 보기 메뉴에 있다.
-                    ToolbarItem(placement: .bottomBar) {
-                        Button { exportPDF() } label: {
-                            // 아래 막대는 Label 의 글자를 숨긴다. 글자가 보여야 무엇을 내보내는지 안다.
-                            HStack(spacing: 6) {
-                                Image(systemName: canPrint ? "printer" : "lock").accessibilityHidden(true)
-                                Text("Printable pattern (PDF)")
-                            }
-                        }
-                    }
-                }
                 ToolbarItemGroup(placement: .primaryAction) {
                     if isEditing && !undoStack.isEmpty {
                         Button { undo() } label: { Image(systemName: "arrow.uturn.backward") }
@@ -436,7 +424,7 @@ struct PatternDetailView: View {
     // MARK: - 새 짜임 (도안 종이)
 
     /// 도안 종이 한 장의 순서 그대로 — 위에 모눈 도안, 아래에 색 번호 표.
-    /// 내보내기는 화면에서 빠져 아래 막대(인쇄용 도안)와 더 보기 메뉴(이미지 · 구매 목록)로 갔다.
+    /// 내보내기는 아래의 큰 단추(인쇄용 도안)와 더 보기 메뉴(이미지 · 구매 목록)로 갔다.
     private var sheetBody: some View {
         let symbols = pattern.symbols
         return List {
@@ -475,6 +463,25 @@ struct PatternDetailView: View {
             }
         }
         .listStyle(.plain)
+        // 가장 큰 일(인쇄용 도안)은 화면 아래에 크게 하나. 나머지 내보내기는 더 보기 메뉴에 있다.
+        .safeAreaInset(edge: .bottom) {
+            Button { exportPDF() } label: {
+                HStack {
+                    Image(systemName: "printer.fill").accessibilityHidden(true)
+                    Text("Printable pattern (PDF)")
+                    Spacer()
+                    if !canPrint { proBadge }
+                }
+                .font(.headline)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 52)
+                .background(Color.hantamAccentFill, in: RoundedRectangle(cornerRadius: 14))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(.bar)
+        }
     }
 
     // MARK: - 동작
