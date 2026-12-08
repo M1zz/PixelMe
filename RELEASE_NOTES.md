@@ -3,6 +3,183 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내. 언어마다 항목 수와 순서를 맞춘다.
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+Siri에게 도안 재료 목록을 물어볼 수 있어요
+단축어로 인쇄용 PDF를 바로 만들 수 있어요
+색이 더 또렷하고 보기 편해졌어요
+새 화면을 설정에서 미리 써 볼 수 있어요
+
+### App Store (English)
+
+Ask Siri for a pattern's shopping list
+Make a printable PDF with Shortcuts
+Clearer colors that are easier to read
+Preview the new design from Settings
+
+### App Store (Japanese, ja)
+
+Siriに図案の材料リストを聞けます
+ショートカットで印刷用PDFを作れます
+色がはっきりして見やすくなりました
+新しいデザインを設定から先に試せます
+
+### App Store (en-GB)
+
+Ask Siri for a pattern's shopping list
+Make a printable PDF with Shortcuts
+Clearer colours that are easier to read
+Preview the new design from Settings
+
+### App Store (Chinese Simplified, zh-Hans)
+
+可以问 Siri 图纸的材料清单
+用快捷指令直接生成可打印的 PDF
+配色更清晰，看起来更舒服
+可在设置中抢先体验新设计
+
+### App Store (Chinese Traditional, zh-Hant)
+
+可以問 Siri 圖紙的材料清單
+用捷徑直接製作可列印的 PDF
+配色更清楚，看起來更舒服
+可在設定中搶先體驗新設計
+
+### App Store (Russian, ru)
+
+Спросите у Siri список материалов
+PDF для печати через «Команды»
+Цвета стали чётче и приятнее для глаз
+Новый дизайн можно включить в настройках
+
+### App Store (Spanish, es-ES)
+
+Pide a Siri la lista de materiales
+Crea un PDF para imprimir con Atajos
+Colores más nítidos y fáciles de leer
+Prueba el nuevo diseño desde Ajustes
+
+### App Store (German, de-DE)
+
+Frag Siri nach der Materialliste
+Druckfertiges PDF per Kurzbefehl
+Klarere, besser lesbare Farben
+Neues Design in den Einstellungen testen
+
+### App Store (French, fr-FR)
+
+Demandez à Siri la liste du matériel
+Créez un PDF à imprimer avec Raccourcis
+Des couleurs plus nettes et lisibles
+Essayez le nouveau design dans Réglages
+
+### App Store (Italian, it)
+
+Chiedi a Siri la lista dei materiali
+Crea un PDF da stampare con Comandi
+Colori più nitidi e leggibili
+Prova il nuovo design dalle Impostazioni
+
+### App Store (Portuguese, pt-BR)
+
+Peça à Siri a lista de materiais
+Crie um PDF para imprimir com Atalhos
+Cores mais nítidas e fáceis de ler
+Teste o novo visual nos Ajustes
+
+### App Store (Thai, th)
+
+ถาม Siri เรื่องรายการวัสดุของแพตเทิร์น
+สร้าง PDF สำหรับพิมพ์ด้วยคำสั่งลัด
+สีคมชัดและดูสบายตาขึ้น
+ลองดีไซน์ใหม่ก่อนได้ในการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Hỏi Siri danh sách vật liệu của mẫu
+Tạo PDF để in bằng Phím tắt
+Màu sắc rõ nét và dễ nhìn hơn
+Dùng thử thiết kế mới trong Cài đặt
+
+### App Store (Czech, cs)
+
+Zeptejte se Siri na seznam materiálu
+Vytvořte PDF k tisku pomocí Zkratek
+Barvy jsou zřetelnější a čitelnější
+Vyzkoušejte nový vzhled v Nastavení
+
+### App Store (Danish, da)
+
+Spørg Siri om materialelisten
+Lav en PDF til print med Genveje
+Tydeligere farver, der er lettere at se
+Prøv det nye design i Indstillinger
+
+### App Store (Greek, el)
+
+Ζητήστε από το Siri τη λίστα υλικών
+PDF για εκτύπωση με τις Συντομεύσεις
+Πιο καθαρά και ευανάγνωστα χρώματα
+Δοκιμάστε το νέο στιλ στις Ρυθμίσεις
+
+### App Store (Finnish, fi)
+
+Kysy Siriltä mallin tarvikelista
+Tee tulostettava PDF Pikakomennoilla
+Selkeämmät ja helpommin erottuvat värit
+Kokeile uutta ulkoasua asetuksista
+
+### App Store (Indonesian, id)
+
+Tanya Siri daftar bahan untuk polamu
+Buat PDF siap cetak lewat Pintasan
+Warna lebih jelas dan nyaman dilihat
+Coba desain baru lewat Pengaturan
+
+### App Store (Norwegian, nb)
+
+Spør Siri om materiallisten
+Lag en PDF til utskrift med Snarveier
+Tydeligere farger som er lettere å se
+Prøv det nye designet i Innstillinger
+
+### App Store (Dutch, nl-NL)
+
+Vraag Siri om de materiaallijst
+Maak een printbare pdf met Opdrachten
+Duidelijkere, beter leesbare kleuren
+Test het nieuwe ontwerp in Instellingen
+
+### App Store (Polish, pl)
+
+Zapytaj Siri o listę materiałów
+Utwórz PDF do druku w Skrótach
+Wyraźniejsze, czytelniejsze kolory
+Wypróbuj nowy wygląd w Ustawieniach
+
+### App Store (Swedish, sv)
+
+Fråga Siri om materiallistan
+Skapa en utskrivbar PDF med Genvägar
+Tydligare färger som är lättare att se
+Testa den nya designen i Inställningar
+
+### App Store (Turkish, tr)
+
+Siri'ye şemanın malzeme listesini sorun
+Kestirmeler ile yazdırılabilir PDF
+Renkler daha net ve okunaklı
+Yeni tasarımı Ayarlar'dan deneyin
+
+### App Store (Arabic, ar-SA)
+
+اسأل Siri عن قائمة مواد التصميم
+أنشئ ملف PDF للطباعة عبر الاختصارات
+ألوان أوضح وأسهل للقراءة
+جرّب التصميم الجديد من الإعدادات
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
