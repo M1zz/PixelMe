@@ -222,8 +222,8 @@ struct HantamSettingsView: View {
                     }
                 }
 
-                if let gift = subscription.gift {
-                    GiftRows(gift: gift, isPro: subscription.ownedTier == .pro)
+                if let gift = subscription.gift, let last = subscription.gifts.last {
+                    GiftRows(gift: gift, last: last, gifts: subscription.gifts, isPro: subscription.ownedTier == .pro)
                 }
 
                 if let tipJar = subscription.tipJar {
@@ -280,20 +280,34 @@ struct HantamSettingsView: View {
 ///    상품을 못 불러온 날에도 코드를 다시 보거나 문의까지 갈 길이 있어야 한다.
 /// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 있다.
 /// ⚠️ `LeeoGiftStore` 는 따로 관찰한다. 상품은 앱이 뜬 뒤에 오는데 `SubscriptionManager` 는 그 변화를 알리지 않는다.
+/// ⚠️ 보내기는 평생 Pro 와 Plus · Pro 1개월 · 1년 구독을 한 화면에서 고른다(`LeeoGiftPickerView`).
+///    상품은 적힌 순서대로 오므로 평생 선물(첫 선물)과 마지막 선물을 지켜본다.
 private struct GiftRows: View {
     @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
     let isPro: Bool
     @State private var showSupport = false
 
+    /// 보낼 수 있는 선물: 구독 선물을 먼저(Plus · Pro, 1개월 · 1년), 평생 Pro 를 맨 끝에.
+    private var senders: [LeeoGiftStore] {
+        (gifts.dropFirst() + gifts.prefix(1))
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+    }
+
     var body: some View {
-        if gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty || gift.redeemed != nil {
+        let senders = self.senders
+        if !senders.isEmpty || gift.redeemed != nil {
             Section {
-                NavigationLink {
-                    // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-                    LeeoGiftView<HantamSpec>(gift: gift, showsRedeemLink: false,
-                                             onContactSupport: { showSupport = true })
-                } label: {
-                    Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+                if !senders.isEmpty {
+                    NavigationLink {
+                        // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
+                        LeeoGiftPickerView<HantamSpec>(gifts: senders, showsRedeemLink: false,
+                                                       onContactSupport: { showSupport = true })
+                    } label: {
+                        // Plus · Pro 를 다 보내므로 칸 이름 없는 "선물하기"(앱 카탈로그, 모든 언어).
+                        Label("Send a Gift", systemImage: "gift.fill")
+                    }
                 }
                 // 이미 Pro 인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
                 if !isPro || gift.redeemed != nil {
@@ -307,7 +321,7 @@ private struct GiftRows: View {
             }
             .sheet(isPresented: $showSupport) {
                 NavigationStack {
-                    LeeoFeedbackView<HantamSpec>(initialType: .bug, extraInfo: gift.supportLines,
+                    LeeoFeedbackView<HantamSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
                                                  initialCategory: .purchase)
                 }
             }

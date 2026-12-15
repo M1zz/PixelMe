@@ -262,6 +262,8 @@ class SubscriptionManager: ObservableObject {
     /// Pro 선물하기 엔진. 받은 선물은 Pro 평생으로 이미 합쳐진다.
     /// ⚠️ 상품 로드처럼 엔진 안에서 바뀌는 것은 이 객체가 알리지 않는다 — 화면이 따로 관찰한다.
     var gift: LeeoGiftStore? { store.gift }
+    /// 보낼 수 있는 선물 전부: 평생 Pro 와 Plus · Pro 1개월 · 1년 구독.
+    var gifts: [LeeoGiftStore] { store.gifts }
 
     /// 팁(응원) 엔진. 권한과 상관없다. 상품 로드는 `gift` 처럼 화면이 따로 관찰한다.
     var tipJar: LeeoTipJar? { store.tipJar }

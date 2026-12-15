@@ -62,6 +62,12 @@ class AppConfig {
     // Pro 선물(소모성). 산 사람이 아니라 코드를 받은 사람이 평생 Pro 가 된다(HantamSpec.monetization 의 gift).
     // ⚠️ productIDs · entitlementIDs 에 넣지 않는다.
     static let giftProductID: String = "com.pixelme.gift.pro"
+    // 구독 선물(소모성). 받는 사람에게 그 구독의 무료 기간(1개월 · 1년)이 App Store 오퍼 코드로 간다.
+    // 값은 같은 구독보다 20% 싸다(2026-12-15 결정). ⚠️ 이것도 productIDs · entitlementIDs 에 넣지 않는다.
+    static let giftPlusMonthlyProductID: String = "com.leeo.PixelMe.gift.plus.monthly"
+    static let giftPlusYearlyProductID: String = "com.leeo.PixelMe.gift.plus.yearly"
+    static let giftProMonthlyProductID: String = "com.leeo.PixelMe.gift.pro.monthly"
+    static let giftProYearlyProductID: String = "com.leeo.PixelMe.gift.pro.yearly"
 
     // 팁(소모성, 작은 것부터). 기능을 열지 않는다(HantamSpec.monetization 의 tipJar).
     // ⚠️ productIDs · entitlementIDs 에 넣지 않는다.

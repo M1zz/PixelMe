@@ -45,6 +45,17 @@ enum HantamSpec: LeeoAppSpec {
                 grantsProductID: AppConfig.lifetimeProductID,
                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub"
             ),
+            // 칸(Plus · Pro) × 기간(1개월 · 1년) 구독 선물. 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            moreGifts: [
+                (AppConfig.giftPlusMonthlyProductID, AppConfig.plusMonthlyProductID, "Plus", LeeoGiftTerm.month),
+                (AppConfig.giftPlusYearlyProductID, AppConfig.plusYearlyProductID, "Plus", .year),
+                (AppConfig.giftProMonthlyProductID, AppConfig.monthlyProductID, "Pro", .month),
+                (AppConfig.giftProYearlyProductID, AppConfig.yearlyProductID, "Pro", .year),
+            ].map { gift, grants, tier, term in
+                LeeoGiftConfig(productID: gift, grantsProductID: grants,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: tier, term: term)
+            },
             // 개발자 응원하기(팁). 이미 Pro 인 사람이 조금 더 내고 싶을 때.
             tipJar: LeeoTipJarConfig(productIDs: AppConfig.tipProductIDs)
         )
