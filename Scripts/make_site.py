@@ -12,7 +12,7 @@ import pathlib, html, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://m1zz.github.io/PixelMe/"
-APP_URL = "https://apps.apple.com/app/id6449769987"
+APP_URL = "https://apps.apple.com/app/id6449769987?pt=121139664&ct=web-landing"
 EMAIL = "leeo@kakao.com"
 UPDATED = {"en": "October 18, 2026", "ko": "2026년 10월 18일", "ja": "2026年10月18日"}
 LANGS = {"en": "", "ko": "ko/", "ja": "ja/"}
