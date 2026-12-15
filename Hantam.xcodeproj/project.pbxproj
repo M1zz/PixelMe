@@ -63,6 +63,7 @@
 		AB1D861AAD74A2791AC7427C /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5B0C209A97AD57796E17DF36 /* AppShortcuts.xcstrings */; };
 		B13F52AED2F3481862A5B3C2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FF32BADE975806E619CC8A1 /* Foundation.framework */; };
 		B6A919CB9550B77BFF826B21 /* HantamHomeSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424D07EFD0EFFE87BD7B4C88 /* HantamHomeSections.swift */; };
+		BBC7AA7809C31D47FFF97B7F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FF32BADE975806E619CC8A1 /* Foundation.framework */; };
 		BD3A58F87C44C1B2CB740AD8 /* PatternEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67102759E10EF5218DB451C2 /* PatternEngine.swift */; };
 		BE7CF64AECD03B6D0B247AFA /* PatternEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4265C83650DC492E8A06ADF9 /* PatternEngineTests.swift */; };
 		C7D1E0A1F2B34C5D6E7F8091 /* PatternIndexHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D1E0A2F2B34C5D6E7F8092 /* PatternIndexHome.swift */; };
@@ -88,6 +89,13 @@
 
 /* Begin PBXContainerItemProxy section */
 		08BD355F6B99798698CF38CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 58D012312A28147A00668585 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 58D012382A28147A00668585;
+			remoteInfo = Hantam;
+		};
+		E44D3F2B843FAF015DB3CFD4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 58D012312A28147A00668585 /* Project object */;
 			proxyType = 1;
@@ -144,6 +152,7 @@
 		5B0C209A97AD57796E17DF36 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		5B30D18E33FDF8BC259C4587 /* ShareSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		623496F3F91604473477213F /* HantamTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HantamTheme.swift; sourceTree = "<group>"; };
+		66B2F9583304D4949A722596 /* HantamUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HantamUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		67102759E10EF5218DB451C2 /* PatternEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PatternEngine.swift; sourceTree = "<group>"; };
 		6B1A5E1B0854AF215211339D /* SamplePixelArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamplePixelArt.swift; sourceTree = "<group>"; };
 		77D4C60CBB1B222CAB0FB201 /* PatternIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PatternIntents.swift; sourceTree = "<group>"; };
@@ -178,12 +187,30 @@
 		EDCA211452AA0422EF2CC210 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F5834A6FE0D0EB58DCD9D8A /* HantamUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = HantamUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		58D012362A28147A00668585 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				E1FB0C289A9FA30C2D70615C /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8DBCB923A0A10FF457A92247 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBC7AA7809C31D47FFF97B7F /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,6 +278,7 @@
 				58D0123A2A28147A00668585 /* Products */,
 				91AF33B9F591B72A191234F5 /* Frameworks */,
 				34259FB4772D148CA1A5703B /* HantamTests */,
+				8F5834A6FE0D0EB58DCD9D8A /* HantamUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -259,6 +287,7 @@
 			children = (
 				58D012392A28147A00668585 /* Hantam.app */,
 				C334DC4C84660A72153C1D02 /* HantamTests.xctest */,
+				66B2F9583304D4949A722596 /* HantamUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -451,6 +480,27 @@
 			productReference = C334DC4C84660A72153C1D02 /* HantamTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		8A0BAAF80F2152B23F018CCD /* HantamUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D78D571E2AE31FC35FBCB486 /* Build configuration list for PBXNativeTarget "HantamUITests" */;
+			buildPhases = (
+				B070F99A473906DB4C1A79EE /* Sources */,
+				8DBCB923A0A10FF457A92247 /* Frameworks */,
+				B6A026BA6F7D05B02BC09A05 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58D0215300728DD8BF84BD0B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8F5834A6FE0D0EB58DCD9D8A /* HantamUITests */,
+			);
+			name = HantamUITests;
+			productName = HantamUITests;
+			productReference = 66B2F9583304D4949A722596 /* HantamUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -507,6 +557,7 @@
 			targets = (
 				58D012382A28147A00668585 /* Hantam */,
 				777AFB9DBAAA120B83BD982B /* HantamTests */,
+				8A0BAAF80F2152B23F018CCD /* HantamUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -529,6 +580,13 @@
 				06C17EF61AB36CE578CD1AB9 /* InfoPlist.xcstrings in Resources */,
 				AB1D861AAD74A2791AC7427C /* AppShortcuts.xcstrings in Resources */,
 				6C22B168D3E9E32587771E25 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6A026BA6F7D05B02BC09A05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -639,9 +697,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B070F99A473906DB4C1A79EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		58D0215300728DD8BF84BD0B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Hantam;
+			target = 58D012382A28147A00668585 /* Hantam */;
+			targetProxy = E44D3F2B843FAF015DB3CFD4 /* PBXContainerItemProxy */;
+		};
 		F390400C5A3C77CFCF1D9B4C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Hantam;
@@ -863,6 +934,24 @@
 			};
 			name = Release;
 		};
+		86AA8217C5AEC2343497E38E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.PixelMe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hantam;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		8E9EB778276978882F953C7F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -879,6 +968,23 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
+		};
+		AD3B02365694790780D9C278 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.PixelMe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hantam;
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -906,6 +1012,15 @@
 			buildConfigurations = (
 				8E9EB778276978882F953C7F /* Release */,
 				241675DD4DE4D70882C5CE48 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D78D571E2AE31FC35FBCB486 /* Build configuration list for PBXNativeTarget "HantamUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86AA8217C5AEC2343497E38E /* Release */,
+				AD3B02365694790780D9C278 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
