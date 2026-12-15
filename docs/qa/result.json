@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-15",
+  "commit": "c3a1441",
+  "verdict": "needs-human",
+  "passed": 22,
+  "failed": 2,
+  "bugs": [
+    {"id": "rename-save-button", "title": "이름 바꾸기 창에서 '저장' 을 눌러도 닫히지 않고 이름이 안 바뀐다(return 키로는 됨)", "severity": "medium", "locale": "ko", "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch"}
+  ],
+  "notChecked": [
+    "실제 결제와 결제 뒤 Plus/Pro 기능, 구매 내역 복원",
+    "구매 목록 복사의 클립보드 내용(시험 러너가 읽을 수 없음)",
+    "공유로 실제 보낸 이미지의 한땀 표시",
+    "나머지 23개 언어와 아랍어 오른쪽→왼쪽 배치",
+    "온보딩 화면 번역(이미 지나가 다시 나오지 않음)",
+    "십자수 천 카운트별 크기 · 굵은 격자선 · 보드 경계선",
+    "픽셀 아트 도구 안쪽 기능(팔레트 · 필터 · 110 예시 · 레이어 · 어니언 스킨 · .ase 가져오기 · 백업 실행)",
+    "영어 화면에서의 이름 바꾸기 · 색 바꾸기 결과"
+  ],
+  "suspects": [
+    {"id": "tiny-banner-close", "title": "홈 업데이트 안내 띠의 닫기 버튼이 10×10pt 로 너무 작다", "severity": "low", "locale": "ko", "test": ""}
+  ],
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "도안 이름 바꾸기", "what": "새 이름(한글)을 넣고 저장을 눌렀는데 창이 닫히지 않고 이름이 그대로다", "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch", "locale": "ko"},
+    {"feature": "도안 이름 바꾸기", "what": "새 이름(영문)을 넣고 저장을 눌렀는데 창이 닫히지 않고 이름이 그대로다", "test": "HantamUITests/QAPersistenceTests/testRenameLatinSurvivesRelaunch", "locale": "ko"}
+  ]
+}
