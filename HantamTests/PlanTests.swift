@@ -54,7 +54,11 @@ final class PlanTests: XCTestCase {
         let subs = groups.flatMap { $0["subscriptions"] as? [[String: Any]] ?? [] }
 
         let ids = Set((products + subs).compactMap { $0["productID"] as? String })
-        XCTAssertEqual(ids, Set(HantamPlan.productIDs))
+        // 구독 선물(소모성)도 이 원본으로 만든다 — 파는 상품 목록(productIDs)에는 일부러 넣지 않는다.
+        let subscriptionGiftIDs: Set<String> = [AppConfig.giftPlusMonthlyProductID, AppConfig.giftPlusYearlyProductID,
+                                                AppConfig.giftProMonthlyProductID, AppConfig.giftProYearlyProductID]
+        XCTAssertTrue(subscriptionGiftIDs.isDisjoint(with: HantamPlan.productIDs), "선물을 사도 권한이 열리면 안 된다")
+        XCTAssertEqual(ids, Set(HantamPlan.productIDs).union(subscriptionGiftIDs))
         XCTAssertEqual(Set(subs.compactMap { $0["productID"] as? String }), HantamPlan.subscriptionIDs)
 
         for sub in subs {
