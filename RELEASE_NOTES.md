@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내. 언어마다 항목 수와 순서를 맞춘다.
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+Plus와 Pro 구독을 1개월이나 1년으로 선물할 수 있어요
+선물은 같은 구독보다 20% 싸게 보낼 수 있어요
+새 버전 소식은 팝업 대신 설정에서 알려 드려요
+
+### App Store (en-US, en-US)
+
+Gift Plus or Pro for one month or one year
+Gifts cost 20% less than the same subscription
+New version news now shows in Settings, not a pop-up
+
+### App Store (ja, ja)
+
+Plus と Pro を1か月または1年分贈れるようになりました
+ギフトは同じサブスクリプションより 20% お得です
+新しいバージョンのお知らせはポップアップではなく設定に表示されます
+
+### App Store (en-GB)
+
+Gift Plus or Pro for one month or one year
+Gifts cost 20% less than the same subscription
+New version news now shows in Settings, not a pop-up
+
+### App Store (zh-Hans, zh-Hans)
+
+可赠送 1 个月或 1 年的 Plus 和 Pro 订阅
+赠送比同等订阅便宜 20%
+新版本消息改为在设置中显示，不再弹窗
+
+### App Store (zh-Hant, zh-Hant)
+
+可贈送 1 個月或 1 年的 Plus 與 Pro 訂閱
+贈送比同等訂閱便宜 20%
+新版本消息改在設定中顯示，不再跳出視窗
+
+### App Store (Russian, ru)
+
+Дарите Plus или Pro на месяц или на год
+Подарок стоит на 20% дешевле такой же подписки
+Новости о новой версии теперь в настройках, без всплывающих окон
+
+### App Store (es-ES, es-ES)
+
+Regala Plus o Pro durante un mes o un año
+Los regalos cuestan un 20% menos que la misma suscripción
+Las novedades de cada versión aparecen en Ajustes, sin ventanas emergentes
+
+### App Store (de-DE, de-DE)
+
+Verschenke Plus oder Pro für einen Monat oder ein Jahr
+Geschenke kosten 20% weniger als dasselbe Abo
+Hinweise auf neue Versionen stehen jetzt in den Einstellungen statt im Pop-up
+
+### App Store (fr-FR, fr-FR)
+
+Offrez Plus ou Pro pour un mois ou un an
+Les cadeaux coûtent 20% de moins que le même abonnement
+Les nouveautés s’affichent dans les Réglages, sans fenêtre surgissante
+
+### App Store (Italian, it)
+
+Regala Plus o Pro per un mese o un anno
+I regali costano il 20% in meno dello stesso abbonamento
+Le novità sulle nuove versioni sono in Impostazioni, senza pop-up
+
+### App Store (pt-BR, pt-BR)
+
+Presenteie Plus ou Pro por um mês ou um ano
+Presentes custam 20% menos que a mesma assinatura
+Novidades de versão aparecem nos Ajustes, sem pop-up
+
+### App Store (Thai, th)
+
+ส่ง Plus หรือ Pro เป็นของขวัญได้ 1 เดือนหรือ 1 ปี
+ของขวัญถูกกว่าการสมัครแบบเดียวกัน 20%
+ข่าวเวอร์ชันใหม่แสดงในการตั้งค่าแทนป๊อปอัป
+
+### App Store (Vietnamese, vi)
+
+Tặng gói Plus hoặc Pro trong một tháng hoặc một năm
+Quà tặng rẻ hơn 20% so với cùng gói
+Tin phiên bản mới hiện trong Cài đặt thay vì cửa sổ bật lên
+
+### App Store (Czech, cs)
+
+Darujte Plus nebo Pro na měsíc nebo na rok
+Dárek stojí o 20 % méně než stejné předplatné
+Novinky o nové verzi najdete v Nastavení místo vyskakovacího okna
+
+### App Store (Danish, da)
+
+Giv Plus eller Pro i en måned eller et år
+Gaver koster 20 % mindre end samme abonnement
+Nyt om nye versioner vises nu i Indstillinger i stedet for et pop op-vindue
+
+### App Store (Greek, el)
+
+Χαρίστε Plus ή Pro για έναν μήνα ή έναν χρόνο
+Τα δώρα κοστίζουν 20% λιγότερο από την ίδια συνδρομή
+Τα νέα κάθε έκδοσης εμφανίζονται στις Ρυθμίσεις αντί για αναδυόμενο παράθυρο
+
+### App Store (Finnish, fi)
+
+Anna Plus tai Pro lahjaksi kuukaudeksi tai vuodeksi
+Lahja maksaa 20 % vähemmän kuin sama tilaus
+Uuden version tiedot näkyvät nyt asetuksissa ponnahdusikkunan sijaan
+
+### App Store (Indonesian, id)
+
+Hadiahkan Plus atau Pro selama sebulan atau setahun
+Hadiah 20% lebih murah dari langganan yang sama
+Kabar versi baru kini ada di Pengaturan, bukan pop-up
+
+### App Store (Norwegian, nb)
+
+Gi Plus eller Pro i gave for en måned eller et år
+Gaver koster 20 % mindre enn samme abonnement
+Nytt om nye versjoner vises nå i Innstillinger i stedet for et hurtigvindu
+
+### App Store (nl-NL, nl-NL)
+
+Geef Plus of Pro cadeau voor een maand of een jaar
+Cadeaus kosten 20% minder dan hetzelfde abonnement
+Nieuws over nieuwe versies staat nu in Instellingen in plaats van een pop-up
+
+### App Store (Polish, pl)
+
+Podaruj Plus lub Pro na miesiąc albo rok
+Prezent kosztuje 20% mniej niż ta sama subskrypcja
+Wieści o nowej wersji są teraz w Ustawieniach zamiast w okienku
+
+### App Store (Swedish, sv)
+
+Ge bort Plus eller Pro i en månad eller ett år
+Presenter kostar 20 % mindre än samma abonnemang
+Nyheter om nya versioner visas nu i Inställningar i stället för ett popupfönster
+
+### App Store (Turkish, tr)
+
+Plus veya Pro'yu bir aylığına ya da bir yıllığına hediye edin
+Hediyeler aynı abonelikten %20 daha ucuz
+Yeni sürüm haberleri artık açılır pencere yerine Ayarlar'da
+
+### App Store (Arabic, ar)
+
+أهدِ Plus أو Pro لمدة شهر أو سنة
+الهدية أرخص بنسبة 20% من الاشتراك نفسه
+تظهر أخبار الإصدار الجديد في الإعدادات بدلًا من نافذة منبثقة
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
