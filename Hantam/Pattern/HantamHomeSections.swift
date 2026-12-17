@@ -186,6 +186,7 @@ struct HantamSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // 요금제와 응원 - 맨 위 한 칸. 요금제 → 응원 → 선물, 복원은 칸 끝.
                 Section {
                     switch subscription.ownedTier {
                     case .pro:
@@ -210,6 +211,13 @@ struct HantamSettingsView: View {
                             Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
                         }
                     }
+                    // 개발자 응원하기 - 판매 중인 팁이 있어야 선다(LeeoTipJarLink 가 엔진을 지켜본다).
+                    if let tipJar = subscription.tipJar {
+                        LeeoTipJarLink<HantamSpec>(tipJar: tipJar)
+                    }
+                    if let gift = subscription.gift, let last = subscription.gifts.last {
+                        GiftRows(gift: gift, last: last, gifts: subscription.gifts, isPro: subscription.ownedTier == .pro)
+                    }
                     Button {
                         Task {
                             await subscription.restorePurchases()
@@ -220,14 +228,8 @@ struct HantamSettingsView: View {
                     } label: {
                         Label("Restore Purchases", systemImage: "arrow.clockwise")
                     }
-                }
-
-                if let gift = subscription.gift, let last = subscription.gifts.last {
-                    GiftRows(gift: gift, last: last, gifts: subscription.gifts, isPro: subscription.ownedTier == .pro)
-                }
-
-                if let tipJar = subscription.tipJar {
-                    TipRows(tipJar: tipJar)
+                } header: {
+                    Text(LeeoTipText.planSection)
                 }
 
                 Section {
@@ -272,7 +274,7 @@ struct HantamSettingsView: View {
 
 // MARK: - 선물
 
-/// 설정의 선물 줄 — Hantam Pro 칸 바로 아래. Pro 를 다른 사람에게 보내고, 받은 코드를 넣는다.
+/// 설정의 선물 줄 - '요금제와 응원' 칸 안, 응원하기 바로 아래. 바깥 `Section` 안에 들어가므로 여기서 칸을 또 만들지 않는다. Pro 를 다른 사람에게 보내고, 받은 코드를 넣는다.
 /// 받는 사람은 `com.pixelme.pro.lifetime` 을 산 것과 같아진다(`HantamSpec.monetization` 의 `gift`).
 ///
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 상품을 만들기 전에 이 빌드가 나가도
@@ -298,7 +300,7 @@ private struct GiftRows: View {
     var body: some View {
         let senders = self.senders
         if !senders.isEmpty || gift.redeemed != nil {
-            Section {
+            Group {
                 if !senders.isEmpty {
                     NavigationLink {
                         // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
@@ -329,18 +331,3 @@ private struct GiftRows: View {
     }
 }
 
-// MARK: - 응원하기 (팁)
-
-/// 설정의 '개발자 응원하기' 줄 — 선물 바로 아래. 판매 중인 팁이 있어야 선다.
-/// ⚠️ `LeeoTipJar` 는 따로 관찰한다. 상품은 앱이 뜬 뒤에 온다.
-private struct TipRows: View {
-    @ObservedObject var tipJar: LeeoTipJar
-
-    var body: some View {
-        if tipJar.isAvailable {
-            Section {
-                LeeoTipJarLink<HantamSpec>(tipJar: tipJar)
-            }
-        }
-    }
-}
