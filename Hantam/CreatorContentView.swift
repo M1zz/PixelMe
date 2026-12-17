@@ -658,6 +658,10 @@ struct CreatorContentView: View {
         VStack(spacing: 0) {
             LeeoSupportSection<HantamSpec>()
                 .tint(.white)
+            LeeoShareAppLink<HantamSpec>()
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+                .tint(.white)
             // 앞으로 만들 기능 — 원본은 HantamRoadmap.swift
             NavigationLink { RoadmapScreen() } label: {
                 Label(LeeoRoadmapText.entry, systemImage: "map")

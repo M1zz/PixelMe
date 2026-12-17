@@ -234,6 +234,7 @@ struct HantamSettingsView: View {
 
                 Section {
                     LeeoSupportSection<HantamSpec>()
+                    LeeoShareAppLink<HantamSpec>()
                     NavigationLink { RoadmapScreen() } label: {
                         Label(LeeoRoadmapText.entry, systemImage: "map")
                     }
