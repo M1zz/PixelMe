@@ -42,7 +42,7 @@ struct CanvasResizeView: View {
                     if newWidth < viewModel.canvasWidth || newHeight < viewModel.canvasHeight {
                         Label("축소 시 잘리는 픽셀은 삭제됩니다", systemImage: "exclamationmark.triangle")
                             .font(.caption)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color("OrangeText"))
                     }
                     if newWidth > viewModel.canvasWidth || newHeight > viewModel.canvasHeight {
                         Label("확장된 영역은 투명으로 채워집니다", systemImage: "info.circle")
