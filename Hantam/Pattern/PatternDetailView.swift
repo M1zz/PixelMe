@@ -92,6 +92,11 @@ struct PatternDetailView: View {
                         stylePicker
                         if isEditing { brushPalette }
                         infoCard
+                        if isSaved {
+                            MakingRow(pattern: pattern)
+                                .padding(14)
+                                .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 16))
+                        }
                         // 이미 Pro 인 사람이 도안을 또 하나 만든 순간에만 응원을 부탁한다.
                         // 아직 안 산 사람에게는 페이월이 맞는 길이다.
                         if justCreated, subscription.ownedTier == .pro, let tipJar = subscription.tipJar {
@@ -449,6 +454,7 @@ struct PatternDetailView: View {
                 Text(PatternRenderer.infoLines(for: pattern).joined(separator: " · "))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if isSaved { MakingRow(pattern: pattern).listRowSeparator(.hidden) }
                 if justCreated, subscription.ownedTier == .pro, let tipJar = subscription.tipJar {
                     LeeoTipAskSlot<HantamSpec>(tipJar: tipJar, reached: HantamTipMoments.reachedNow)
                         .listRowSeparator(.hidden)

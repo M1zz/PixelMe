@@ -5,6 +5,7 @@
 //  내 도안 목록 — 문서 폴더의 JSON 한 개에 저장한다.
 //
 
+import WidgetKit
 import Foundation
 
 @MainActor
@@ -43,6 +44,8 @@ final class PatternStore: ObservableObject {
 
     func delete(_ pattern: BeadPattern) {
         patterns.removeAll { $0.id == pattern.id }
+        MakingStore.shared.forget(pattern.id)
+        WidgetCenter.shared.reloadTimelines(ofKind: "RowWidget")
         persist()
     }
 

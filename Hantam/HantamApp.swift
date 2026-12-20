@@ -36,6 +36,9 @@ struct HantamApp: App {
                 .onOpenURL { url in
                     if url.scheme == "com.leeo.pixelme", url.host == "handoff" {
                         handleHandoff(url)
+                    } else if url.scheme == "com.leeo.pixelme", url.host == "pattern" {
+                        // 위젯의 도안 (→ RowWidget)
+                        PatternRouter.shared.patternID = UUID(uuidString: url.lastPathComponent)
                     } else {
                         handleAsepriteFile(url)
                     }
