@@ -41,7 +41,7 @@ Tell a friend about the app from Settings
 可以數行並標記做到了哪裡
 可以在設定裡把 App 推薦給朋友
 
-### App Store (ru)
+### App Store (Russian)
 
 Прогресс вашей схемы виден в виджете
 Считайте ряды и отмечайте, где остановились
@@ -65,7 +65,7 @@ Suivez l'avancée de votre motif en widget
 Comptez les rangs et notez où vous en êtes
 Recommandez l'app à un ami depuis les réglages
 
-### App Store (it)
+### App Store (Italian)
 
 Vedi i progressi dello schema in un widget
 Conta le righe e segna dove sei arrivato
@@ -77,49 +77,49 @@ Veja o progresso do seu gráfico no widget
 Conte as fileiras e marque onde parou
 Indique o app a um amigo nos Ajustes
 
-### App Store (th)
+### App Store (Thai)
 
 ดูความคืบหน้าของลายในวิดเจ็ต
 นับแถวและทำเครื่องหมายว่าถึงไหนแล้ว
 แนะนำแอปให้เพื่อนได้จากการตั้งค่า
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Xem tiến độ mẫu thêu trên tiện ích
 Đếm hàng và đánh dấu đã làm đến đâu
 Giới thiệu ứng dụng cho bạn bè trong Cài đặt
 
-### App Store (cs)
+### App Store (Czech)
 
 Postup vzoru vidíte ve widgetu
 Počítejte řady a označte, kam jste došli
 Doporučte aplikaci příteli v nastavení
 
-### App Store (da)
+### App Store (Danish)
 
 Se dit mønsters fremskridt i en widget
 Tæl rækker og markér hvor langt du er
 Anbefal appen til en ven i indstillingerne
 
-### App Store (el)
+### App Store (Greek)
 
 Δείτε την πρόοδο του σχεδίου σας σε widget
 Μετρήστε σειρές και σημειώστε πού φτάσατε
 Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
 
-### App Store (fi)
+### App Store (Finnish)
 
 Näe mallin edistyminen widgetissä
 Laske rivit ja merkitse, missä olet
 Suosittele sovellusta ystävälle asetuksista
 
-### App Store (id)
+### App Store (Indonesian)
 
 Lihat kemajuan pola Anda di widget
 Hitung baris dan tandai sampai mana
 Kenalkan aplikasi ke teman lewat Pengaturan
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Se fremdriften i mønsteret i en widget
 Tell rader og marker hvor langt du er
@@ -131,25 +131,25 @@ Zie de voortgang van je patroon in een widget
 Tel rijen en markeer hoe ver je bent
 Raad de app aan bij een vriend via Instellingen
 
-### App Store (pl)
+### App Store (Polish)
 
 Postęp wzoru widoczny w widżecie
 Licz rzędy i zaznaczaj, gdzie jesteś
 Poleć aplikację znajomemu w ustawieniach
 
-### App Store (sv)
+### App Store (Swedish)
 
 Se hur långt mönstret kommit i en widget
 Räkna rader och markera var du är
 Tipsa en vän om appen i inställningarna
 
-### App Store (tr)
+### App Store (Turkish)
 
 Deseninizin ilerlemesini widget'ta görün
 Sıraları sayın, nerede kaldığınızı işaretleyin
 Ayarlardan uygulamayı bir arkadaşınıza önerin
 
-### App Store (ar)
+### App Store (Arabic)
 
 شاهد تقدم تصميمك في أداة
 عدّ الصفوف وحدد أين وصلت
