@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내. 언어마다 항목 수와 순서를 맞춘다.
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+만드는 도안의 진행률을 위젯으로 볼 수 있어요
+줄을 세며 어디까지 했는지 표시할 수 있어요
+설정에서 친구에게 앱을 소개할 수 있어요
+
+### App Store (en-US)
+
+See your pattern's progress in a widget
+Count rows and mark how far you have got
+Tell a friend about the app from Settings
+
+### App Store (ja)
+
+作っている図案の進み具合をウィジェットで見られます
+段を数えてどこまで進んだか印を付けられます
+設定から友だちにアプリを紹介できます
+
+### App Store (en-GB)
+
+See your pattern's progress in a widget
+Count rows and mark how far you have got
+Tell a friend about the app from Settings
+
+### App Store (zh-Hans)
+
+在小组件里查看图案的完成进度
+可以数行并标记做到了哪里
+可以在设置里把应用推荐给朋友
+
+### App Store (zh-Hant)
+
+在小工具裡查看圖案的完成進度
+可以數行並標記做到了哪裡
+可以在設定裡把 App 推薦給朋友
+
+### App Store (ru)
+
+Прогресс вашей схемы виден в виджете
+Считайте ряды и отмечайте, где остановились
+Расскажите другу о приложении в настройках
+
+### App Store (es-ES)
+
+Mira el avance de tu patrón en un widget
+Cuenta filas y marca por dónde vas
+Recomienda la app a un amigo desde Ajustes
+
+### App Store (de-DE)
+
+Den Fortschritt deines Musters im Widget sehen
+Reihen zählen und den Stand markieren
+Empfiehl die App in den Einstellungen weiter
+
+### App Store (fr-FR)
+
+Suivez l'avancée de votre motif en widget
+Comptez les rangs et notez où vous en êtes
+Recommandez l'app à un ami depuis les réglages
+
+### App Store (it)
+
+Vedi i progressi dello schema in un widget
+Conta le righe e segna dove sei arrivato
+Consiglia l'app a un amico dalle impostazioni
+
+### App Store (pt-BR)
+
+Veja o progresso do seu gráfico no widget
+Conte as fileiras e marque onde parou
+Indique o app a um amigo nos Ajustes
+
+### App Store (th)
+
+ดูความคืบหน้าของลายในวิดเจ็ต
+นับแถวและทำเครื่องหมายว่าถึงไหนแล้ว
+แนะนำแอปให้เพื่อนได้จากการตั้งค่า
+
+### App Store (vi)
+
+Xem tiến độ mẫu thêu trên tiện ích
+Đếm hàng và đánh dấu đã làm đến đâu
+Giới thiệu ứng dụng cho bạn bè trong Cài đặt
+
+### App Store (cs)
+
+Postup vzoru vidíte ve widgetu
+Počítejte řady a označte, kam jste došli
+Doporučte aplikaci příteli v nastavení
+
+### App Store (da)
+
+Se dit mønsters fremskridt i en widget
+Tæl rækker og markér hvor langt du er
+Anbefal appen til en ven i indstillingerne
+
+### App Store (el)
+
+Δείτε την πρόοδο του σχεδίου σας σε widget
+Μετρήστε σειρές και σημειώστε πού φτάσατε
+Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
+
+### App Store (fi)
+
+Näe mallin edistyminen widgetissä
+Laske rivit ja merkitse, missä olet
+Suosittele sovellusta ystävälle asetuksista
+
+### App Store (id)
+
+Lihat kemajuan pola Anda di widget
+Hitung baris dan tandai sampai mana
+Kenalkan aplikasi ke teman lewat Pengaturan
+
+### App Store (nb)
+
+Se fremdriften i mønsteret i en widget
+Tell rader og marker hvor langt du er
+Tips en venn om appen i innstillingene
+
+### App Store (nl-NL)
+
+Zie de voortgang van je patroon in een widget
+Tel rijen en markeer hoe ver je bent
+Raad de app aan bij een vriend via Instellingen
+
+### App Store (pl)
+
+Postęp wzoru widoczny w widżecie
+Licz rzędy i zaznaczaj, gdzie jesteś
+Poleć aplikację znajomemu w ustawieniach
+
+### App Store (sv)
+
+Se hur långt mönstret kommit i en widget
+Räkna rader och markera var du är
+Tipsa en vän om appen i inställningarna
+
+### App Store (tr)
+
+Deseninizin ilerlemesini widget'ta görün
+Sıraları sayın, nerede kaldığınızı işaretleyin
+Ayarlardan uygulamayı bir arkadaşınıza önerin
+
+### App Store (ar)
+
+شاهد تقدم تصميمك في أداة
+عدّ الصفوف وحدد أين وصلت
+أخبر صديقًا عن التطبيق من الإعدادات
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)
