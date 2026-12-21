@@ -186,7 +186,7 @@ struct HantamSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // 요금제와 응원 - 맨 위 한 칸. 요금제 → 응원 → 선물, 복원은 칸 끝.
+                // 요금제와 응원 - 맨 위 한 칸. 요금제 → 내 회원 카드 → 응원 → 선물, 복원은 칸 끝.
                 Section {
                     switch subscription.ownedTier {
                     case .pro:
@@ -211,6 +211,8 @@ struct HantamSettingsView: View {
                             Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
                         }
                     }
+                    // 내 회원 카드 - 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
+                    LeeoMemberCardRow<HantamSpec>()
                     // 개발자 응원하기 - 판매 중인 팁이 있어야 선다(LeeoTipJarLink 가 엔진을 지켜본다).
                     if let tipJar = subscription.tipJar {
                         LeeoTipJarLink<HantamSpec>(tipJar: tipJar)
