@@ -190,11 +190,17 @@ struct HantamSettingsView: View {
                 Section {
                     switch subscription.ownedTier {
                     case .pro:
-                        Label("Pro is active", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Color.hantamTeal)
+                        // 산 사람은 눌러서 내 회원 카드로 들어간다
+                        LeeoPlanLink<HantamSpec> {
+                            Label("Pro is active", systemImage: "checkmark.seal.fill")
+                                .foregroundStyle(Color.hantamTeal)
+                        }
                     case .plus:
-                        Label("Plus is active", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Color.hantamTeal)
+                        // 산 사람은 눌러서 내 회원 카드로 들어간다
+                        LeeoPlanLink<HantamSpec> {
+                            Label("Plus is active", systemImage: "checkmark.seal.fill")
+                                .foregroundStyle(Color.hantamTeal)
+                        }
                         Button { showPaywall = true } label: {
                             Label("Upgrade to Pro", systemImage: "sparkles")
                         }
@@ -211,8 +217,6 @@ struct HantamSettingsView: View {
                             Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
                         }
                     }
-                    // 내 회원 카드 - 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
-                    LeeoMemberCardRow<HantamSpec>()
                     // 개발자 응원하기 - 판매 중인 팁이 있어야 선다(LeeoTipJarLink 가 엔진을 지켜본다).
                     if let tipJar = subscription.tipJar {
                         LeeoTipJarLink<HantamSpec>(tipJar: tipJar)
