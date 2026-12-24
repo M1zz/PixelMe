@@ -16,3 +16,5 @@ xcuserdata/
 
 # Backup files
 *.backup
+__pycache__/
+*.xcresult
