@@ -505,10 +505,10 @@ private struct TierCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 6) {
                     if tier == .pro {
-                        featureLine("Everything in Plus", icon: "checkmark")
+                        featureLine(Text("Everything in Plus"), icon: "checkmark")
                     }
                     ForEach(HantamFeature.opened(by: tier)) { f in
-                        featureLine(f.title, icon: f.systemImage)
+                        featureLine(Text(f.title), icon: f.systemImage)
                     }
                 }
             }
@@ -527,14 +527,14 @@ private struct TierCard: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    private func featureLine(_ title: LocalizedStringKey, icon: String) -> some View {
+    private func featureLine(_ title: Text, icon: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: icon)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.hantamAccent)
                 .frame(width: 24)
                 .accessibilityHidden(true)
-            Text(title)
+            title
                 .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -631,4 +631,17 @@ struct BeadHeartMark: View {
 
 #Preview {
     PaywallView(reason: .patternPDF)
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension HantamTier {
+    /// 무료면 nil. 새로 열린 것부터, 아래 칸에서 열린 것까지 적는다.
+    var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: self == .pro ? "Pro" : "Plus",
+                        features: Self.allCases.reversed().filter { $0 <= self }
+                            .flatMap(HantamFeature.opened(by:))
+                            .map { .init(icon: $0.systemImage, title: $0.title) })
+    }
 }

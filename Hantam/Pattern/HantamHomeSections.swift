@@ -191,15 +191,19 @@ struct HantamSettingsView: View {
                     switch subscription.ownedTier {
                     case .pro:
                         // 산 사람은 눌러서 내 회원 카드로 들어간다
-                        LeeoPlanLink<HantamSpec> {
+                        LeeoPlanLink<HantamSpec>(subscription.ownedTier.plan) {
                             Label("Pro is active", systemImage: "checkmark.seal.fill")
                                 .foregroundStyle(Color.hantamTeal)
+                        } plans: {
+                            PaywallView(reason: .settings)
                         }
                     case .plus:
                         // 산 사람은 눌러서 내 회원 카드로 들어간다
-                        LeeoPlanLink<HantamSpec> {
+                        LeeoPlanLink<HantamSpec>(subscription.ownedTier.plan) {
                             Label("Plus is active", systemImage: "checkmark.seal.fill")
                                 .foregroundStyle(Color.hantamTeal)
+                        } plans: {
+                            PaywallView(reason: .settings)
                         }
                         Button { showPaywall = true } label: {
                             Label("Upgrade to Pro", systemImage: "sparkles")

@@ -90,15 +90,15 @@ enum HantamFeature: String, CaseIterable, Identifiable {
     /// 그 칸에서 새로 열리는 것들 (페이월 카드 차례).
     static func opened(by tier: HantamTier) -> [HantamFeature] { allCases.filter { $0.tier == tier } }
 
-    var title: LocalizedStringKey {
+    var title: String {
         switch self {
-        case .biggerPatterns: return "Up to 4 × 4 pegboards, or 200 stitches across."
-        case .keepPatterns:   return "Keep every pattern"
-        case .cleanImage:     return "No Hantam mark"
-        case .pixelTools:     return "All pixel art tools"
-        case .printablePDF:   return "Printable PDF patterns"
-        case .cleanVideo:     return "Before-and-after videos without the caption"
-        case .filterPacks:    return "3 filter packs"
+        case .biggerPatterns: return String(localized: "Up to 4 × 4 pegboards, or 200 stitches across.")
+        case .keepPatterns:   return String(localized: "Keep every pattern")
+        case .cleanImage:     return String(localized: "No Hantam mark")
+        case .pixelTools:     return String(localized: "All pixel art tools")
+        case .printablePDF:   return String(localized: "Printable PDF patterns")
+        case .cleanVideo:     return String(localized: "Before-and-after videos without the caption")
+        case .filterPacks:    return String(localized: "3 filter packs")
         }
     }
 
