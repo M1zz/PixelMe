@@ -27,7 +27,7 @@ Photo to Fuse Bead Pattern
 
 ### 키워드
 
-maker,tapestry,alpha,kids,sprite,8bit,keychain,kandi,pegboard,mosaic,pixel art,diy,melty,pet,craft
+maker,alpha,chart,melty,pegboard,tapestry,kandi,pixel art,needlepoint,embroidery,grid,converter
 
 ### 프로모션 텍스트
 
@@ -93,7 +93,7 @@ https://m1zz.github.io/PixelMe/ko/
 
 ### 키워드
 
-구슬공예,손공예,수예,픽셀도안,색번호,비즈공예,도트도안,십자수패턴,퍼즐비즈,비즈아트,보석십자수,크로스스티치,만들기,키링만들기,액자,DIY,반려동물,도트아트,자수,뜨개
+구슬공예,손공예,수예,픽셀도안,색번호,비즈공예,도트도안,십자수패턴,퍼즐비즈,비즈아트,보석십자수,크로스스티치,키링만들기,비즈십자수,비즈키링,자수도안,뜨개도안,모눈종이,태피스트리
 
 ### 프로모션 텍스트
 
@@ -225,7 +225,7 @@ Photo to Fuse Bead Pattern
 
 ### 키워드
 
-melty,pixel,embroidery,needlepoint,chart,craft,mosaic,pegboard,pet,portrait,knit,keyring,hobby,diy
+maker,alpha,chart,melty,pegboard,tapestry,kandi,pixel art,needlepoint,embroidery,grid,converter
 
 ### 프로모션 텍스트
 
@@ -291,7 +291,7 @@ Hantam：拼豆与十字绣图纸
 
 ### 키워드
 
-钥匙扣,布艺,材料包,照片转像素,串珠,手工diy,拼豆图,像素头像,刺绣,8bit,手工,网格,编织,手作,针线,色号,宠物,DIY,马赛克,亲子,毛线,动漫,像素艺术,珠子,点阵图,儿童手工
+材料包,点阵图,布艺,钥匙扣,照片转像素,针线,串珠图纸,点阵画,照片转图纸,图纸生成,编织图解,绣花图案,刺绣图案,拼豆底稿,拼豆设计,拼豆制作,像素头像,豆豆画,手工diy,色号
 
 ### 프로모션 텍스트
 
@@ -357,7 +357,7 @@ Hantam：拼豆與十字繡圖紙
 
 ### 키워드
 
-燙珠,刺繡,手作,鑰匙圈,寵物,馬賽克,色號,DIY,8bit,親子,兒童,列印,編織,吊飾,禮物,頭像,卡通,動漫,針線,布藝,網格,圖案,材料包,毛線,珠子,手工,像素頭像,點陣,手工藝,繡花
+拼豆材料,手作材料包,刺繡圖案,拼豆圖,點陣圖,編織圖,像素圖,串珠圖,照片轉像素,像素畫製作,圖紙生成,拼豆設計,手工diy,鑰匙圈,燙珠,繡花圖案,點陣畫,像素頭像,色號,布藝,針線
 
 ### 프로모션 텍스트
 
