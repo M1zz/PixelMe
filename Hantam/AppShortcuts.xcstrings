@@ -6,7 +6,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vytvoř vzor v ${applicationName}"
+            "value" : "Vytvoř vzor v aplikaci ${applicationName}"
           }
         },
         "da" : {
@@ -18,7 +18,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erstelle ein Muster mit ${applicationName}"
+            "value" : "Erstelle eine Vorlage mit ${applicationName}"
           }
         },
         "el" : {
@@ -42,13 +42,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luo kaava ${applicationName}illa"
+            "value" : "Luo kuvio sovelluksella ${applicationName}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crée un modèle avec ${applicationName}"
+            "value" : "Crée une grille avec ${applicationName}"
           }
         },
         "id" : {
@@ -114,13 +114,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "สร้างแพทเทิร์นด้วย ${applicationName}"
+            "value" : "สร้างแพตเทิร์นด้วย ${applicationName}"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} ile desen oluştur"
+            "value" : "${applicationName} ile şema oluştur"
           }
         },
         "vi" : {
@@ -132,13 +132,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用${applicationName}制作图样"
+            "value" : "用${applicationName}制作图纸"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用${applicationName}製作圖樣"
+            "value" : "用${applicationName}製作圖紙"
           }
         },
         "ar" : {
@@ -154,19 +154,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udělej z fotky vzor v ${applicationName}"
+            "value" : "Udělej z fotky vzor v aplikaci ${applicationName}"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gør et billede til et mønster med ${applicationName}"
+            "value" : "Lav et foto om til et mønster med ${applicationName}"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mach mit ${applicationName} ein Muster aus einem Foto"
+            "value" : "Mach mit ${applicationName} eine Vorlage aus einem Foto"
           }
         },
         "el" : {
@@ -190,13 +190,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tee kuvasta kaava ${applicationName}illa"
+            "value" : "Tee kuvasta kuvio sovelluksella ${applicationName}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transforme une photo en modèle avec ${applicationName}"
+            "value" : "Transforme une photo en grille avec ${applicationName}"
           }
         },
         "id" : {
@@ -262,13 +262,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปลี่ยนรูปเป็นแพทเทิร์นด้วย ${applicationName}"
+            "value" : "เปลี่ยนรูปเป็นแพตเทิร์นด้วย ${applicationName}"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} ile fotoğrafı desene çevir"
+            "value" : "${applicationName} ile fotoğrafı şemaya çevir"
           }
         },
         "vi" : {
@@ -280,13 +280,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用${applicationName}把照片变成图样"
+            "value" : "用${applicationName}把照片变成图纸"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用${applicationName}把照片變成圖樣"
+            "value" : "用${applicationName}把照片變成圖紙"
           }
         },
         "ar" : {
@@ -308,7 +308,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nákupní seznam pro ${target} v ${applicationName}"
+            "value" : "Nákupní seznam pro ${target} v aplikaci ${applicationName}"
           }
         },
         "da" : {
@@ -344,7 +344,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostoslista kaavalle ${target} sovelluksessa ${applicationName}"
+            "value" : "Ostoslista kuviolle ${target} sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -416,7 +416,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รายการซื้อของของ ${target} ใน ${applicationName}"
+            "value" : "รายการซื้อของสำหรับ ${target} ใน ${applicationName}"
           }
         },
         "tr" : {
@@ -456,7 +456,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co potřebuji na ${target} v ${applicationName}?"
+            "value" : "Co potřebuji na ${target} v aplikaci ${applicationName}?"
           }
         },
         "da" : {
@@ -492,7 +492,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitä tarvitsen kaavaan ${target} sovelluksessa ${applicationName}?"
+            "value" : "Mitä tarvitsen kuvioon ${target} sovelluksessa ${applicationName}?"
           }
         },
         "fr" : {
@@ -604,7 +604,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dej mi nákupní seznam z ${applicationName}"
+            "value" : "Dej mi nákupní seznam z aplikace ${applicationName}"
           }
         },
         "da" : {
@@ -752,7 +752,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udělej PDF z ${target} v ${applicationName}"
+            "value" : "Udělej PDF z ${target} v aplikaci ${applicationName}"
           }
         },
         "da" : {
@@ -788,7 +788,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tee PDF kaavasta ${target} sovelluksessa ${applicationName}"
+            "value" : "Tee PDF kuviosta ${target} sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -900,7 +900,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vytisknout vzor z ${applicationName}"
+            "value" : "Vytiskni vzor z aplikace ${applicationName}"
           }
         },
         "da" : {
@@ -912,7 +912,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Muster aus ${applicationName} drucken"
+            "value" : "Eine Vorlage aus ${applicationName} drucken"
           }
         },
         "el" : {
@@ -930,19 +930,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imprimir un patrón de ${applicationName}"
+            "value" : "Imprime un patrón de ${applicationName}"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tulosta kaava sovelluksesta ${applicationName}"
+            "value" : "Tulosta kuvio sovelluksesta ${applicationName}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imprimer un modèle de ${applicationName}"
+            "value" : "Imprimer une grille de ${applicationName}"
           }
         },
         "id" : {
@@ -1008,13 +1008,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "พิมพ์แพทเทิร์นจาก ${applicationName}"
+            "value" : "พิมพ์แพตเทิร์นจาก ${applicationName}"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} uygulamasından desen yazdır"
+            "value" : "${applicationName} uygulamasından şema yazdır"
           }
         },
         "vi" : {
@@ -1026,13 +1026,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打印${applicationName}的图样"
+            "value" : "打印${applicationName}的图纸"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "列印${applicationName}的圖樣"
+            "value" : "列印${applicationName}的圖紙"
           }
         }
       }

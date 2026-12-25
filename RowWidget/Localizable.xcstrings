@@ -12,7 +12,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Row %1$lld of %2$lld"
+            "value" : "%1$lld of %2$lld rows"
           }
         },
         "en-GB" : {
@@ -36,7 +36,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %1$lld 行，共 %2$lld 行"
+            "value" : "第 %1$lld 列，共 %2$lld 列"
           }
         },
         "de" : {
@@ -184,25 +184,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "图案进度"
+            "value" : "图纸进度"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "圖案進度"
+            "value" : "圖紙進度"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Musterfortschritt"
+            "value" : "Fortschritt der Vorlage"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avancement du modèle"
+            "value" : "Avancement de la grille"
           }
         },
         "es" : {
@@ -220,7 +220,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Progresso do gráfico"
+            "value" : "Progresso do padrão"
           }
         },
         "ru" : {
@@ -244,7 +244,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Postup předlohy"
+            "value" : "Postup vzoru"
           }
         },
         "da" : {
@@ -262,13 +262,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaavion edistyminen"
+            "value" : "Kuvion edistyminen"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Progres Pola"
+            "value" : "Progres pola"
           }
         },
         "nb" : {
@@ -298,13 +298,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desen ilerlemesi"
+            "value" : "Şema ilerlemesi"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تقدّم النمط"
+            "value" : "تقدّم التصميم"
           }
         }
       }
@@ -338,25 +338,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开图案，边做边数行数"
+            "value" : "打开图纸，边做边数行数"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開圖案，邊做邊數行數"
+            "value" : "打開圖紙，邊做邊數列數"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne ein Muster und zähle die Reihen mit"
+            "value" : "Öffne eine Vorlage und zähle die Reihen mit"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez un modèle et comptez vos rangs"
+            "value" : "Ouvrez une grille et comptez vos rangs"
           }
         },
         "es" : {
@@ -374,7 +374,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra um gráfico e conte as linhas"
+            "value" : "Abra um padrão e conte as linhas"
           }
         },
         "ru" : {
@@ -398,7 +398,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete předlohu a počítejte řady"
+            "value" : "Otevři vzor a počítej řady"
           }
         },
         "da" : {
@@ -416,7 +416,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa kaavio ja laske rivejä"
+            "value" : "Avaa kuvio ja laske tekemäsi rivit"
           }
         },
         "id" : {
@@ -452,13 +452,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir desen aç ve sıraları say"
+            "value" : "Bir şema aç ve sıraları say"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح نمطًا وعدّ الصفوف أثناء العمل"
+            "value" : "افتح تصميمًا وعدّ الصفوف أثناء العمل"
           }
         }
       }
@@ -546,7 +546,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xong mọi hàng"
+            "value" : "Đã xong mọi hàng"
           }
         },
         "cs" : {
@@ -640,19 +640,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1段できた"
+            "value" : "1段完了"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完成一行"
+            "value" : "已完成一行"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完成一行"
+            "value" : "完成一列"
           }
         },
         "de" : {
@@ -700,7 +700,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xong hàng"
+            "value" : "Đã xong một hàng"
           }
         },
         "cs" : {
@@ -806,7 +806,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完成一行"
+            "value" : "完成一列"
           }
         },
         "de" : {
@@ -848,7 +848,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จบหนึ่งแถว"
+            "value" : "ทำเสร็จหนึ่งแถว"
           }
         },
         "vi" : {
@@ -884,7 +884,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selesaikan Satu Baris"
+            "value" : "Selesaikan satu baris"
           }
         },
         "nb" : {
@@ -914,7 +914,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sırayı Bitir"
+            "value" : "Sırayı bitir"
           }
         },
         "ar" : {
@@ -954,13 +954,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看完成了多少行，不打开 App 也能记一行。"
+            "value" : "查看完成了多少行，不打开应用也能记一行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看完成了多少行，不打開 App 也能記一行。"
+            "value" : "查看完成了多少列，不打開 App 也能記上一列。"
           }
         },
         "de" : {
@@ -1008,19 +1008,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xem đã xong bao nhiêu hàng và đánh dấu thêm mà không cần mở ứng dụng."
+            "value" : "Xem đã xong bao nhiêu hàng và đánh dấu thêm một hàng mà không cần mở ứng dụng."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podívejte se, kolik řad máte hotovo, a odškrtněte další bez otevření aplikace."
+            "value" : "Podívej se, kolik řad máš hotovo, a odškrtni další bez otevření aplikace."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se, hvor mange rækker du har lavet, og sæt flueben uden at åbne appen."
+            "value" : "Se, hvor mange rækker du har lavet, og kryds en række af uden at åbne appen."
           }
         },
         "el" : {
@@ -1032,13 +1032,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katso, montako riviä on valmiina, ja merkitse rivi avaamatta appia."
+            "value" : "Katso, montako riviä on valmiina, ja merkitse rivi tehdyksi avaamatta sovellusta."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat jumlah baris yang selesai dan tandai satu tanpa membuka app."
+            "value" : "Lihat jumlah baris yang selesai dan tandai satu tanpa membuka aplikasi."
           }
         },
         "nb" : {
