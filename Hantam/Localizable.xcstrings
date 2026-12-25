@@ -51871,7 +51871,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widżety ekranu początkowego"
+            "value" : "Widżety ekranu głównego"
           }
         },
         "sv" : {
@@ -90883,7 +90883,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oglądaj swój pixel art na ekranie początkowym bez otwierania aplikacji."
+            "value" : "Oglądaj swój pixel art na ekranie głównym bez otwierania aplikacji."
           }
         },
         "sv" : {
