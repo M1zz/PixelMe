@@ -247,13 +247,14 @@ struct HantamShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: MakePatternIntent(),
-            phrases: ["Make a pattern with \(.applicationName)", "Turn a photo into a pattern with \(.applicationName)"],
+            phrases: ["Create a new pattern in \(.applicationName)", "Make a pattern with \(.applicationName)", "Turn a photo into a pattern with \(.applicationName)"],
             shortTitle: "Make a Pattern",
             systemImageName: "square.grid.3x3"
         )
         AppShortcut(
             intent: PatternShoppingListIntent(),
             phrases: [
+                "Show me my shopping list in \(.applicationName)",
                 "Shopping list for \(\.$target) in \(.applicationName)",
                 "What do I need for \(\.$target) in \(.applicationName)",
                 "Get a shopping list from \(.applicationName)"
@@ -264,6 +265,7 @@ struct HantamShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ExportPatternPDFIntent(),
             phrases: [
+                "Make a printable PDF of my pattern in \(.applicationName)",
                 "Make a PDF of \(\.$target) in \(.applicationName)",
                 "Print a pattern from \(.applicationName)"
             ],
