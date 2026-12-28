@@ -50,6 +50,10 @@ struct PatternDetailView: View {
     private var canPrint: Bool { subscription.allows(.printablePDF) }
     private var cleanImage: Bool { subscription.allows(.cleanImage) }
     private var isSaved: Bool { store.contains(pattern) }
+    /// 무료 한도에 막혀 저장되지 않은 도안을, 가장 오래된 도안 자리에 넣을지 묻는 중인가.
+    @State private var confirmsSwap = false
+    /// 보관함에서 가장 오래된 도안 (새 도안이 맨 앞에 서므로 맨 뒤).
+    private var oldestSaved: BeadPattern? { store.patterns.last }
 
     /// 화면에서 한 칸의 기본 크기 (pt). `fit` 은 도안 판이 설 자리. 없으면 화면 폭에 맞춘다.
     private func baseCell(fit: CGSize? = nil) -> CGFloat {
@@ -86,7 +90,10 @@ struct PatternDetailView: View {
                 Color.hantamBackground.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 16) {
-                        if !isSaved { saveLimitBanner }
+                        if !isSaved {
+                            saveLimitBanner
+                            swapButton
+                        }
                         // 펼친 화면에서는 결과 쪽 판에 크게 서므로 여기서는 그리지 않는다.
                         if !fold.isUnfolded { chart() }
                         stylePicker
@@ -176,6 +183,11 @@ struct PatternDetailView: View {
             }
             .sheet(item: $paywallReason) { reason in
                 PaywallView(reason: reason)
+            }
+            .confirmationDialog(Text("Replace “\(oldestSaved?.title ?? "")”?"),
+                                isPresented: $confirmsSwap, titleVisibility: .visible) {
+                Button("Save and replace", role: .destructive) { swapWithOldest() }
+                Button("Cancel", role: .cancel) {}
             }
             .sheet(item: $shareItems) { items in
                 ActivityView(items: items.items)
@@ -346,6 +358,27 @@ struct PatternDetailView: View {
             .background(Color.white, in: Capsule())
     }
 
+    /// 돈을 내지 않고 이 도안을 남기는 길: 가장 오래된 도안과 바꿔 저장한다.
+    @ViewBuilder
+    private var swapButton: some View {
+        if oldestSaved != nil {
+            Button { confirmsSwap = true } label: {
+                Label("Save this in place of your oldest pattern", systemImage: "arrow.triangle.2.circlepath")
+                    .font(.body)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .foregroundStyle(Color.hantamInk)
+        }
+    }
+
+    private func swapWithOldest() {
+        guard !isSaved, let oldest = oldestSaved else { return }
+        store.delete(oldest)
+        store.save(pattern)
+        HantamEvent.track("pattern_saved_by_swap")
+    }
+
     private var saveLimitBanner: some View {
         Button { paywallReason = .patternSaveLimit } label: {
             HStack(spacing: 10) {
@@ -437,6 +470,7 @@ struct PatternDetailView: View {
                 Button { paywallReason = .patternSaveLimit } label: {
                     Label("This pattern isn’t saved", systemImage: "tray")
                 }
+                swapButton
             }
             Section {
                 // 펼친 화면에서는 결과 쪽 판에 크게 서므로 여기서는 그리지 않는다.
