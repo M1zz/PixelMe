@@ -92,6 +92,8 @@ struct PatternMakerView: View {
                     .safeAreaInset(edge: .bottom) { createButton }
                 }
             }
+            // 피사계 심도: 요금제 시트가 뜬 동안 만들던 화면이 뒤로 물러난다.
+            .leeoDepth(paywallReason != nil)
             .navigationTitle(Text("New pattern"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
