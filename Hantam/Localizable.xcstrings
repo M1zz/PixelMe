@@ -16270,7 +16270,7 @@
         }
       }
     },
-    "Bigger text never gets cut off — the screen rearranges itself neatly." : {
+    "Bigger text never gets cut off. The screen rearranges itself neatly." : {
       "comment" : "Roadmap item detail: Dynamic Type layouts",
       "localizations" : {
         "ko" : {
@@ -16288,7 +16288,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bigger text never gets cut off — the screen rearranges itself neatly."
+            "value" : "Bigger text never gets cut off. The screen rearranges itself neatly."
           }
         },
         "zh-Hans" : {
@@ -16306,7 +16306,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Крупный текст не обрезается — экран аккуратно перестраивается."
+            "value" : "Крупный текст не обрезается. Экран аккуратно перестраивается."
           }
         },
         "es" : {
@@ -16318,7 +16318,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Größerer Text wird nie abgeschnitten – der Bildschirm ordnet sich übersichtlich neu an."
+            "value" : "Größerer Text wird nie abgeschnitten. Der Bildschirm ordnet sich übersichtlich neu an."
           }
         },
         "fr" : {
@@ -16348,31 +16348,31 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dù tăng cỡ chữ, nội dung vẫn không bị cắt — màn hình tự sắp xếp lại gọn gàng."
+            "value" : "Dù tăng cỡ chữ, nội dung vẫn không bị cắt. Màn hình tự sắp xếp lại gọn gàng."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Větší text se nikdy neořízne – obrazovka se úhledně přeskupí."
+            "value" : "Větší text se nikdy neořízne. Obrazovka se úhledně přeskupí."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Større tekst bliver aldrig klippet af – skærmen arrangerer sig selv pænt."
+            "value" : "Større tekst bliver aldrig klippet af. Skærmen arrangerer sig selv pænt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το μεγαλύτερο κείμενο δεν κόβεται ποτέ — η οθόνη αναδιατάσσεται όμορφα."
+            "value" : "Το μεγαλύτερο κείμενο δεν κόβεται ποτέ. Η οθόνη αναδιατάσσεται όμορφα."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suurempi teksti ei koskaan leikkaudu – näkymä järjestyy siististi uudelleen."
+            "value" : "Suurempi teksti ei koskaan leikkaudu. Näkymä järjestyy siististi uudelleen."
           }
         },
         "id" : {
@@ -16384,7 +16384,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Større tekst blir aldri kuttet – skjermen ordner seg pent på nytt."
+            "value" : "Større tekst blir aldri kuttet. Skjermen ordner seg pent på nytt."
           }
         },
         "nl" : {
@@ -16396,13 +16396,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Większy tekst nigdy nie jest ucinany – ekran sam zgrabnie zmienia układ."
+            "value" : "Większy tekst nigdy nie jest ucinany. Ekran sam zgrabnie zmienia układ."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Större text klipps aldrig av – skärmen ordnar om sig snyggt."
+            "value" : "Större text klipps aldrig av. Skärmen ordnar om sig snyggt."
           }
         },
         "tr" : {
@@ -21112,7 +21112,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hake die Perlen oder das Garn ab, die du hast – die Vorlagen verwenden dann nur diese Farben."
+            "value" : "Hake die Perlen oder das Garn ab, die du hast. Die Vorlagen verwenden dann nur diese Farben."
           }
         },
         "fr" : {
@@ -29055,7 +29055,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "8 профессиональных пресетов — качественный пиксель-арт за раз"
+            "value" : "8 профессиональных пресетов: качественный пиксель-арт за раз"
           }
         },
         "es" : {
@@ -41892,7 +41892,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Меньше цветов — меньше пакетиков бусин к покупке."
+            "value" : "Меньше цветов, меньше пакетиков бусин к покупке."
           }
         },
         "es" : {
@@ -45639,7 +45639,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В бесплатной версии хранится схем: %lld. В Pro — все."
+            "value" : "В бесплатной версии хранится схем: %lld. В Pro можно хранить все."
           }
         },
         "es" : {
@@ -45729,7 +45729,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W wersji darmowej zachowasz do %lld wzorów. W Pro – wszystkie."
+            "value" : "W wersji darmowej zachowasz do %lld wzorów. W Pro, wszystkie."
           }
         },
         "sv" : {
@@ -46311,7 +46311,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Silityshelmet tai ristipisto – oikeasti myytävillä väreillä."
+            "value" : "Silityshelmet tai ristipisto, oikeasti myytävillä väreillä."
           }
         },
         "id" : {
@@ -54123,25 +54123,25 @@
         }
       }
     },
-    "JPEG - Smaller file size, no transparency" : {
+    "JPEG: Smaller file size, no transparency" : {
       "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - 작은 파일 크기, 투명도 없음"
+            "value" : "JPEG: 작은 파일 크기, 투명도 없음"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - ファイルサイズが小さく、透明は非対応"
+            "value" : "JPEG：ファイルサイズが小さく、透明は非対応"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - Smaller file size, no transparency"
+            "value" : "JPEG: Smaller file size, no transparency"
           }
         },
         "zh-Hans" : {
@@ -54159,7 +54159,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG — файл меньше, без прозрачности"
+            "value" : "JPEG: файл меньше, без прозрачности"
           }
         },
         "es" : {
@@ -54171,7 +54171,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – kleinere Datei, keine Transparenz"
+            "value" : "JPEG: kleinere Datei, keine Transparenz"
           }
         },
         "fr" : {
@@ -54195,73 +54195,73 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - ไฟล์เล็กกว่า ไม่รองรับความโปร่งใส"
+            "value" : "JPEG: ไฟล์เล็กกว่า ไม่รองรับความโปร่งใส"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - tệp nhỏ hơn, không trong suốt"
+            "value" : "JPEG: tệp nhỏ hơn, không trong suốt"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – menší soubor, bez průhlednosti"
+            "value" : "JPEG: menší soubor, bez průhlednosti"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – mindre fil, ingen gennemsigtighed"
+            "value" : "JPEG: mindre fil, ingen gennemsigtighed"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG — μικρότερο αρχείο, χωρίς διαφάνεια"
+            "value" : "JPEG: μικρότερο αρχείο, χωρίς διαφάνεια"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – pienempi tiedosto, ei läpinäkyvyyttä"
+            "value" : "JPEG: pienempi tiedosto, ei läpinäkyvyyttä"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG - ukuran file lebih kecil, tanpa transparansi"
+            "value" : "JPEG: ukuran file lebih kecil, tanpa transparansi"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – mindre fil, ingen gjennomsiktighet"
+            "value" : "JPEG: mindre fil, ingen gjennomsiktighet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – kleiner bestand, geen transparantie"
+            "value" : "JPEG: kleiner bestand, geen transparantie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – mniejszy plik, bez przezroczystości"
+            "value" : "JPEG: mniejszy plik, bez przezroczystości"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – mindre fil, ingen transparens"
+            "value" : "JPEG: mindre fil, ingen transparens"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG – daha küçük dosya, saydamlık yok"
+            "value" : "JPEG: daha küçük dosya, saydamlık yok"
           }
         },
         "ar" : {
@@ -69120,25 +69120,25 @@
         }
       }
     },
-    "PDF - Vector format, scalable" : {
+    "PDF: Vector format, scalable" : {
       "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - 벡터 형식, 확대 가능"
+            "value" : "PDF: 벡터 형식, 확대 가능"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - ベクター形式、拡大しても劣化なし"
+            "value" : "PDF：ベクター形式、拡大しても劣化なし"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - Vector format, scalable"
+            "value" : "PDF: Vector format, scalable"
           }
         },
         "zh-Hans" : {
@@ -69156,7 +69156,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF — векторный формат, масштабируется"
+            "value" : "PDF: векторный формат, масштабируется"
           }
         },
         "es" : {
@@ -69168,7 +69168,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – Vektorformat, skalierbar"
+            "value" : "PDF: Vektorformat, skalierbar"
           }
         },
         "fr" : {
@@ -69192,73 +69192,73 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - เวกเตอร์ ขยายได้ไม่แตก"
+            "value" : "PDF: เวกเตอร์ ขยายได้ไม่แตก"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - định dạng vector, phóng to không vỡ"
+            "value" : "PDF: định dạng vector, phóng to không vỡ"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektorový formát, škálovatelný"
+            "value" : "PDF: vektorový formát, škálovatelný"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektorformat, kan skaleres"
+            "value" : "PDF: vektorformat, kan skaleres"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF — διανυσματική μορφή, κλιμακώσιμη"
+            "value" : "PDF: διανυσματική μορφή, κλιμακώσιμη"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektorimuoto, skaalautuva"
+            "value" : "PDF: vektorimuoto, skaalautuva"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF - format vektor, bisa diskalakan"
+            "value" : "PDF: format vektor, bisa diskalakan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektorformat, skalerbart"
+            "value" : "PDF: vektorformat, skalerbart"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pdf – vectorformaat, schaalbaar"
+            "value" : "Pdf: vectorformaat, schaalbaar"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – format wektorowy, skalowalny"
+            "value" : "PDF: format wektorowy, skalowalny"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektorformat, skalbart"
+            "value" : "PDF: vektorformat, skalbart"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF – vektör biçimi, ölçeklenebilir"
+            "value" : "PDF: vektör biçimi, ölçeklenebilir"
           }
         },
         "ar" : {
@@ -69718,25 +69718,25 @@
         }
       }
     },
-    "PNG - Lossless, supports transparency" : {
+    "PNG: Lossless, supports transparency" : {
       "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - 무손실, 투명도 지원"
+            "value" : "PNG: 무손실, 투명도 지원"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - 劣化なし、透明に対応"
+            "value" : "PNG：劣化なし、透明に対応"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - Lossless, supports transparency"
+            "value" : "PNG: Lossless, supports transparency"
           }
         },
         "zh-Hans" : {
@@ -69754,7 +69754,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG — без потерь, поддерживает прозрачность"
+            "value" : "PNG: без потерь, поддерживает прозрачность"
           }
         },
         "es" : {
@@ -69766,7 +69766,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – verlustfrei, mit Transparenz"
+            "value" : "PNG: verlustfrei, mit Transparenz"
           }
         },
         "fr" : {
@@ -69790,73 +69790,73 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - ไม่สูญเสียคุณภาพ รองรับความโปร่งใส"
+            "value" : "PNG: ไม่สูญเสียคุณภาพ รองรับความโปร่งใส"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - không mất chất lượng, hỗ trợ trong suốt"
+            "value" : "PNG: không mất chất lượng, hỗ trợ trong suốt"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – bezeztrátový, podporuje průhlednost"
+            "value" : "PNG: bezeztrátový, podporuje průhlednost"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – tabsfri, understøtter gennemsigtighed"
+            "value" : "PNG: tabsfri, understøtter gennemsigtighed"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG — χωρίς απώλειες, υποστηρίζει διαφάνεια"
+            "value" : "PNG: χωρίς απώλειες, υποστηρίζει διαφάνεια"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – häviötön, tukee läpinäkyvyyttä"
+            "value" : "PNG: häviötön, tukee läpinäkyvyyttä"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG - tanpa kehilangan kualitas, mendukung transparansi"
+            "value" : "PNG: tanpa kehilangan kualitas, mendukung transparansi"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – tapsfri, støtter gjennomsiktighet"
+            "value" : "PNG: tapsfri, støtter gjennomsiktighet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – verliesvrij, ondersteunt transparantie"
+            "value" : "PNG: verliesvrij, ondersteunt transparantie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – bezstratny, obsługuje przezroczystość"
+            "value" : "PNG: bezstratny, obsługuje przezroczystość"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – förlustfritt, stöder transparens"
+            "value" : "PNG: förlustfritt, stöder transparens"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PNG – kayıpsız, saydamlığı destekler"
+            "value" : "PNG: kayıpsız, saydamlığı destekler"
           }
         },
         "ar" : {
@@ -72895,44 +72895,44 @@
         }
       }
     },
-    "Pay once, use forever — save vs 3 yrs subscription" : {
+    "Pay once, use forever. Save vs 3 yrs subscription" : {
       "comment" : "A label explaining the benefits of purchasing the lifetime plan.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 번 결제로 평생 이용 — 3년 구독보다 저렴해요"
+            "value" : "한 번 결제로 평생 이용. 3년 구독보다 저렴해요"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1回のお支払いでずっと使える — 3年間のサブスクよりお得"
+            "value" : "1回のお支払いでずっと使える。3年間のサブスクよりお得"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pay once, use forever — save vs 3 yrs subscription"
+            "value" : "Pay once, use forever. Save vs 3 yrs subscription"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次付费，永久使用——比订阅 3 年更划算"
+            "value" : "一次付费，永久使用。比订阅 3 年更划算"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一次付費，永久使用——比訂閱 3 年更划算"
+            "value" : "一次付費，永久使用。比訂閱 3 年更划算"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заплатите один раз — пользуйтесь всегда: выгоднее подписки на 3 года"
+            "value" : "Заплатите один раз. Пользуйтесь всегда: выгоднее подписки на 3 года"
           }
         },
         "es" : {
@@ -72944,7 +72944,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einmal zahlen, für immer nutzen – günstiger als 3 Jahre Abo"
+            "value" : "Einmal zahlen, für immer nutzen. Günstiger als 3 Jahre Abo"
           }
         },
         "fr" : {
@@ -72974,67 +72974,67 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trả một lần, dùng mãi — tiết kiệm hơn đăng ký 3 năm"
+            "value" : "Trả một lần, dùng mãi. Tiết kiệm hơn đăng ký 3 năm"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaplať jednou, používej navždy – úspora oproti 3 letům předplatného"
+            "value" : "Zaplať jednou, používej navždy. Úspora oproti 3 letům předplatného"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betal én gang, brug for evigt – spar i forhold til 3 års abonnement"
+            "value" : "Betal én gang, brug for evigt. Spar i forhold til 3 års abonnement"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πλήρωσε μία φορά, χρησιμοποίησέ το για πάντα — εξοικονόμηση σε σχέση με 3 χρόνια συνδρομής"
+            "value" : "Πλήρωσε μία φορά, χρησιμοποίησέ το για πάντα. Εξοικονόμηση σε σχέση με 3 χρόνια συνδρομής"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maksa kerran, käytä ikuisesti – säästät verrattuna 3 vuoden tilaukseen"
+            "value" : "Maksa kerran, käytä ikuisesti. Säästät verrattuna 3 vuoden tilaukseen"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bayar sekali, pakai selamanya — lebih hemat dari langganan 3 tahun"
+            "value" : "Bayar sekali, pakai selamanya. Lebih hemat dari langganan 3 tahun"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betal én gang, bruk for alltid – spar sammenlignet med 3 års abonnement"
+            "value" : "Betal én gang, bruk for alltid. Spar sammenlignet med 3 års abonnement"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eenmalig betalen, voor altijd gebruiken – goedkoper dan 3 jaar abonnement"
+            "value" : "Eenmalig betalen, voor altijd gebruiken. Goedkoper dan 3 jaar abonnement"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapłać raz, korzystaj zawsze – taniej niż 3 lata subskrypcji"
+            "value" : "Zapłać raz, korzystaj zawsze. Taniej niż 3 lata subskrypcji"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betala en gång, använd för alltid – spara jämfört med 3 års prenumeration"
+            "value" : "Betala en gång, använd för alltid. Spara jämfört med 3 års prenumeration"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir kez öde, sonsuza dek kullan – 3 yıllık aboneliğe göre tasarruf et"
+            "value" : "Bir kez öde, sonsuza dek kullan. 3 yıllık aboneliğe göre tasarruf et"
           }
         },
         "ar" : {
@@ -73086,7 +73086,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Один платёж — и навсегда ваше"
+            "value" : "Один платёж, и навсегда ваше"
           }
         },
         "es" : {
@@ -73538,7 +73538,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perler, Hama, Artkal и DMC — товарные знаки их владельцев. Цвета на экране могут немного отличаться от настоящих."
+            "value" : "Perler, Hama, Artkal и DMC являются товарными знаками их владельцев. Цвета на экране могут немного отличаться от настоящих."
           }
         },
         "es" : {
@@ -73692,7 +73692,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perler, Hama, Artkal и DMC — товарные знаки их владельцев. Hantam не связан с этими компаниями."
+            "value" : "Perler, Hama, Artkal и DMC являются товарными знаками их владельцев. Hantam не связан с этими компаниями."
           }
         },
         "es" : {
@@ -73846,7 +73846,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бусины Perler, Hama, Artkal и мулине DMC. Номер каждого цвета и нужное количество — на виду."
+            "value" : "Бусины Perler, Hama, Artkal и мулине DMC. Номер каждого цвета и нужное количество всегда на виду."
           }
         },
         "es" : {
@@ -88067,25 +88067,25 @@
         }
       }
     },
-    "SVG - Web-friendly vector format" : {
+    "SVG: Web-friendly vector format" : {
       "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - 웹 친화적 벡터 형식"
+            "value" : "SVG: 웹 친화적 벡터 형식"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - Webに適したベクター形式"
+            "value" : "SVG：Webに適したベクター形式"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - Web-friendly vector format"
+            "value" : "SVG: Web-friendly vector format"
           }
         },
         "zh-Hans" : {
@@ -88103,7 +88103,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG — векторный формат для сайтов"
+            "value" : "SVG: векторный формат для сайтов"
           }
         },
         "es" : {
@@ -88115,7 +88115,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – webfreundliches Vektorformat"
+            "value" : "SVG: webfreundliches Vektorformat"
           }
         },
         "fr" : {
@@ -88139,73 +88139,73 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - เวกเตอร์ที่เหมาะกับเว็บ"
+            "value" : "SVG: เวกเตอร์ที่เหมาะกับเว็บ"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - định dạng vector thân thiện với web"
+            "value" : "SVG: định dạng vector thân thiện với web"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – vektorový formát vhodný pro web"
+            "value" : "SVG: vektorový formát vhodný pro web"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – vektorformat, der egner sig til nettet"
+            "value" : "SVG: vektorformat, der egner sig til nettet"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG — διανυσματική μορφή φιλική προς το διαδίκτυο"
+            "value" : "SVG: διανυσματική μορφή φιλική προς το διαδίκτυο"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – verkkoon sopiva vektorimuoto"
+            "value" : "SVG: verkkoon sopiva vektorimuoto"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG - format vektor ramah web"
+            "value" : "SVG: format vektor ramah web"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – vektorformat som passer for nettet"
+            "value" : "SVG: vektorformat som passer for nettet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – webvriendelijk vectorformaat"
+            "value" : "SVG: webvriendelijk vectorformaat"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – format wektorowy dobry do sieci"
+            "value" : "SVG: format wektorowy dobry do sieci"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – vektorformat som passar webben"
+            "value" : "SVG: vektorformat som passar webben"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SVG – web dostu vektör biçimi"
+            "value" : "SVG: web dostu vektör biçimi"
           }
         },
         "ar" : {
@@ -96776,146 +96776,146 @@
         }
       }
     },
-    "Start Weekly — %@" : {
+    "Start Weekly: %@" : {
       "comment" : "A button label that announces the cost of a weekly subscription. The argument is the price of a weekly subscription.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "주간 구독 시작 — %@"
+            "value" : "주간 구독 시작: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "週額プランを開始 — %@"
+            "value" : "週額プランを開始：%@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Weekly — %@"
+            "value" : "Start Weekly: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开始周订阅 — %@"
+            "value" : "开始周订阅：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開始每週訂閱 — %@"
+            "value" : "開始每週訂閱：%@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка на неделю — %@"
+            "value" : "Подписка на неделю: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empezar suscripción semanal — %@"
+            "value" : "Empezar suscripción semanal: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wöchentlich starten – %@"
+            "value" : "Wöchentlich starten: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Commencer l’abonnement hebdomadaire — %@"
+            "value" : "Commencer l’abonnement hebdomadaire: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inizia con il piano settimanale — %@"
+            "value" : "Inizia con il piano settimanale: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Começar semanal — %@"
+            "value" : "Começar semanal: %@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เริ่มแบบรายสัปดาห์ — %@"
+            "value" : "เริ่มแบบรายสัปดาห์: %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bắt đầu gói tuần — %@"
+            "value" : "Bắt đầu gói tuần: %@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Začít s týdenním předplatným – %@"
+            "value" : "Začít s týdenním předplatným: %@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start ugentligt – %@"
+            "value" : "Start ugentligt: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έναρξη εβδομαδιαίας συνδρομής — %@"
+            "value" : "Έναρξη εβδομαδιαίας συνδρομής: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aloita viikkotilaus – %@"
+            "value" : "Aloita viikkotilaus: %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mulai langganan mingguan — %@"
+            "value" : "Mulai langganan mingguan: %@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start ukentlig – %@"
+            "value" : "Start ukentlig: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start weekabonnement – %@"
+            "value" : "Start weekabonnement: %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozpocznij subskrypcję tygodniową – %@"
+            "value" : "Rozpocznij subskrypcję tygodniową: %@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starta veckovis – %@"
+            "value" : "Starta veckovis: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haftalığı başlat — %@"
+            "value" : "Haftalığı başlat: %@"
           }
         },
         "ar" : {
@@ -133431,7 +133431,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Первый год — %1$@, затем %2$@ в год. Продлевается автоматически, если не отменить подписку минимум за 24 часа до конца периода."
+            "value" : "Первый год: %1$@, затем %2$@ в год. Продлевается автоматически, если не отменить подписку минимум за 24 часа до конца периода."
           }
         },
         "es" : {
@@ -136819,7 +136819,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бесплатные схемы умещаются на одной основе. В Plus — до 4 × 4 основ."
+            "value" : "Бесплатные схемы умещаются на одной основе. В Plus: до 4 × 4 основ."
           }
         },
         "es" : {
@@ -136973,7 +136973,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бесплатные схемы — до 40 крестиков. В Plus — до 200."
+            "value" : "Бесплатные схемы: до 40 крестиков. В Plus: до 200."
           }
         },
         "es" : {
@@ -137127,7 +137127,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В бесплатной версии хранится схем: %lld. В Plus — все."
+            "value" : "В бесплатной версии хранится схем: %lld. В Plus можно хранить все."
           }
         },
         "es" : {
@@ -137217,7 +137217,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W wersji darmowej zachowasz do %lld wzorów. W Plus – wszystkie."
+            "value" : "W wersji darmowej zachowasz do %lld wzorów. W Plus, wszystkie."
           }
         },
         "sv" : {
@@ -137411,7 +137411,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giver farver og antal til et gemt mønster som tekst – med lidt ekstra af perlerne."
+            "value" : "Giver farver og antal til et gemt mønster som tekst, med lidt ekstra af perlerne."
           }
         },
         "de" : {
@@ -137507,7 +137507,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Возвращает текстом цвета и количество для сохранённой схемы, для бусин — с запасом."
+            "value" : "Возвращает текстом цвета и количество для сохранённой схемы, для бусин с запасом."
           }
         },
         "sv" : {

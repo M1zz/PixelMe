@@ -159,7 +159,7 @@ struct PatternMakerView: View {
                 .foregroundStyle(Color.hantamInk)
                 .multilineTextAlignment(.center)
             Text("Pets, faces, logos and characters all work. Photos with a clear subject turn out best.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             PhotosPicker(selection: $pickerItem, matching: .images) {
@@ -209,7 +209,7 @@ struct PatternMakerView: View {
     private var previewInfo: some View {
         if let preview {
             Text(PatternRenderer.infoLines(for: preview).dropFirst().joined(separator: " · "))
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .leeoRolling(PatternRenderer.infoLines(for: preview))
@@ -235,7 +235,7 @@ struct PatternMakerView: View {
                 }
                 if !newDesign {
                     Text(settings.material.kindName)
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -293,7 +293,7 @@ struct PatternMakerView: View {
                 }
                 Stepper(value: $settings.longestSide, in: m.minSide...(bigAllowed ? m.proMaxSide : m.freeMaxSide)) {
                     Text("Longest side: \(settings.longestSide)")
-                        .font(.subheadline)
+                        .font(.body)
                         .leeoRolling(settings.longestSide)
                 }
                 if !bigAllowed {
@@ -304,7 +304,7 @@ struct PatternMakerView: View {
                               ? LocalizedStringKey("Free patterns fit one pegboard. Plus goes up to 4 × 4 boards.")
                               : LocalizedStringKey("Free patterns go up to 40 stitches. Plus goes up to 200."),
                               systemImage: "lock.fill")
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(Color.hantamAccent)
                             .multilineTextAlignment(.leading)
                     }
@@ -329,17 +329,17 @@ struct PatternMakerView: View {
         return VStack(spacing: 2) {
             HStack(spacing: 3) {
                 Text("\(side)")
-                    .font(.callout.bold())
+                    .font(.body.bold())
                 if locked { Image(systemName: "lock.fill").font(.caption2).accessibilityHidden(true) }
             }
             if let b = m.boardSize {
                 let n = (side + b - 1) / b
                 Text("\(n * n) boards")
-                    .font(.caption2)
+                    .font(.body)
             } else {
                 let cm = Double(side) / (Double(settings.fabricCount) / 2.54)
                 Text(String(format: "%.0f cm", cm))
-                    .font(.caption2)
+                    .font(.body)
             }
         }
         .foregroundStyle(selected ? Color.white : Color.hantamInk)
@@ -357,7 +357,7 @@ struct PatternMakerView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("Up to \(settings.maxColors) colors")
-                        .font(.subheadline)
+                        .font(.body)
                         .leeoRolling(settings.maxColors)
                     Spacer()
                 }
@@ -370,7 +370,7 @@ struct PatternMakerView: View {
                 .accessibilityValue(Text("Up to \(settings.maxColors) colors"))
                 if !newDesign {
                     Text("Fewer colors means fewer bags of beads to buy.")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -422,7 +422,7 @@ struct PatternMakerView: View {
         } else {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .accessibilityAddTraits(.isHeader)
             content()

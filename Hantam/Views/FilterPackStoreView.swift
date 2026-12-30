@@ -40,7 +40,7 @@ struct FilterPackStoreView: View {
                             Task { await packManager.restorePurchases() }
                         } label: {
                             Text("Restore Purchases")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.gray)
                         }
                         .padding(.top, 8)
@@ -84,7 +84,7 @@ private struct StoreHeaderView: View {
                 )
 
             Text("Unique filter + palette combos for every style")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(.gray)
                 .multilineTextAlignment(.center)
         }
@@ -130,7 +130,7 @@ private struct FilterPackCard: View {
                         }
 
                         Text(pack.description)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.gray)
                             .lineLimit(2)
                     }
@@ -139,7 +139,7 @@ private struct FilterPackCard: View {
 
                     if !isOwned {
                         Text(price)
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(.body, weight: .bold))
                             .foregroundColor(Color(pack.accentColor))
                     }
                 }
@@ -195,7 +195,7 @@ private struct FilterPreviewChip: View {
 
     var body: some View {
         Text(name)
-            .font(.system(size: 10, weight: .medium))
+            .font(.system(.body, weight: .medium))
             .foregroundColor(accentColor)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
@@ -233,7 +233,7 @@ struct FilterPackDetailView: View {
                                 .foregroundColor(.white)
 
                             Text(pack.description)
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundColor(.gray)
                                 .multilineTextAlignment(.center)
                                 .padding(.horizontal)
@@ -293,7 +293,7 @@ struct FilterPackDetailView: View {
                                         Text("Buy for \(price)")
                                     }
                                 }
-                                .font(.system(size: 16, weight: .bold))
+                                .font(.system(.body, weight: .bold))
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 54)
@@ -313,7 +313,7 @@ struct FilterPackDetailView: View {
                                 Image(systemName: "checkmark.seal.fill")
                                 Text("You own this pack")
                             }
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundColor(.green)
                             .frame(maxWidth: .infinity)
                             .frame(height: 54)
@@ -326,7 +326,7 @@ struct FilterPackDetailView: View {
 
                         if let error = packManager.errorMessage {
                             Text(error)
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.red)
                                 .padding(.horizontal)
                         }
@@ -362,10 +362,10 @@ private struct FilterDetailRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(filter.name)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundColor(.white)
                 Text(filter.description)
-                    .font(.system(size: 12))
+                    .font(.body)
                     .foregroundColor(.gray)
             }
 
@@ -385,7 +385,7 @@ private struct PaletteDetailRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(palette.name)
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(.body, weight: .medium))
                 .foregroundColor(.white)
 
             HStack(spacing: 0) {

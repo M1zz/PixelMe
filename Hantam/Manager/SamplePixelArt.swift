@@ -1608,7 +1608,7 @@ struct SampleArtGalleryView: View {
                     Spacer()
                     Text("Sample Gallery").font(.system(size: 18, weight: .bold))
                     Spacer()
-                    Text("\(filteredSamples.count)").font(.system(size: 14)).foregroundColor(.gray)
+                    Text("\(filteredSamples.count)").font(.body).foregroundColor(.gray)
                 }
                 .padding()
                 .foregroundColor(.white)
@@ -1663,7 +1663,7 @@ struct FilterChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                .font(.system(.body, weight: isSelected ? .semibold : .regular))
                 .foregroundColor(isSelected ? .black : .white)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -1685,12 +1685,12 @@ struct SampleArtCard: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
 
                 Text(LocalizedStringKey(sample.name))
-                    .font(.system(size: 11, weight: .medium))
+                    .font(.system(.body, weight: .medium))
                     .foregroundColor(.white)
                     .lineLimit(1)
 
                 Text(sample.boardSize.rawValue)
-                    .font(.system(size: 9))
+                    .font(.body)
                     .foregroundColor(.gray)
             }
             .padding(10)

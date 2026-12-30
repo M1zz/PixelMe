@@ -40,7 +40,7 @@ extension HantamSpec {
               detail: NSLocalizedString("VoiceOver reads every button and tool, in the right order.", comment: "Roadmap item detail: better VoiceOver support")),
         .init(id: "a11y.largetext", status: .building,
               title: NSLocalizedString("Layouts that fit larger text", comment: "Roadmap item: Dynamic Type layouts"),
-              detail: NSLocalizedString("Bigger text never gets cut off — the screen rearranges itself neatly.", comment: "Roadmap item detail: Dynamic Type layouts")),
+              detail: NSLocalizedString("Bigger text never gets cut off. The screen rearranges itself neatly.", comment: "Roadmap item detail: Dynamic Type layouts")),
         .init(id: "a11y.contrast", status: .building,
               title: NSLocalizedString("Easier-to-see colors and contrast", comment: "Roadmap item: contrast and color"),
               detail: NSLocalizedString("Everything stays readable with Increase Contrast on or if colors are hard to tell apart.", comment: "Roadmap item detail: contrast and color")),

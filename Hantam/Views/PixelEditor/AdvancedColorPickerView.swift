@@ -39,7 +39,7 @@ struct AdvancedColorPickerView: View {
                         RoundedRectangle(cornerRadius: 12)
                             .fill(selectedColor.swiftUIColor)
                             .frame(width: 60, height: 60)
-                            .overlay(Text("이전").font(.caption2).foregroundStyle(.white))
+                            .overlay(Text("이전").font(.body).foregroundStyle(.white))
                     }
                     .padding(.horizontal)
 
@@ -177,12 +177,12 @@ private struct SliderRow: View {
     var body: some View {
         HStack(spacing: 8) {
             Text(label)
-                .font(.system(.caption, design: .monospaced))
+                .font(.system(.body, design: .monospaced))
                 .frame(width: 20)
             Slider(value: $value, in: range)
                 .tint(color)
             Text("\(Int(value))")
-                .font(.system(.caption, design: .monospaced))
+                .font(.system(.body, design: .monospaced))
                 .frame(width: 36, alignment: .trailing)
         }
     }

@@ -223,7 +223,7 @@ enum PatternRenderer {
                         header = String(format: NSLocalizedString("Page %lld of %lld · columns %lld–%lld, rows %lld–%lld", comment: "PDF: stitch chart page header"),
                                         ty * across + tx + 1, across * down, xr.lowerBound + 1, xr.upperBound, yr.lowerBound + 1, yr.upperBound)
                     }
-                    _ = drawText("\(p.title) — \(header)", at: CGPoint(x: margin, y: margin), width: page.width - margin * 2,
+                    _ = drawText("\(p.title) · \(header)", at: CGPoint(x: margin, y: margin), width: page.width - margin * 2,
                                  font: .systemFont(ofSize: 10, weight: .semibold), color: .darkGray)
                     let origin = CGPoint(x: margin + 16, y: gridTop)
                     let g = ctx.cgContext
@@ -283,9 +283,9 @@ enum PatternRenderer {
         for u in p.colorUsage {
             if p.material.kind == .bead {
                 let spare = Int((Double(u.count) * 1.1).rounded(.up))
-                lines.append("\(u.color.code) \(u.color.name) — \(u.count) (+\(spare - u.count))")
+                lines.append("\(u.color.code) \(u.color.name): \(u.count) (+\(spare - u.count))")
             } else {
-                lines.append("\(u.color.code) \(u.color.name) — \(u.count)")
+                lines.append("\(u.color.code) \(u.color.name): \(u.count)")
             }
         }
         return lines.joined(separator: "\n")

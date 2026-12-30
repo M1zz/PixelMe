@@ -15,11 +15,11 @@ struct CreatorColorPaletteView: View {
         VStack(spacing: 10) {
             HStack {
                 Text("Color Palette")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(.body, weight: .medium))
                     .foregroundColor(.gray)
                 Spacer()
                 Text("Tap to select, hold to edit")
-                    .font(.system(size: 11))
+                    .font(.body)
                     .foregroundColor(.gray.opacity(0.7))
             }
             .padding(.horizontal, 20)
@@ -117,7 +117,7 @@ struct ColorEditorSheetView: View {
 
                 VStack(spacing: 10) {
                     Text("Quick Colors")
-                        .font(.system(size: 14, weight: .medium))
+                        .font(.system(.body, weight: .medium))
                         .foregroundColor(.gray)
 
                     LazyVGrid(columns: Array(repeating: GridItem(spacing: 10), count: 6), spacing: 10) {

@@ -63,23 +63,27 @@ struct RowWidgetView: View {
             Image(systemName: "square.grid.3x3.fill").accessibilityLabel(Text("Pattern progress"))
         } else {
             Text("Open a pattern and count rows as you go")
-                .font(.subheadline.weight(.semibold))
-                .minimumScaleFactor(0.8)
+                .font(.body.weight(.semibold))
         }
     }
 
     private func progress(_ making: Making) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(making.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Text(making.title).font(.body).foregroundStyle(.secondary).lineLimit(1)
             Text("Row \(making.done) of \(making.rows)").font(.headline).monospacedDigit().lineLimit(2).minimumScaleFactor(0.7)
             ProgressView(value: making.fraction).tint(tint).accessibilityHidden(true)
             Spacer(minLength: 0)
             if making.isFinished {
-                Label("All rows done", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(tint)
-                    .lineLimit(2).minimumScaleFactor(0.8)
+                Label("All rows done", systemImage: "checkmark.circle.fill").font(.body.weight(.semibold)).foregroundStyle(tint)
+                    .lineLimit(2)
             } else {
                 Button(intent: FinishRowIntent()) {
-                    Label("Row done", systemImage: "checkmark").font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
+                    // 글이 긴 언어에서는 체크 그림을 빼고 글만 보인다.
+                    ViewThatFits(in: .horizontal) {
+                        Label("Row done", systemImage: "checkmark")
+                        Text("Row done")
+                    }
+                    .font(.body.weight(.semibold)).lineLimit(1).frame(maxWidth: .infinity)
                 }
                 .tint(tint)
             }

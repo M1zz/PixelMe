@@ -100,7 +100,7 @@ private struct PatternIndexRow: View {
                     .foregroundStyle(.primary)
                     .lineLimit(2)
                 Text(verbatim: "\(pattern.material.brandName) · \(pattern.width)×\(pattern.height)")
-                    .font(.subheadline.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)

@@ -263,7 +263,7 @@ struct PatternDetailView: View {
         return VStack(alignment: .leading, spacing: 8) {
             if !newDesign {
                 Text("Tap a square to change it")
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
             ScrollView(.horizontal, showsIndicators: false) {
@@ -305,7 +305,7 @@ struct PatternDetailView: View {
         VStack(alignment: .leading, spacing: 4) {
             ForEach(PatternRenderer.infoLines(for: pattern), id: \.self) { line in
                 Text(line)
-                    .font(line == PatternRenderer.infoLines(for: pattern).first ? .headline : .subheadline)
+                    .font(line == PatternRenderer.infoLines(for: pattern).first ? .headline : .body)
                     .foregroundStyle(Color.hantamInk)
             }
         }
@@ -345,13 +345,13 @@ struct PatternDetailView: View {
                         .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 12))
                 }
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
             .foregroundStyle(Color.hantamInk)
             if !cleanImage {
                 // 표시 없는 이미지는 Plus — 누르면 그 자리에서 페이월.
                 Button { paywallReason = .patternCleanImage } label: {
                     Label("Free images carry a small Hantam mark.", systemImage: "lock.fill")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -360,7 +360,7 @@ struct PatternDetailView: View {
 
     private var proBadge: some View {
         Text("PRO")
-            .font(.caption2.weight(.heavy))
+            .font(.body.weight(.heavy))
             .foregroundStyle(Color.hantamAccentFill)
             .padding(.horizontal, 7).padding(.vertical, 3)
             .background(Color.white, in: Capsule())
@@ -423,7 +423,7 @@ struct PatternDetailView: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("Tap to swap")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
             .padding(.bottom, 8)
@@ -432,7 +432,7 @@ struct PatternDetailView: View {
                 Divider()
             }
             Text("Perler, Hama, Artkal and DMC are trademarks of their owners. Colors on screen may differ slightly from the real thing.")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .padding(.top, 10)
         }
@@ -453,12 +453,12 @@ struct PatternDetailView: View {
                         .foregroundStyle(u.color.isLight ? Color.black : Color.white)
                 }
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(u.color.code).font(.subheadline.weight(.semibold))
-                    Text(u.color.name).font(.caption).foregroundStyle(.secondary)
+                    Text(u.color.code).font(.body.weight(.semibold))
+                    Text(u.color.name).font(.body).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Text("\(u.count)")
-                    .font(.subheadline.monospacedDigit().weight(.semibold))
+                    .font(.body.monospacedDigit().weight(.semibold))
                     .leeoRolling(u.count)
                 Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
@@ -500,7 +500,7 @@ struct PatternDetailView: View {
                         .listRowSeparator(.hidden)
                 }
                 Text(PatternRenderer.infoLines(for: pattern).joined(separator: " · "))
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                 if isSaved { MakingRow(pattern: pattern).listRowSeparator(.hidden) }
                 if justCreated, subscription.ownedTier == .pro, let tipJar = subscription.tipJar {
@@ -652,8 +652,8 @@ struct ColorReplaceSheet: View {
                             .frame(width: 30, height: 30)
                             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.black.opacity(0.1)))
                         VStack(alignment: .leading) {
-                            Text(c.code).font(.subheadline.weight(.semibold))
-                            Text(c.name).font(.caption).foregroundStyle(.secondary)
+                            Text(c.code).font(.body.weight(.semibold))
+                            Text(c.name).font(.body).foregroundStyle(.secondary)
                         }
                         Spacer()
                         if c == current { Image(systemName: "checkmark").foregroundStyle(Color.hantamAccent).accessibilityHidden(true) }
