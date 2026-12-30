@@ -216,10 +216,15 @@ struct PatternDetailView: View {
                             guard isEditing else { return }
                             paint(at: loc, cell: cell)
                         }
+                        .transition(.leeoBlur)
                 } else {
-                    ProgressView().frame(width: w, height: h)
+                    // 그리는 동안은 판 모양의 뼈대, 다 그려지면 흐릿했다가 선명해진다.
+                    Rectangle().fill(Color(.systemGray5))
+                        .frame(width: w, height: h)
+                        .leeoSkeleton(true)
                 }
             }
+            .animation(.easeOut(duration: 0.35), value: chartImage != nil)
             .padding(8)
         }
         .frame(height: fit == nil ? min(max(h + 16, 220), 460) : nil)
@@ -331,8 +336,11 @@ struct PatternDetailView: View {
                         .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 12))
                 }
                 Button { copyShoppingList() } label: {
-                    Label(copiedList ? "Copied" : "Copy shopping list",
-                          systemImage: copiedList ? "checkmark" : "cart")
+                    Label {
+                        Text(copiedList ? LocalizedStringKey("Copied") : LocalizedStringKey("Copy shopping list"))
+                    } icon: {
+                        LeeoPhaseIcon(copiedList ? .done : .idle, idle: "cart")
+                    }
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 12))
                 }
@@ -451,6 +459,7 @@ struct PatternDetailView: View {
                 Spacer()
                 Text("\(u.count)")
                     .font(.subheadline.monospacedDigit().weight(.semibold))
+                    .leeoRolling(u.count)
                 Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }

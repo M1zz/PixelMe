@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct PatternIndexHome: View {
     @ObservedObject private var store = PatternStore.shared
@@ -83,8 +84,10 @@ private struct PatternIndexRow: View {
                 Rectangle().fill(Color.white)
                 if let image {
                     Image(uiImage: image).resizable().aspectRatio(contentMode: .fit).padding(4)
+                        .transition(.leeoBlur)
                 }
             }
+            .animation(.easeOut(duration: 0.35), value: image != nil)
             .frame(width: side, height: side)
             .overlay(Rectangle().stroke(Color(.separator), lineWidth: 1))
             .accessibilityHidden(true)

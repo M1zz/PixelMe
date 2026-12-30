@@ -7,6 +7,7 @@
 
 import SwiftUI
 import WidgetKit
+import LeeoKit
 
 struct MakingRow: View {
     let pattern: BeadPattern
@@ -20,6 +21,7 @@ struct MakingRow: View {
                     .font(.headline)
                     .monospacedDigit()
                     .foregroundStyle(Color.hantamInk)
+                    .leeoRolling(done)
             }
             ProgressView(value: Double(done), total: Double(max(1, pattern.height)))
                 .tint(.hantamAccent)

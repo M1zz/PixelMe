@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 /// Shows the pixelated photo effect with advanced options
 struct PixelatedPhotoView: View {
@@ -94,8 +95,7 @@ struct PixelatedPhotoView: View {
 
             // Loading overlay
             if manager.showLoading {
-                Color.black.opacity(0.6)
-                    .ignoresSafeArea()
+                LeeoScrim(dim: 0.6)
 
                 VStack(spacing: 16) {
                     ProgressView()
@@ -2518,7 +2518,7 @@ struct PhotoPreviewView: View {
             }
 
             if manager.showLoading {
-                Color.black.opacity(0.6).ignoresSafeArea()
+                LeeoScrim(dim: 0.6)
                 VStack(spacing: 16) {
                     ProgressView()
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))

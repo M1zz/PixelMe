@@ -150,8 +150,10 @@ struct PatternThumb: View {
                 if let image {
                     Image(uiImage: image).resizable().aspectRatio(contentMode: .fit).padding(8)
                         .accessibilityHidden(true)
+                        .transition(.leeoBlur)
                 }
             }
+            .animation(.easeOut(duration: 0.35), value: image != nil)
             .frame(width: 130, height: 130)
             Text(pattern.title)
                 .font(.subheadline.weight(.semibold))
