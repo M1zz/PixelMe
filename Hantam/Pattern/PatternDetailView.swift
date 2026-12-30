@@ -364,10 +364,14 @@ struct PatternDetailView: View {
         if oldestSaved != nil {
             Button { confirmsSwap = true } label: {
                 Label("Save this in place of your oldest pattern", systemImage: "arrow.triangle.2.circlepath")
-                    .font(.body)
+                    .font(.body.weight(.semibold))
                     .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                    // 아래 '이미지 공유' 단추와 같은 카드 바탕: 글 한 줄이 아니라 누르는 단추로 보이게.
+                    .background(Color.hantamCard, in: RoundedRectangle(cornerRadius: 12))
             }
+            .buttonStyle(.plain)
             .foregroundStyle(Color.hantamInk)
         }
     }
@@ -385,9 +389,10 @@ struct PatternDetailView: View {
                 Image(systemName: "tray.full.fill").accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("This pattern isn’t saved")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                     Text("Free keeps \(PatternStore.freeSaveLimit) patterns. Plus keeps them all.")
-                        .font(.caption)
+                        .font(.body)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Image(systemName: "chevron.forward").accessibilityHidden(true)
