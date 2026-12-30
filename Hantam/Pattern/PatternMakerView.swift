@@ -194,11 +194,15 @@ struct PatternMakerView: View {
                     .aspectRatio(contentMode: .fit)
                     .padding(12)
                     .accessibilityLabel(Text("Pattern preview"))
+                    // 배경을 지우는 동안은 흐릿하게, 끝나면 선명하게.
+                    .leeoBlurIn(!isRemovingBackground)
+                    .transition(.leeoBlur)
             }
             if isWorking || isRemovingBackground {
                 ProgressView().controlSize(.large)
             }
         }
+        .animation(.easeOut(duration: 0.35), value: previewImage != nil)
     }
 
     @ViewBuilder
@@ -208,6 +212,7 @@ struct PatternMakerView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .leeoRolling(PatternRenderer.infoLines(for: preview))
         }
     }
 
@@ -262,6 +267,7 @@ struct PatternMakerView: View {
                 }
                 Stepper(value: $settings.longestSide, in: m.minSide...(bigAllowed ? m.proMaxSide : m.freeMaxSide)) {
                     Text("Longest side: \(settings.longestSide)")
+                        .leeoRolling(settings.longestSide)
                 }
             } else {
             VStack(alignment: .leading, spacing: 12) {
@@ -288,6 +294,7 @@ struct PatternMakerView: View {
                 Stepper(value: $settings.longestSide, in: m.minSide...(bigAllowed ? m.proMaxSide : m.freeMaxSide)) {
                     Text("Longest side: \(settings.longestSide)")
                         .font(.subheadline)
+                        .leeoRolling(settings.longestSide)
                 }
                 if !bigAllowed {
                     Button {
@@ -351,6 +358,7 @@ struct PatternMakerView: View {
                 HStack {
                     Text("Up to \(settings.maxColors) colors")
                         .font(.subheadline)
+                        .leeoRolling(settings.maxColors)
                     Spacer()
                 }
                 Slider(value: Binding(
