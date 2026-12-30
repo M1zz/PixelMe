@@ -23,7 +23,7 @@ struct OnboardingView: View {
                     Spacer()
                     if currentPage < totalPages - 1 {
                         Button("Skip") { completeOnboarding() }
-                            .font(.subheadline.weight(.medium))
+                            .font(.body.weight(.medium))
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 24)
                             .padding(.top, 16)
@@ -117,7 +117,7 @@ private struct OnboardingPage: View {
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
             Text(detail)
-                .font(.callout)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 28)
@@ -163,8 +163,8 @@ private struct SwatchVisual: View {
                     Circle().fill(c.color).frame(width: 34, height: 34)
                         .overlay(Circle().fill(Color.white.opacity(0.85)).padding(11))
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(c.code).font(.subheadline.weight(.semibold))
-                        Text(c.name).font(.caption).foregroundStyle(.secondary)
+                        Text(c.code).font(.body.weight(.semibold))
+                        Text(c.name).font(.body).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Text("×\([212, 148, 97, 41][i % 4])")

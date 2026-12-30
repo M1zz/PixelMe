@@ -330,10 +330,10 @@ struct CreatorContentView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Hantam Plus · Pro")
-                        .font(.subheadline.bold())
+                        .font(.body.bold())
                         .foregroundColor(Color.hantamInk)
                     Text("Printable PDFs · Bigger patterns · No mark")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
 
@@ -410,7 +410,7 @@ struct CreatorContentView: View {
         VStack(spacing: 8) {
             HStack {
                 Text("Reference: \(sample.name)")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(.body, weight: .medium))
                     .foregroundColor(.gray)
                 Spacer()
             }
@@ -427,10 +427,10 @@ struct CreatorContentView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Look at the reference and draw!")
-                        .font(.system(size: 13))
+                        .font(.body)
                         .foregroundColor(.white.opacity(0.8))
                     Text("Tap eye icon to hide/show")
-                        .font(.system(size: 11))
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
 
@@ -455,7 +455,7 @@ struct CreatorContentView: View {
                     .foregroundColor(.white.opacity(0.8))
 
                 Text("or tap the grid icon to load a sample")
-                    .font(.system(size: 14))
+                    .font(.body)
                     .foregroundColor(.white.opacity(0.5))
             }
         }
@@ -546,7 +546,7 @@ struct CreatorContentView: View {
                     .foregroundColor(.white)
                     .accessibilityAddTraits(.isHeader)
                 Text("Choose a size to start drawing pixel art")
-                    .font(.system(size: 14))
+                    .font(.body)
                     .foregroundColor(.gray)
             }
             ScrollView(.vertical, showsIndicators: false) {
@@ -678,7 +678,7 @@ struct CreatorContentView: View {
     private func SettingsSectionHeader(title: String) -> some View {
         HStack {
             Text(title)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(.body, weight: .semibold))
                 .foregroundColor(.gray)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
@@ -824,7 +824,7 @@ struct CreatorContentView: View {
                     Text("Board Size").font(.system(size: 18))
                     Spacer()
                     Text(manager.pixelBoardSize?.rawValue ?? "N/A")
-                        .font(.system(size: 16))
+                        .font(.body)
                         .foregroundColor(.gray)
                     Image(systemName: "chevron.forward")
                         .font(.system(size: 14))
@@ -860,7 +860,7 @@ struct CreatorContentView: View {
                 .padding()
 
                 Text("Warning: Changing board size will clear your current drawing")
-                    .font(.system(size: 14))
+                    .font(.body)
                     .foregroundColor(.orange)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
@@ -905,10 +905,10 @@ struct HomeToolCard: View {
 
             VStack(spacing: 3) {
                 Text(title)
-                    .font(.callout.bold())
+                    .font(.body.bold())
                     .foregroundColor(Color.hantamInk)
                 Text(subtitle)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
             .multilineTextAlignment(.center)
@@ -935,11 +935,11 @@ struct FeatureHighlightCard: View {
                 PixelAnimatedIcon(icon: pixelIcon, size: 28)
 
                 Text(title)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(.body, weight: .bold))
                     .foregroundColor(.white)
 
                 Text(description)
-                    .font(.system(size: 12))
+                    .font(.body)
                     .foregroundColor(.white.opacity(0.5))
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)

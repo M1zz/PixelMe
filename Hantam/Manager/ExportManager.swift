@@ -34,13 +34,13 @@ enum ExportFormat: String, CaseIterable, Identifiable {
     var description: String {
         switch self {
         case .png:
-            return "PNG - Lossless, supports transparency"
+            return "PNG: Lossless, supports transparency"
         case .jpeg:
-            return "JPEG - Smaller file size, no transparency"
+            return "JPEG: Smaller file size, no transparency"
         case .pdf:
-            return "PDF - Vector format, scalable"
+            return "PDF: Vector format, scalable"
         case .svg:
-            return "SVG - Web-friendly vector format"
+            return "SVG: Web-friendly vector format"
         }
     }
 

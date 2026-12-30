@@ -49,9 +49,9 @@ struct SNSShareView: View {
                                             .foregroundColor(Color(AppConfig.continueButtonColor))
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(preset.rawValue)
-                                                .font(.system(size: 16, weight: .semibold))
+                                                .font(.system(.body, weight: .semibold))
                                             Text(preset.sizeLabel)
-                                                .font(.caption)
+                                                .font(.body)
                                                 .foregroundColor(.gray)
                                         }
                                         .foregroundColor(.white)
@@ -76,7 +76,7 @@ struct SNSShareView: View {
                                 Image(systemName: "square.and.arrow.up")
                                 Text("Share")
                             }
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.system(.body, weight: .bold))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .frame(height: 54)

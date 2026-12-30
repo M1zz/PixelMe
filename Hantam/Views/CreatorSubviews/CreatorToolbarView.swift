@@ -22,7 +22,7 @@ struct CreatorToolbarView: View {
                         .font(.system(size: 24))
                         .foregroundColor(viewModel.eraserToolEnabled ? .orange : .white)
                     Text("Eraser")
-                        .font(.system(size: 10))
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
             }
@@ -38,7 +38,7 @@ struct CreatorToolbarView: View {
                     .accessibilityLabel("보드 배경 색상")
                     .accessibilityHint("탭하여 배경 색상을 변경합니다")
                 Text("Board")
-                    .font(.system(size: 10))
+                    .font(.body)
                     .foregroundColor(.gray)
             }
 
@@ -51,7 +51,7 @@ struct CreatorToolbarView: View {
                         .font(.system(size: 24))
                         .foregroundColor(.white)
                     Text("Settings")
-                        .font(.system(size: 10))
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
             }

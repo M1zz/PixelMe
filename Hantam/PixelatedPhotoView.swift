@@ -103,7 +103,7 @@ struct PixelatedPhotoView: View {
                         .scaleEffect(1.5)
 
                     Text("Processing...")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundColor(.white.opacity(0.8))
                 }
             }
@@ -173,7 +173,7 @@ struct PixelatedPhotoView: View {
                     withAnimation(.easeInOut(duration: 0.2)) { selectedTab = index }
                 } label: {
                     Text(LocalizedStringKey(title))
-                        .font(.system(size: 13, weight: selectedTab == index ? .bold : .medium))
+                        .font(.system(.body, weight: selectedTab == index ? .bold : .medium))
                         .foregroundColor(selectedTab == index ? .white : .white.opacity(0.4))
                         .frame(maxWidth: .infinity)
                         .frame(height: 36)
@@ -203,7 +203,7 @@ struct PixelatedPhotoView: View {
                 HStack {
                     Text("Background Color")
                         .foregroundColor(.white)
-                        .font(.system(size: 16))
+                        .font(.body)
                     Spacer()
                     ColorPicker("", selection: $manager.pixelateBackgroundColor)
                         .labelsHidden()
@@ -247,7 +247,7 @@ struct PixelatedPhotoView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 4) {
                         Text(LocalizedStringKey(type.rawValue))
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(.body, weight: .bold))
                         if isLocked {
                             Image(systemName: "lock.fill")
                                 .font(.system(size: 10))
@@ -255,7 +255,7 @@ struct PixelatedPhotoView: View {
                         }
                     }
                     Text(LocalizedStringKey(type.density))
-                        .font(.system(size: 11))
+                        .font(.body)
                         .foregroundColor(isSelected ? .white.opacity(0.6) : .white.opacity(0.35))
                 }
                 Spacer()
@@ -318,9 +318,9 @@ struct PixelatedPhotoView: View {
                 // Palette info
                 VStack(alignment: .leading, spacing: 4) {
                     Text(LocalizedStringKey(palette.rawValue))
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                     Text(LocalizedStringKey(palette.description))
-                        .font(.caption)
+                        .font(.body)
                         .lineLimit(2)
                 }
                 .foregroundColor(.white)
@@ -366,7 +366,7 @@ struct PixelatedPhotoView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Intensity: \(Int(manager.filterIntensity * 100))%")
                         .foregroundColor(.white)
-                        .font(.subheadline)
+                        .font(.body)
 
                     Slider(value: $manager.filterIntensity, in: 0...1) { _ in
                         manager.applyPixelEffect(showFilterFlow: false)
@@ -410,7 +410,7 @@ struct PixelatedPhotoView: View {
                     openFilterPacks()
                 } label: {
                     Text("See All")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.blue)
                 }
             }
@@ -428,10 +428,10 @@ struct PixelatedPhotoView: View {
                             .foregroundColor(.purple)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Get Filter Packs")
-                                .font(.system(size: 14, weight: .bold))
+                                .font(.system(.body, weight: .bold))
                                 .foregroundColor(.white)
                             Text("Unique filter + palette combos")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.gray)
                         }
                         Spacer()
@@ -493,7 +493,7 @@ struct PixelatedPhotoView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text(pf.name)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(.body, weight: .bold))
                     Spacer()
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
@@ -502,7 +502,7 @@ struct PixelatedPhotoView: View {
                     }
                 }
                 Text(pf.description)
-                    .font(.system(size: 11))
+                    .font(.body)
                     .lineLimit(2)
             }
             .foregroundColor(.white)
@@ -553,7 +553,7 @@ struct PixelatedPhotoView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text(LocalizedStringKey(filter.rawValue))
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(.body, weight: .bold))
                     Spacer()
                     
                     if isLocked {
@@ -567,7 +567,7 @@ struct PixelatedPhotoView: View {
                 }
 
                 Text(LocalizedStringKey(filter.description))
-                    .font(.caption)
+                    .font(.body)
                     .lineLimit(2)
             }
             .foregroundColor(.white)
@@ -599,7 +599,7 @@ struct PixelatedPhotoView: View {
 
                 Text("One-tap perfect styles")
                     .foregroundColor(.gray)
-                    .font(.caption)
+                    .font(.body)
             }
 
             VStack(spacing: 10) {
@@ -630,9 +630,9 @@ struct PixelatedPhotoView: View {
                 // Preset info
                 VStack(alignment: .leading, spacing: 4) {
                     Text(preset.name)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                     Text(LocalizedStringKey(preset.description))
-                        .font(.caption)
+                        .font(.body)
                         .lineLimit(2)
                 }
                 .foregroundColor(.white)
@@ -672,7 +672,7 @@ struct PixelatedPhotoView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Text(LocalizedStringKey(dithering.rawValue))
-                                    .font(.system(size: 13, weight: manager.ditheringType == dithering ? .bold : .regular))
+                                    .font(.system(.body, weight: manager.ditheringType == dithering ? .bold : .regular))
 
                                 if isLocked {
                                     Image(systemName: "lock.fill")
@@ -703,7 +703,7 @@ struct PixelatedPhotoView: View {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 14))
                 Text("Advanced")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
             }
             .foregroundColor(.white.opacity(0.6))
             .frame(maxWidth: .infinity)
@@ -734,7 +734,7 @@ struct PixelatedPhotoView: View {
                 }
                 Text(isGeneratingVideo ? "Creating Reel..." : "Share")
             }
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(.body, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -806,7 +806,7 @@ struct PixelatedPhotoView: View {
                 Image(systemName: "square.and.arrow.down")
                 Text("Download")
             }
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(.body, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -828,7 +828,7 @@ struct PixelatedPhotoView: View {
                 Image(systemName: "paintbrush.pointed.fill")
                 Text("픽셀 에디터에서 편집")
             }
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(.body, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -868,7 +868,7 @@ struct TabButton: View {
             selected = index
         } label: {
             Text(title)
-                .font(.system(size: 14, weight: selected == index ? .bold : .regular))
+                .font(.system(.body, weight: selected == index ? .bold : .regular))
                 .foregroundColor(selected == index ? .white : .gray)
                 .frame(maxWidth: .infinity)
                 .frame(height: 40)
@@ -984,7 +984,7 @@ struct AdvancedSettingsView: View {
                     HStack {
                         Text("Current:")
                             .foregroundColor(.gray)
-                            .font(.subheadline)
+                            .font(.body)
 
                         Image(uiImage: watermarkImage)
                             .resizable()
@@ -1013,7 +1013,7 @@ struct AdvancedSettingsView: View {
                         Image(systemName: "photo.badge.plus")
                             .font(.system(size: 20))
                         Text("Select Custom Watermark")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                         Spacer()
                         Image(systemName: "chevron.forward")
                     }
@@ -1034,7 +1034,7 @@ struct AdvancedSettingsView: View {
                             Image(systemName: "trash")
                                 .font(.system(size: 20))
                             Text("Remove Custom Watermark")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(.body, weight: .semibold))
                             Spacer()
                         }
                         .foregroundColor(.red)
@@ -1064,9 +1064,9 @@ struct AdvancedSettingsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedStringKey(dithering.rawValue))
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(.body, weight: .semibold))
                             Text(LocalizedStringKey(dithering.description))
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.gray)
                         }
                         .foregroundColor(.white)
@@ -1105,7 +1105,7 @@ struct AdvancedSettingsView: View {
                 } label: {
                     HStack {
                         Text(LocalizedStringKey(reduction.rawValue))
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundColor(.white)
 
                         Spacer()
@@ -1138,9 +1138,9 @@ struct AdvancedSettingsView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Advanced Export")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                         Text("PNG, SVG, PDF, 4K resolution")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.gray)
                     }
                     .foregroundColor(.white)
@@ -1223,9 +1223,9 @@ struct FeatureButton: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                     Text(description)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
                 .foregroundColor(.white)
@@ -1331,13 +1331,13 @@ struct BatchProcessingView: View {
                 .foregroundColor(.white)
 
             Text("Tap the + button to select multiple images")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(.gray)
                 .multilineTextAlignment(.center)
 
             Button(action: { showImagePicker = true }) {
                 Text("Select Images")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 50)
@@ -1408,7 +1408,7 @@ struct BatchProcessingView: View {
                 .progressViewStyle(LinearProgressViewStyle(tint: .blue))
 
             Text("Processing \(manager.batchProcessor.currentImageIndex) of \(manager.batchProcessor.totalImages)")
-                .font(.caption)
+                .font(.body)
                 .foregroundColor(.gray)
         }
     }
@@ -1424,7 +1424,7 @@ struct BatchProcessingView: View {
                     }
                     Text(isProcessing ? "Processing..." : "Start Processing")
                 }
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(.body, weight: .bold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)
@@ -1438,7 +1438,7 @@ struct BatchProcessingView: View {
             if !isProcessing && !manager.batchProcessor.results.isEmpty {
                 Button(action: saveResults) {
                     Text("Save All to Photos")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
@@ -1499,7 +1499,7 @@ struct SettingRow: View {
                 .foregroundColor(.white)
                 .bold()
         }
-        .font(.subheadline)
+        .font(.body)
     }
 }
 
@@ -1604,9 +1604,9 @@ struct ExportOptionsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedStringKey(format.rawValue))
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(.body, weight: .semibold))
                             Text(LocalizedStringKey(format.description))
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.gray)
                         }
                         .foregroundColor(.white)
@@ -1641,7 +1641,7 @@ struct ExportOptionsView: View {
                 } label: {
                     HStack {
                         Text(LocalizedStringKey(size.rawValue))
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundColor(.white)
 
                         Spacer()
@@ -1692,7 +1692,7 @@ struct ExportOptionsView: View {
                 } label: {
                     HStack {
                         Text(LocalizedStringKey(background.rawValue))
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundColor(.white)
 
                         Spacer()
@@ -1733,7 +1733,7 @@ struct ExportOptionsView: View {
                 }
                 Text(isExporting ? "Exporting..." : "Export Image")
             }
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(.body, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -1851,7 +1851,7 @@ struct GIFCreatorView: View {
 
                     // Description
                     Text(LocalizedStringKey(selectedMode.description))
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundColor(.gray)
                         .multilineTextAlignment(.center)
 
@@ -1900,7 +1900,7 @@ struct GIFCreatorView: View {
                         }
 
                         Text(LocalizedStringKey(mode.rawValue))
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(.body, weight: .semibold))
                             .foregroundColor(.white)
 
                         Spacer()
@@ -1940,7 +1940,7 @@ struct GIFCreatorView: View {
                     Text("Duration: 0.5s per palette")
                 }
             }
-            .font(.subheadline)
+            .font(.body)
             .foregroundColor(.gray)
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1961,7 +1961,7 @@ struct GIFCreatorView: View {
                 }
                 Text(isCreating ? "Creating GIF..." : "Create GIF")
             }
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(.body, weight: .bold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -2152,16 +2152,16 @@ struct LayerEditorView: View {
             // Layer info
             VStack(alignment: .leading, spacing: 4) {
                 Text(layer.name)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundColor(.white)
 
                 HStack(spacing: 8) {
                     Text("\(Int(layer.opacity * 100))%")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.gray)
 
                     Text(layer.blendMode.rawValue)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.gray)
 
                     if layer.isLocked {
@@ -2202,7 +2202,7 @@ struct LayerEditorView: View {
                 VStack(spacing: 4) {
                     Image(systemName: "plus.square")
                     Text("Add")
-                        .font(.caption)
+                        .font(.body)
                 }
             }
 
@@ -2218,7 +2218,7 @@ struct LayerEditorView: View {
                 VStack(spacing: 4) {
                     Image(systemName: "doc.on.doc")
                     Text("Duplicate")
-                        .font(.caption)
+                        .font(.body)
                 }
             }
             .disabled(manager.layerManager.selectedLayerIndex == nil)
@@ -2235,7 +2235,7 @@ struct LayerEditorView: View {
                 VStack(spacing: 4) {
                     Image(systemName: "trash")
                     Text("Delete")
-                        .font(.caption)
+                        .font(.body)
                 }
             }
             .disabled(manager.layerManager.selectedLayerIndex == nil || manager.layerManager.layers.count <= 1)
@@ -2274,7 +2274,7 @@ struct LayerEditorView: View {
                 VStack(spacing: 4) {
                     Image(systemName: "square.3.layers.3d.down.right")
                     Text("Merge")
-                        .font(.caption)
+                        .font(.body)
                 }
             }
         }
@@ -2349,7 +2349,7 @@ struct TemplateGalleryView: View {
                         selectedCategory = category
                     } label: {
                         Text(LocalizedStringKey(category.rawValue))
-                            .font(.system(size: 14, weight: selectedCategory == category ? .bold : .regular))
+                            .font(.system(.body, weight: selectedCategory == category ? .bold : .regular))
                             .foregroundColor(selectedCategory == category ? .white : .gray)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
@@ -2396,7 +2396,7 @@ struct TemplateGalleryView: View {
                             .foregroundColor(.gray)
 
                         Text("\(Int(template.size.width))x\(Int(template.size.height))")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.gray)
                     }
                 }
@@ -2404,11 +2404,11 @@ struct TemplateGalleryView: View {
                 // Template info
                 VStack(alignment: .leading, spacing: 4) {
                     Text(template.name)
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundColor(.white)
 
                     Text(LocalizedStringKey(template.description))
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.gray)
                         .lineLimit(2)
 
@@ -2418,7 +2418,7 @@ struct TemplateGalleryView: View {
                             Label("Border", systemImage: "rectangle.dashed")
                         }
                     }
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundColor(.blue)
                 }
             }
@@ -2524,7 +2524,7 @@ struct PhotoPreviewView: View {
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         .scaleEffect(1.5)
                     Text("Pixelating...")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundColor(.white.opacity(0.8))
                 }
             }
@@ -2596,7 +2596,7 @@ struct PhotoPreviewView: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Pixelize").font(.system(size: 18, weight: .bold)).foregroundColor(.white)
-                    Text("Create pixel art instantly").font(.system(size: 13)).foregroundColor(.white.opacity(0.45))
+                    Text("Create pixel art instantly").font(.body).foregroundColor(.white.opacity(0.45))
                 }
                 Spacer()
                 Image(systemName: "arrow.forward.circle.fill").font(.system(size: 24)).foregroundColor(.cyan.opacity(0.6))
@@ -2638,7 +2638,7 @@ struct PhotoPreviewView: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Remove Background").font(.system(size: 18, weight: .bold)).foregroundColor(.white)
-                    Text(isProcessing ? "Processing..." : "Keep only the subject").font(.system(size: 13)).foregroundColor(.white.opacity(0.45))
+                    Text(isProcessing ? "Processing..." : "Keep only the subject").font(.body).foregroundColor(.white.opacity(0.45))
                 }
                 Spacer()
                 if !isProcessing {
@@ -2695,7 +2695,7 @@ struct BackgroundRemovalResultView: View {
                                 .foregroundColor(.white)
 
                             Text("Choose the version you want to pixelize")
-                                .font(.system(size: 14))
+                                .font(.body)
                                 .foregroundColor(.gray)
                         }
                         .padding(.top, 10)
@@ -2767,7 +2767,7 @@ struct BackgroundRemovalResultView: View {
                     .font(.system(size: 14))
 
                 Text(showComparison ? "Original" : "Background Removed")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(.body, weight: .medium))
             }
             .foregroundColor(.white)
             .padding(.horizontal, 16)
@@ -2804,7 +2804,7 @@ struct BackgroundRemovalResultView: View {
                     Text("Choose This")
                         .font(.system(size: 18, weight: .bold))
                     Text("Pixelize without background")
-                        .font(.system(size: 13))
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
 
@@ -2843,7 +2843,7 @@ struct BackgroundRemovalResultView: View {
                     Text("Keep Background")
                         .font(.system(size: 18, weight: .bold))
                     Text("Pixelize with original image")
-                        .font(.system(size: 13))
+                        .font(.body)
                         .foregroundColor(.gray)
                 }
 

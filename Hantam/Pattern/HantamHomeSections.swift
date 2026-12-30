@@ -41,7 +41,7 @@ struct PatternHeroCard: View {
                             .font(.title2.bold())
                             .multilineTextAlignment(.leading)
                         Text("Fuse beads or cross-stitch, matched to real colors.")
-                            .font(.subheadline)
+                            .font(.body)
                             .opacity(0.85)
                             .multilineTextAlignment(.leading)
                     }
@@ -96,12 +96,12 @@ struct PatternStepsRow: View {
     private func step(_ n: String, _ text: LocalizedStringKey) -> some View {
         VStack(spacing: 6) {
             Text(n)
-                .font(.subheadline.weight(.heavy))
+                .font(.body.weight(.heavy))
                 .foregroundStyle(Color.hantamBackground)
                 .frame(width: badge, height: badge)
                 .background(Color.hantamTeal, in: Circle())
             Text(text)
-                .font(.caption.weight(.medium))
+                .font(.body.weight(.medium))
                 .foregroundStyle(Color.hantamInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -156,11 +156,11 @@ struct PatternThumb: View {
             .animation(.easeOut(duration: 0.35), value: image != nil)
             .frame(width: 130, height: 130)
             Text(pattern.title)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.hantamInk)
                 .lineLimit(1)
             Text("\(pattern.material.brandName) · \(pattern.width)×\(pattern.height)")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
         .frame(width: 130)
@@ -254,7 +254,7 @@ struct HantamSettingsView: View {
 
                 Section {
                     Text("Perler, Hama, Artkal and DMC are trademarks of their owners. Hantam is not affiliated with them.")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 } header: { Text("About") }
             }

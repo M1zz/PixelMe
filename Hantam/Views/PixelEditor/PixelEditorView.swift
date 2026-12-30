@@ -212,7 +212,7 @@ struct PixelEditorView: View {
             Spacer()
             
             Text("\(viewModel.canvasWidth)×\(viewModel.canvasHeight)")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
 
             if viewModel.referenceSample != nil {
@@ -382,7 +382,7 @@ struct PixelEditorView: View {
                 // Follow Along: 샘플 팔레트 라벨
                 if viewModel.referenceSample != nil && viewModel.selectedPalette == nil {
                     Text("Sample")
-                        .font(.system(size: 9, weight: .semibold))
+                        .font(.system(.body, weight: .semibold))
                         .foregroundColor(Color(AppConfig.continueButtonColor))
                         .padding(.horizontal, 4)
                         .padding(.vertical, 2)
@@ -425,7 +425,7 @@ struct PixelEditorView: View {
                         }
                         .accessibilityLabel(Text("Smaller brush"))
                         Text("\(viewModel.brushSize)")
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(.body, weight: .bold))
                             .frame(width: 16)
                         Button { viewModel.brushSize = min(8, viewModel.brushSize + 1) } label: {
                             Image(systemName: "plus")
@@ -438,7 +438,7 @@ struct PixelEditorView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
 
                     Text("Size")
-                        .font(.system(size: 9))
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
                 .tint(.primary)
@@ -461,7 +461,7 @@ struct PixelEditorView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
                             Text(LocalizedStringKey(tool.rawValue))
-                                .font(.system(size: 9))
+                                .font(.body)
                                 .foregroundStyle(viewModel.selectedTool == tool ? .blue : .secondary)
                         }
                     }
@@ -522,9 +522,9 @@ struct LayerPanelView: View {
                                 in: 0...1
                             )
                             Text("\(Int(layer.opacity * 100))%")
-                                .font(.system(size: 11))
+                                .font(.body)
                                 .foregroundStyle(.secondary)
-                                .frame(width: 36, alignment: .trailing)
+                                .frame(minWidth: 48, alignment: .trailing)
                         }
                     }
                     .contentShape(Rectangle())
@@ -753,7 +753,7 @@ struct NewCanvasView: View {
                                         .font(.system(size: 20))
                                         .foregroundColor(.orange)
                                     Text("이전 작업 복구하기")
-                                        .font(.system(size: 16))
+                                        .font(.body)
                                         .foregroundColor(.white)
                                     Spacer()
                                     Image(systemName: "chevron.forward")
@@ -769,7 +769,7 @@ struct NewCanvasView: View {
                         // 캔버스 크기 섹션
                         VStack(alignment: .leading, spacing: 12) {
                             Text("캔버스 크기")
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(.body, weight: .semibold))
                                 .foregroundColor(.gray)
 
                             ForEach(CanvasPreset.allCases, id: \.self) { preset in
@@ -778,7 +778,7 @@ struct NewCanvasView: View {
                                 } label: {
                                     HStack {
                                         Text(preset.rawValue)
-                                            .font(.system(size: 16))
+                                            .font(.body)
                                             .foregroundColor(.white)
                                         Spacer()
                                         if selectedPreset == preset {
@@ -829,7 +829,7 @@ struct RecoveredPixelEditorView: View {
                 }
                 Spacer()
                 Text("\(viewModel.canvasWidth)×\(viewModel.canvasHeight)")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.body).foregroundStyle(.secondary)
                 Spacer()
                 HStack(spacing: 16) {
                     Button { viewModel.undo() } label: { Image(systemName: "arrow.uturn.backward") }.disabled(!viewModel.canUndo)
@@ -868,7 +868,7 @@ struct RecoveredPixelEditorView: View {
                                 Image(systemName: tool.icon).font(.title3).frame(width: 36, height: 36)
                                     .background(viewModel.selectedTool == tool ? Color.blue.opacity(0.2) : Color.clear)
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
-                                Text(LocalizedStringKey(tool.rawValue)).font(.system(size: 9))
+                                Text(LocalizedStringKey(tool.rawValue)).font(.body)
                                     .foregroundStyle(viewModel.selectedTool == tool ? .blue : .secondary)
                             }
                         }.tint(viewModel.selectedTool == tool ? .blue : .primary)

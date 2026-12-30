@@ -63,7 +63,7 @@ struct AnimationTimelineView: View {
                                 Image(systemName: "plus")
                                     .font(.title3)
                                 Text("추가")
-                                    .font(.caption2)
+                                    .font(.body)
                             }
                             .frame(width: 60, height: 70)
                             .background(Color.gray.opacity(0.2))
@@ -80,7 +80,7 @@ struct AnimationTimelineView: View {
                         viewModel.duplicateFrame()
                     } label: {
                         Label("복제", systemImage: "doc.on.doc")
-                            .font(.caption)
+                            .font(.body)
                     }
                     .disabled(viewModel.frames.isEmpty)
 
@@ -88,14 +88,14 @@ struct AnimationTimelineView: View {
                         viewModel.deleteFrame()
                     } label: {
                         Label("삭제", systemImage: "trash")
-                            .font(.caption)
+                            .font(.body)
                     }
                     .disabled(viewModel.frames.count <= 1)
                 }
                 .padding(.horizontal)
 
                 Text("\(viewModel.frames.count)프레임 · \(viewModel.fps) FPS · \(String(format: "%.1f", locale: .app, Double(viewModel.frames.count) / Double(max(1, viewModel.fps))))초")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
             .padding(.vertical)
@@ -133,7 +133,7 @@ struct AnimationTimelineView: View {
                     )
 
                 Text("\(frame.durationMs)ms")
-                    .font(.system(size: 9))
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
         }

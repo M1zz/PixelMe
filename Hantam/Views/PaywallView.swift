@@ -292,7 +292,7 @@ struct PaywallView: View {
 
             if let disclosure {
                 Text(disclosure)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -340,7 +340,7 @@ struct PaywallView: View {
                         ForEach(HantamTier.allCases) { tier in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(tier.shortName)
-                                    .font(.footnote.weight(.semibold))
+                                    .font(.body.weight(.semibold))
                                     .foregroundStyle(.secondary)
                                 row.value(for: tier)
                                     .font(.body)
@@ -382,7 +382,7 @@ struct PaywallView: View {
                 Link("Terms of Use", destination: AppConfig.termsAndConditionsURL)
                 Link("Privacy Policy", destination: AppConfig.privacyURL)
             }
-            .font(.footnote)
+            .font(.body)
             .foregroundStyle(.secondary)
         }
     }
@@ -452,7 +452,7 @@ private struct ComparisonRow: Identifiable {
     func value(for tier: HantamTier) -> some View {
         switch tier == .free ? free : tier == .plus ? plus : pro {
         case .yes:             Text(verbatim: "✓").accessibilityLabel(Text("Included"))
-        case .no:              Text(verbatim: "–").accessibilityLabel(Text("Not included"))
+        case .no:              Text(verbatim: "-").accessibilityLabel(Text("Not included"))
         case .text(let key):   Text(key)
         case .number(let n):   Text(verbatim: "\(n)")
         }
@@ -493,7 +493,7 @@ private struct TierCard: View {
                     Spacer(minLength: 0)
                     if isOwned {
                         Text("Your plan")
-                            .font(.footnote.bold())
+                            .font(.body.bold())
                             .foregroundStyle(Color.black.opacity(0.85))
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Color.hantamMustard, in: Capsule())
