@@ -131,9 +131,13 @@ struct MyPatternsSection: View {
                             Button { onOpen(p) } label: { PatternThumb(pattern: p) }
                                 .buttonStyle(.plain)
                                 .accessibilityInputLabels([Text(p.title)])
+                                .leeoPeekItem()
                         }
                     }
+                    .scrollTargetLayout()
                 }
+                // 화면 밖 암시: 가장자리에 걸친 도안이 옆에 더 있다고 알린다.
+                .leeoPeek(0)
             }
         }
     }

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 /// 필터 팩 스토어 메인 뷰
 struct FilterPackStoreView: View {
@@ -49,6 +50,8 @@ struct FilterPackStoreView: View {
                     .padding(.horizontal, 16)
                 }
             }
+            // 피사계 심도: 고른 묶음의 시트가 앞, 가게 목록이 뒤.
+            .leeoDepth(selectedPack != nil)
             .navigationTitle("Filter Packs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

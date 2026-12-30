@@ -25,6 +25,8 @@ struct MakingRow: View {
             }
             ProgressView(value: Double(done), total: Double(max(1, pattern.height)))
                 .tint(.hantamAccent)
+                // 슬로 모션: 마지막 줄에 닿는 순간에만 막대가 천천히 끝까지 찬다.
+                .animation(done == pattern.height ? .leeoSlowFinish : nil, value: done)
                 .accessibilityHidden(true)
         }
         .onAppear { done = MakingStore.shared.done(pattern.id) }
