@@ -400,7 +400,8 @@ final class PixelEditorViewModel: ObservableObject {
             points.append(PixelPoint(x: x, y: minY))
             points.append(PixelPoint(x: x, y: maxY))
         }
-        for y in (minY + 1)..<maxY {
+        // 한 줄짜리면 옆 변이 없다 — `(minY + 1)..<maxY` 는 거꾸로 된 범위라 그리는 도중 앱이 꺼졌다.
+        for y in stride(from: minY + 1, to: maxY, by: 1) {
             points.append(PixelPoint(x: minX, y: y))
             points.append(PixelPoint(x: maxX, y: y))
         }

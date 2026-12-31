@@ -131,3 +131,24 @@ final class PatternFileNameTests: XCTestCase {
         XCTAssertEqual(PatternLibrary.fileName(""), "Hantam")
     }
 }
+
+final class ShapeDrawingTests: XCTestCase {
+    /// 네모를 한 줄 · 한 칸으로 끌어도 그 줄만 나온다. 예전에는 거꾸로 된 범위로 앱이 꺼졌다(허브 진단 2026-12-28).
+    @MainActor
+    func testRectangleOnOneRowDoesNotCrash() {
+        let editor = PixelEditorViewModel(width: 16, height: 16)
+        let row = editor.rectanglePoints(from: PixelPoint(x: 2, y: 3), to: PixelPoint(x: 5, y: 3))
+        XCTAssertEqual(Set(row), Set((2...5).map { PixelPoint(x: $0, y: 3) }))
+        let dot = editor.rectanglePoints(from: PixelPoint(x: 4, y: 4), to: PixelPoint(x: 4, y: 4))
+        XCTAssertEqual(Set(dot), [PixelPoint(x: 4, y: 4)])
+    }
+
+    /// 세 칸 네모는 가운데가 빈 테두리 여덟 칸이다.
+    @MainActor
+    func testRectangleOutline() {
+        let editor = PixelEditorViewModel(width: 16, height: 16)
+        let box = Set(editor.rectanglePoints(from: PixelPoint(x: 3, y: 3), to: PixelPoint(x: 1, y: 1)))
+        XCTAssertEqual(box.count, 8)
+        XCTAssertFalse(box.contains(PixelPoint(x: 2, y: 2)))
+    }
+}
