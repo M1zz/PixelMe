@@ -7,6 +7,9 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### 앱스토어 (한국어)
 
+네모를 한 줄로 끌 때 앱이 꺼지던 문제를 고쳤어요
+픽셀로 바꾼 그림 둘레에 회색 테두리가 없어졌어요
+보관함이 차도 오래된 도안 자리에 저장할 수 있어요
 작던 글자를 키워 더 읽기 편해졌어요
 
 ### App Store (Arabic)
@@ -15,11 +18,17 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### App Store (en)
 
-Small text is now larger, easier to read
+Fixed a crash when dragging a one-line rectangle
+No more gray border around pixelated photos
+Library full? Save over your oldest pattern
+Small text is larger and easier to read
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
+Fixed a crash when dragging a one-line rectangle
+No more grey border around pixelated photos
+Library full? Save over your oldest pattern
+Small text is larger and easier to read
 
 ### App Store (zh-Hans)
 
