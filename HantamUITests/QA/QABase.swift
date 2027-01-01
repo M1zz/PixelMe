@@ -77,12 +77,15 @@ class QABase: XCTestCase {
         return n2.count >= 2 ? (n2[0], n2[1]) : nil
     }
 
-    /// 사진으로 도안 → 앨범 첫 사진 고르기 → 도안 만들기 화면
+    /// 고를 사진의 순서. 앞쪽에는 다른 시험이 넣은 글자 그림이 있을 수 있어, 색이 많은 풍경 사진을 고른다.
+    var photoIndex = 3
+
+    /// 사진으로 도안 → 앨범에서 사진 고르기 → 도안 만들기 화면
     func openMakerWithFirstPhoto() {
         let card = app.buttons.element(boundBy: 1) // 설정 다음 큰 카드
         let photoCard = app.buttons.allElementsBoundByIndex.first { $0.frame.minY > 100 && $0.frame.minY < 160 && $0.frame.width > 300 } ?? card
         photoCard.tap()
-        let first = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: 0)
+        let first = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: photoIndex)
         XCTAssertTrue(first.waitForExistence(timeout: 15), "사진 앨범이 열리지 않음")
         first.tap()
         XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 20), "도안 만들기 화면이 뜨지 않음")

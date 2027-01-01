@@ -51,22 +51,32 @@ final class QAPatternTests: QABase {
     }
 
     /// 배경 지우기를 켜면 비즈 수가 줄어든다(주인공만 남음).
-    func testRemoveBackgroundReducesBeads() {
-        openMakerWithFirstPhoto()
-        makeButton.tap(); XCTAssertTrue(waitFor { self.summary() != nil })
-        let before = summary()!.total
-        deleteOpenPattern(); goHome()
-        openMakerWithFirstPhoto()
-        app.swipeUp(); sleep(1)
-        let sw = app.switches.firstMatch
-        XCTAssertTrue(sw.isHittable, "배경 지우기 스위치가 보이지 않음")
-        sw.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
-        XCTAssertTrue(waitFor(30) { (self.app.switches.firstMatch.value as? String) == "1" }, "배경 지우기가 켜지지 않음")
-        sleep(4)
-        makeButton.tap(); XCTAssertTrue(waitFor(30) { self.summary() != nil })
-        let after = summary()!.total
-        shot("bg-removed")
-        XCTAssertLessThan(after, before, "배경을 지웠는데 비즈 수가 줄지 않았다 (\(before) → \(after)) — 사진에 따라 주인공을 못 찾았을 수 있음")
+    /// 주인공이 없는 사진이면 앱이 알려 주므로, 주인공을 찾는 사진이 나올 때까지 차례로 고른다.
+    func testRemoveBackgroundReducesBeads() throws {
+        for i in [3, 8, 7, 4, 5, 6] {
+            photoIndex = i
+            openMakerWithFirstPhoto()
+            let before = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'cm'")).firstMatch.label
+            app.swipeUp(); sleep(1)
+            let sw = app.switches.firstMatch
+            XCTAssertTrue(sw.isHittable, "배경 지우기 스위치가 보이지 않음")
+            sw.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            _ = waitFor(30) { self.app.alerts.count > 0 || (self.app.switches.firstMatch.value as? String) == "1" }
+            sleep(2)
+            if app.alerts.count > 0 { app.alerts.buttons.firstMatch.tap(); sleep(1); goHome(); continue }
+            XCTAssertEqual(app.switches.firstMatch.value as? String, "1", "배경 지우기가 켜지지도, 못 찾았다고 알리지도 않음")
+            sleep(3)
+            makeButton.tap(); XCTAssertTrue(waitFor(30) { self.summary() != nil })
+            shot("bg-removed")
+            let n = Int(before.components(separatedBy: "비즈 ")[1].components(separatedBy: "개")[0].replacingOccurrences(of: ",", with: ""))!
+            XCTAssertLessThan(summary()!.total, n, "배경을 지웠는데 비즈 수가 줄지 않았다 (사진 \(i))")
+            return
+        }
+        #if targetEnvironment(simulator)
+        throw XCTSkip("시뮬레이터에서는 어느 사진에서도 주인공을 찾지 못한다 — 실기기에서 본다")
+        #else
+        XCTFail("어느 사진에서도 주인공을 찾지 못했다")
+        #endif
     }
 
     /// 비즈 · 색상 · 기호 세 보기로 바꾸면 도안 그림이 실제로 바뀐다.

@@ -1,29 +1,479 @@
 {
-  "date": "2026-12-15",
-  "commit": "c3a1441",
+  "date": "2027-01-01",
+  "commit": "1c8dba7",
   "verdict": "needs-human",
-  "passed": 22,
-  "failed": 2,
+  "passed": 36,
+  "failed": 4,
   "bugs": [
-    {"id": "rename-save-button", "title": "이름 바꾸기 창에서 '저장' 을 눌러도 닫히지 않고 이름이 안 바뀐다(return 키로는 됨)", "severity": "medium", "locale": "ko", "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch"}
+    {
+      "id": "pixelate-gray-border",
+      "title": "픽셀화한 그림 둘레에 사진에 없던 회색 테두리가 생긴다",
+      "severity": "medium",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder"
+    },
+    {
+      "id": "no-tell-a-friend",
+      "title": "설정에 친구에게 앱을 소개하는 줄이 없다(2026.52.1 릴리즈 노트의 약속)",
+      "severity": "medium",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend"
+    },
+    {
+      "id": "roadmap-lists-released",
+      "title": "앞으로 만들 기능에 이미 나온 기능이 아직 안 나온 것으로 적혀 있다",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing"
+    },
+    {
+      "id": "alert-ok-untranslated",
+      "title": "한국어 화면의 \"주인공을 찾지 못했어요\" 알림 단추가 OK 로 나온다",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean"
+    }
   ],
   "notChecked": [
-    "실제 결제와 결제 뒤 Plus/Pro 기능, 구매 내역 복원",
-    "구매 목록 복사의 클립보드 내용(시험 러너가 읽을 수 없음)",
-    "공유로 실제 보낸 이미지의 한땀 표시",
-    "나머지 23개 언어와 아랍어 오른쪽→왼쪽 배치",
-    "온보딩 화면 번역(이미 지나가 다시 나오지 않음)",
-    "십자수 천 카운트별 크기 · 굵은 격자선 · 보드 경계선",
-    "픽셀 아트 도구 안쪽 기능(팔레트 · 필터 · 110 예시 · 레이어 · 어니언 스킨 · .ase 가져오기 · 백업 실행)",
-    "영어 화면에서의 이름 바꾸기 · 색 바꾸기 결과"
+    "배경 지우기: 시뮬레이터에서는 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다(지난번 실기기에서는 통과)",
+    "구매 목록 복사: 눌러도 꺼지지 않는 것까지만 봤고, 복사된 내용은 시험이 읽을 수 없다",
+    "결제와 Plus · Pro 기능: 실제 결제는 시뮬레이터에서 하지 않았다",
+    "진행률 위젯: 홈 화면 위젯은 시험하지 않았다",
+    "Siri와 단축어: 설정의 안내 화면만 봤고 실제로 말하거나 실행하지 않았다",
+    "iCloud 백업: 시뮬레이터에 iCloud 로그인이 없어 못 봤다",
+    "나머지 23개 언어와 아랍어 오른쪽에서 왼쪽 배치",
+    "십자수 10칸마다 굵은 선과 보드 경계선",
+    "픽셀 아트 저장 · 공유 · .ase 가져오기와 내보내기, 유료 팔레트 · 필터"
   ],
   "suspects": [
-    {"id": "tiny-banner-close", "title": "홈 업데이트 안내 띠의 닫기 버튼이 10×10pt 로 너무 작다", "severity": "low", "locale": "ko", "test": ""}
+    {
+      "id": "crop-buttons-english",
+      "title": "사진 픽셀화의 사진 자르기 화면 단추가 한국어에서도 Cancel · Choose 로 나온다(시스템 화면이라 시뮬레이터 탓일 수 있음)",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRecordPixelate"
+    },
+    {
+      "id": "no-filter-locked",
+      "title": "픽셀 효과의 필터 목록에서 \"없음\" 에 자물쇠가 붙어 있고 CRT 모니터에는 없다",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRecordPixelateEdges"
+    },
+    {
+      "id": "paywall-close-overlap",
+      "title": "요금제 화면을 내리면 닫기 단추가 글을 가린다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "HantamUITests/QALocaleEnTests/testEnglishTour"
+    },
+    {
+      "id": "gift-discount-uneven",
+      "title": "선물 할인이 17 · 25 · 20%로 제각각이다(릴리즈 노트는 20% 싸다고 함, 달러 값 기준)",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testMoreSettingsRows"
+    }
   ],
-  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
-  "locales": ["ko", "en-US"],
+  "device": "iPhone 16 Plus 시뮬레이터 (iOS 27.0)",
+  "locales": [
+    "ko",
+    "en-US"
+  ],
   "failures": [
-    {"feature": "도안 이름 바꾸기", "what": "새 이름(한글)을 넣고 저장을 눌렀는데 창이 닫히지 않고 이름이 그대로다", "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch", "locale": "ko"},
-    {"feature": "도안 이름 바꾸기", "what": "새 이름(영문)을 넣고 저장을 눌렀는데 창이 닫히지 않고 이름이 그대로다", "test": "HantamUITests/QAPersistenceTests/testRenameLatinSurvivesRelaunch", "locale": "ko"}
+    {
+      "feature": "사진 픽셀화",
+      "what": "사진을 픽셀화했더니 그림 둘레 한 칸이 회색 테두리로 나왔다",
+      "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder",
+      "locale": "ko"
+    },
+    {
+      "feature": "친구에게 앱 소개",
+      "what": "설정을 끝까지 내려 봤지만 친구에게 소개하는 줄이 없었다",
+      "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend",
+      "locale": "ko"
+    },
+    {
+      "feature": "앞으로 만들 기능",
+      "what": "이미 쓸 수 있는 선물하기 · 도안 진행률 · 백업이 만들고 있는 것 · 다음에 만들 것으로 나왔다",
+      "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing",
+      "locale": "ko"
+    },
+    {
+      "feature": "배경 지우기 알림",
+      "what": "배경 지우기를 켰더니 한국어 알림에 영어 단추 OK 가 나왔다",
+      "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean",
+      "locale": "ko"
+    }
+  ],
+  "checks": [
+    {
+      "area": "핵심 기능",
+      "feature": "첫 안내",
+      "what": "새로 깐 앱에서 안내 3장을 넘기니 홈이 나왔고, 다시 켜도 안내가 또 나오지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAFirstRunTests/testFirstRunGuideLeadsHome"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "사진으로 도안 만들기",
+      "what": "사진 한 장으로 만든 도안의 색별 개수 합이 전체 비즈 수와 같고 Perler 색번호가 붙었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testPhotoToPattern_countsAddUp"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "재료 고르기",
+      "what": "Hama Midi · Artkal S · DMC 로 만드니 각자 색번호로 나오고 개수 합이 맞고 무료 크기 한도를 지켰다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testEachMaterialUsesItsChart"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "색 수 줄이기",
+      "what": "색 수를 가장 적게 내리니 그 수 이하의 색으로 도안이 나왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testColorSliderLimitsColors"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "천 고르기",
+      "what": "11 · 14 · 16 · 18카운트로 바꾸니 완성 크기가 칸 수에 맞게 달라졌다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testFabricCountChangesFinishedSize"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "세 가지 보기",
+      "what": "비즈 · 색상 · 기호로 바꾸니 도안 그림이 실제로 바뀌었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testThreeViewsChangePicture"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "색 바꾸기",
+      "what": "한 색을 다른 색으로 바꾸니 개수가 옮겨 가고 전체 수는 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testReplaceColorMovesCount"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "색 바꾸기 취소",
+      "what": "색 바꾸기 창을 취소로 닫으니 아무것도 바뀌지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testReplaceColorCancelKeepsColors"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "색 바꾸기 취소",
+      "what": "색 바꾸기 창을 쓸어내려 닫으니 아무것도 바뀌지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testReplaceColorSwipeDismissKeepsColors"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "칸 고치기",
+      "what": "세 칸을 빈칸으로 지우니 전체 수가 줄었고 도안을 닫았다 열어도 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAButtonsTests/testEditCellChangesCounts"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "무료 보관 3개",
+      "what": "네 번째 도안은 저장되지 않았다고 알리고, 다시 켜도 보관된 것은 3개였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testFreeKeepsThreePatterns"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "무료 한도에서 계속 쓰기",
+      "what": "가장 오래된 도안 자리에 저장하니 새 도안이 보관되고 전체는 3개로 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testReplaceOldestAtFreeLimit"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "큰 도안은 Plus",
+      "what": "보드 4장 이상 크기를 누르니 요금제 안내가 떴다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testFreeLargerSizeOpensPaywall"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "인쇄용 PDF 는 Pro",
+      "what": "무료에서 인쇄용 도안을 누르니 요금제 안내가 떴다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testPDFAsksForPro"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "이미지 공유",
+      "what": "이미지 공유를 누르니 공유 창이 떴다(보내지는 않음)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testShareImageOpensShareSheet"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "요금제 기간",
+      "what": "요금제 화면에서 주 · 월 · 연 구독과 평생이 모두 보였다(결제는 누르지 않음)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testPaywallOffersAllPeriods"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "사진 픽셀화",
+      "what": "사진을 골라 픽셀화를 누르니 픽셀 그림 화면이 나왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testPixelateMakesPixelArt"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "자유 그리기",
+      "what": "연필 · 직선 · 사각형 · 원이 그려지고 실행 취소로 돌아왔다. 도형을 한 줄로 끌어도 꺼지지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testDrawUndoAndShapes"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "레이어와 애니메이션",
+      "what": "레이어를 더하니 둘이 되고, 프레임 추가와 어니언 스킨 켜기가 되었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testLayersAndAnimationFrames"
+    },
+    {
+      "area": "저장",
+      "feature": "도안 만들기",
+      "what": "만든 도안과 색 목록이 강제로 끄고 다시 켠 뒤에도 같았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testCreatedPatternSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "도안 이름 바꾸기",
+      "what": "한글 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다(지난번 실패)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "도안 이름 바꾸기",
+      "what": "영문 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다(지난번 실패)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testRenameLatinSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "도안 이름 바꾸기",
+      "what": "자판의 return 으로 끝내도 이름이 바뀌었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testRenameAfterReturnKey"
+    },
+    {
+      "area": "저장",
+      "feature": "색 바꾸기",
+      "what": "바꾼 색이 다시 켠 뒤에도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testReplacedColorSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "도안 지우기",
+      "what": "지운 도안이 다시 켠 뒤에도 돌아오지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAPersistenceTests/testDeletedPatternStaysDeleted"
+    },
+    {
+      "area": "저장",
+      "feature": "줄 세기",
+      "what": "3줄로 올린 값이 다시 켠 뒤에도 3줄이었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRowCounterSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "백업 되돌리기",
+      "what": "백업하고 도안을 지운 뒤 그 백업으로 되돌리니 도안이 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testBackupRestoresDeletedPattern"
+    },
+    {
+      "area": "저장",
+      "feature": "새 디자인 미리 써 보기",
+      "what": "스위치를 켜니 다시 켠 뒤에도 새 홈이 나왔고, 끄니 원래 홈으로 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testPreviewDesignSwitchSurvivesRelaunch"
+    },
+    {
+      "area": "다국어",
+      "feature": "한국어 화면 순회",
+      "what": "첫 안내부터 홈 · 설정 · 요금제 · 도안 · 픽셀 도구를 돌며 번역 키가 그대로 보이는 곳이 없었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QALocaleKoTests/testKoreanTour"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 화면 순회",
+      "what": "같은 화면을 영어로 돌며 한글이나 번역 키가 보이는 곳이 없었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "HantamUITests/QALocaleEnTests/testEnglishTour"
+    },
+    {
+      "area": "다국어",
+      "feature": "도안 이름 바꾸기",
+      "what": "영어 화면에서 바꾼 이름이 다시 켠 뒤에도 남았다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "HantamUITests/QAMoreTests/testEnglishRenameSurvivesRelaunch"
+    },
+    {
+      "area": "다국어",
+      "feature": "색 바꾸기",
+      "what": "영어 화면에서 색을 바꾸니 그 색이 빠지고 전체 수는 그대로였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "HantamUITests/QAMoreTests/testEnglishReplaceColor"
+    },
+    {
+      "area": "버튼",
+      "feature": "홈의 도구 네 개",
+      "what": "타일마다 새 화면이 뜨고 홈으로 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAButtonsTests/testHomeTilesOpenAndReturn"
+    },
+    {
+      "area": "버튼",
+      "feature": "픽셀 도구 첫 화면",
+      "what": "보이는 단추를 하나씩 눌러도 꺼지지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAButtonsTests/testPixelToolButtonsDontCrash"
+    },
+    {
+      "area": "버튼",
+      "feature": "설정 줄",
+      "what": "Siri와 단축어 · 백업 · 피드백 · 요금제가 열리고 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAButtonsTests/testSettingsRowsOpenAndReturn"
+    },
+    {
+      "area": "버튼",
+      "feature": "설정 줄",
+      "what": "응원 · 선물 · 선물 코드 · 함께 쓰는 앱 · 내 데이터 · 앞으로 만들 기능이 열리고 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testMoreSettingsRows"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "사진 픽셀화",
+      "what": "사진을 픽셀화했더니 그림 둘레 한 칸이 회색 테두리로 나왔다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "친구에게 앱 소개",
+      "what": "설정을 끝까지 내려 봤지만 친구에게 소개하는 줄이 없었다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "앞으로 만들 기능",
+      "what": "이미 쓸 수 있는 선물하기 · 도안 진행률 · 백업이 만들고 있는 것 · 다음에 만들 것으로 나왔다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing"
+    },
+    {
+      "area": "다국어",
+      "feature": "배경 지우기 알림",
+      "what": "배경 지우기를 켰더니 한국어 알림에 영어 단추 OK 가 나왔다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "배경 지우기",
+      "what": "시뮬레이터에서는 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다(지난번 실기기에서는 통과)",
+      "result": "skip",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testRemoveBackgroundReducesBeads"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "구매 목록 복사",
+      "what": "눌러도 꺼지지 않는 것까지만 봤고, 복사된 내용은 시험이 읽을 수 없다",
+      "result": "skip",
+      "locale": "ko",
+      "test": "HantamUITests/QAPatternTests/testCopyShoppingList"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "결제와 Plus · Pro 기능",
+      "what": "실제 결제는 시뮬레이터에서 하지 않았다",
+      "result": "skip",
+      "locale": "ko",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "진행률 위젯",
+      "what": "홈 화면 위젯은 시험하지 않았다",
+      "result": "skip",
+      "locale": "ko",
+      "test": ""
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "Siri와 단축어",
+      "what": "설정의 안내 화면만 봤고 실제로 말하거나 실행하지 않았다",
+      "result": "skip",
+      "locale": "ko",
+      "test": ""
+    },
+    {
+      "area": "저장",
+      "feature": "iCloud 백업",
+      "what": "시뮬레이터에 iCloud 로그인이 없어 못 봤다",
+      "result": "skip",
+      "locale": "ko",
+      "test": ""
+    }
   ]
 }
