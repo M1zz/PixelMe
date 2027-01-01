@@ -20,8 +20,7 @@ extension HantamSpec {
         // 새 화면 짜임 — 켠 사람에게만 보인다(기본 꺼짐). 모두에게 낼 때 `.shipped` 로 옮기고 옛 화면을 지운다.
         .newDesign(),
 
-        // MARK: 만들고 있어요
-        .init(id: "gift", status: .building,
+        .init(id: "gift", status: .shipped("2.1.2"),
               title: NSLocalizedString("Gift Pro", comment: "Roadmap item: gift Pro"),
               detail: NSLocalizedString("You pay, and the person you choose gets Pro.", comment: "Roadmap item detail: gift Pro")),
 
@@ -59,7 +58,7 @@ extension HantamSpec {
         .init(id: "haptics", status: .planned,
               title: NSLocalizedString("Haptic feedback", comment: "Roadmap item: haptics"),
               detail: NSLocalizedString("Feel a light tap when you draw or finish something.", comment: "Roadmap item detail: haptics")),
-        .init(id: "rows", status: .building,
+        .init(id: "rows", status: .shipped("2026.52.1"),
               title: NSLocalizedString("Pattern progress", comment: "Roadmap item: count finished rows, in the app and a widget"),
               detail: NSLocalizedString("See how many rows you’ve finished and check one off without opening the app.", comment: "Roadmap item detail: row counter")),
         .init(id: "widgets", status: .planned,
@@ -71,7 +70,7 @@ extension HantamSpec {
         .init(id: "sync.icloud", status: .planned,
               title: NSLocalizedString("Sync across devices", comment: "Roadmap item: iCloud sync"),
               detail: NSLocalizedString("Your pixel art follows you to a new iPhone through iCloud.", comment: "Roadmap item detail: iCloud sync")),
-        .init(id: "backup", status: .planned,
+        .init(id: "backup", status: .shipped("2.1.3"),
               title: NSLocalizedString("Backup and export", comment: "Roadmap item: backup and export"),
               detail: NSLocalizedString("Save your work to a file and bring it back anytime.", comment: "Roadmap item detail: backup and export")),
         .init(id: "lock.faceid", status: .planned,

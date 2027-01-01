@@ -91,7 +91,7 @@ struct HantamApp: App {
             manager.importedAsepriteFrames = frames
             manager.shouldOpenPixelEditor = true
         } catch {
-            presentAlert(title: "Aseprite 가져오기 실패", message: error.localizedDescription)
+            presentAlert(title: NSLocalizedString("Aseprite 가져오기 실패", comment: ""), message: error.localizedDescription)
         }
     }
 }
@@ -144,7 +144,8 @@ private struct PlanMoments: ViewModifier {
 }
 
 // MARK: - Present an alert from anywhere in the app
-func presentAlert(title: String, message: String, primaryAction: UIAlertAction = .ok, secondaryAction: UIAlertAction? = nil) {
+/// 글은 부르는 쪽에서 번역해 넘긴다(`NSLocalizedString`) — 여기서는 받은 그대로 보인다.
+func presentAlert(title: String, message: String? = nil, primaryAction: UIAlertAction = .ok, secondaryAction: UIAlertAction? = nil) {
     let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
     alert.addAction(primaryAction)
     if let secondary = secondaryAction { alert.addAction(secondary) }
@@ -160,6 +161,6 @@ var rootController: UIViewController? {
 
 extension UIAlertAction {
     static var ok: UIAlertAction {
-        UIAlertAction(title: "OK", style: .cancel, handler: nil)
+        UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .cancel, handler: nil)
     }
 }

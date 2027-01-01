@@ -1468,16 +1468,14 @@ struct BatchProcessingView: View {
 
         manager.batchProcessor.processBatch(images: selectedImages, config: config) { results in
             isProcessing = false
-            presentAlert(
-                title: "Batch Complete",
-                message: "Processed \(results.filter { $0.success }.count) images successfully"
-            )
+            presentAlert(title: NSLocalizedString("Done", comment: ""),
+                         message: "\(results.filter { $0.success }.count) / \(results.count)")
         }
     }
 
     private func saveResults() {
-        manager.batchProcessor.saveAllToPhotos(results: manager.batchProcessor.results) { success, message in
-            presentAlert(title: success ? "Saved" : "Error", message: message)
+        manager.batchProcessor.saveAllToPhotos(results: manager.batchProcessor.results) { success, _ in
+            presentAlert(title: success ? NSLocalizedString("Done", comment: "") : NSLocalizedString("Error", comment: ""))
             if success {
                 presentationMode.wrappedValue.dismiss()
             }
@@ -1771,18 +1769,15 @@ struct ExportOptionsView: View {
                 isExporting = false
 
                 if success {
-                    presentAlert(
-                        title: "Exported",
-                        message: "Image exported as \(result.filename)"
-                    )
+                    presentAlert(title: NSLocalizedString("Done", comment: ""), message: result.filename)
                     presentationMode.wrappedValue.dismiss()
                 } else {
-                    presentAlert(title: "Error", message: "Failed to export image")
+                    presentAlert(title: NSLocalizedString("Error", comment: ""), message: NSLocalizedString("An unexpected error occurred. Please try again.", comment: ""))
                 }
             }
         } else {
             isExporting = false
-            presentAlert(title: "Error", message: "Failed to export image")
+            presentAlert(title: NSLocalizedString("Error", comment: ""), message: NSLocalizedString("An unexpected error occurred. Please try again.", comment: ""))
         }
     }
 }
@@ -2023,14 +2018,14 @@ struct GIFCreatorView: View {
             // Save GIF
             GIFCreator.saveGIFToPhotos(url: url) { success, error in
                 if success {
-                    presentAlert(title: "Success", message: "GIF saved to Photos")
+                    presentAlert(title: NSLocalizedString("Done", comment: ""), message: NSLocalizedString("GIF saved to Photos", comment: ""))
                     presentationMode.wrappedValue.dismiss()
                 } else {
-                    presentAlert(title: "Error", message: error?.localizedDescription ?? "Failed to save GIF")
+                    presentAlert(title: NSLocalizedString("Error", comment: ""), message: error?.localizedDescription ?? NSLocalizedString("An unexpected error occurred. Please try again.", comment: ""))
                 }
             }
         } else {
-            presentAlert(title: "Error", message: "Failed to create GIF")
+            presentAlert(title: NSLocalizedString("Error", comment: ""), message: NSLocalizedString("An unexpected error occurred. Please try again.", comment: ""))
         }
     }
 }
@@ -2287,7 +2282,7 @@ struct LayerEditorView: View {
     private func saveComposite() {
         if let finalImage = manager.layerManager.renderFinalImage() {
             manager.pixelatedImage = finalImage
-            presentAlert(title: "Success", message: "Layers merged successfully")
+            presentAlert(title: NSLocalizedString("Done", comment: ""))
             presentationMode.wrappedValue.dismiss()
         }
     }
@@ -2433,7 +2428,7 @@ struct TemplateGalleryView: View {
     // MARK: - Apply Template
     private func applyTemplate(_ template: Template) {
         guard let image = manager.selectedImage else {
-            presentAlert(title: "No Image", message: "Please select an image first")
+            presentAlert(title: NSLocalizedString("Choose a photo", comment: ""))
             return
         }
 
@@ -2455,7 +2450,7 @@ struct TemplateGalleryView: View {
             // Apply effect
             manager.applyPixelEffect(showFilterFlow: false)
 
-            presentAlert(title: "Template Applied", message: "Template '\(template.name)' has been applied")
+            presentAlert(title: NSLocalizedString("Done", comment: ""), message: template.name)
             presentationMode.wrappedValue.dismiss()
         }
     }
@@ -2621,8 +2616,8 @@ struct PhotoPreviewView: View {
                     showRemoveBackgroundResult = true
                 } else {
                     presentAlert(
-                        title: "Error",
-                        message: "Failed to remove background. This feature requires iOS 15 or later."
+                        title: NSLocalizedString("Couldn’t find a subject", comment: "Background removal failed title"),
+                        message: NSLocalizedString("Try a photo where the subject stands out from the background.", comment: "Background removal failed message")
                     )
                 }
             }

@@ -302,11 +302,7 @@ class LayerManager: ObservableObject {
 
             let width = UIScreen.main.bounds.width
             let currentCIImage = CIImage(cgImage: currentCGImage)
-            let filter = CIFilter(name: "CIPixellate")
-            filter?.setValue(currentCIImage, forKey: kCIInputImageKey)
-            filter?.setValue(width / CGFloat(pixelSize.count), forKey: kCIInputScaleKey)
-
-            guard let outputImage = filter?.outputImage else { return nil }
+            let outputImage = currentCIImage.pixellated(cell: width / CGFloat(pixelSize.count))
 
             let context = CIContext()
             if let cgimg = context.createCGImage(outputImage, from: outputImage.extent) {

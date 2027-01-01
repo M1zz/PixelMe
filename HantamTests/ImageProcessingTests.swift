@@ -31,6 +31,33 @@ final class ImageProcessingTests: XCTestCase {
         }
     }
 
+    // MARK: - 픽셀화
+
+    /// 칸마다 색이 다른 그림을 같은 칸으로 픽셀화하면 그대로여야 한다 — 반 칸 밀리거나 둘레에 투명이 섞이면 달라진다.
+    func testPixellateKeepsGridAndEdges() throws {
+        let cells = 8, cell = 10, side = cells * cell
+        let space = CGColorSpaceCreateDeviceRGB()
+        var source = [UInt8](repeating: 255, count: side * side * 4)
+        for y in 0..<side {
+            for x in 0..<side {
+                let i = (y * side + x) * 4
+                source[i] = UInt8(x / cell * 30)
+                source[i + 1] = UInt8(y / cell * 30)
+                source[i + 2] = 90
+            }
+        }
+        let image = CIImage(bitmapData: Data(source), bytesPerRow: side * 4,
+                            size: CGSize(width: side, height: side), format: .RGBA8, colorSpace: space)
+        let result = image.pixellated(cell: CGFloat(cell))
+        XCTAssertEqual(result.extent, image.extent, "크기가 바뀌면 둘레에 한 칸이 더 생긴다")
+
+        var output = [UInt8](repeating: 0, count: source.count)
+        CIContext(options: [.workingColorSpace: space])
+            .render(result, toBitmap: &output, rowBytes: side * 4, bounds: image.extent, format: .RGBA8, colorSpace: space)
+        let worst = zip(source, output).map { abs(Int($0) - Int($1)) }.max() ?? 255
+        XCTAssertLessThanOrEqual(worst, 3)
+    }
+
     // MARK: - Test 1: Color Reduction with valid image
 
     func testColorReductionWithValidImage() {

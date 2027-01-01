@@ -144,14 +144,9 @@ extension DataManager {
         // Use image width for accurate pixel scaling
         let imageWidth = CGFloat(currentCGImage.width)
         let currentCIImage = CIImage(cgImage: currentCGImage)
-        let filter = CIFilter(name: "CIPixellate")
-        filter?.setValue(currentCIImage, forKey: kCIInputImageKey)
         let pixelScale = imageWidth / gridSize
-        filter?.setValue(pixelScale, forKey: kCIInputScaleKey)
-        // Set center to half pixel size so grid aligns exactly with image edges
-        filter?.setValue(CIVector(x: pixelScale / 2, y: pixelScale / 2), forKey: kCIInputCenterKey)
         print("🎯 [DataManager] Image width: \(imageWidth), Grid: \(gridSize), Pixel scale: \(pixelScale)")
-        guard let outputImage = filter?.outputImage else { return }
+        let outputImage = currentCIImage.pixellated(cell: pixelScale)
 
         // Use the original image's color space to preserve colors
         let colorSpace = currentCGImage.colorSpace ?? CGColorSpaceCreateDeviceRGB()
@@ -529,9 +524,9 @@ extension DataManager {
     
     @objc func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
         if let errorMessage = error?.localizedDescription {
-            presentAlert(title: "Oops!", message: errorMessage, primaryAction: .ok)
+            presentAlert(title: NSLocalizedString("Error", comment: ""), message: errorMessage, primaryAction: .ok)
         } else {
-            presentAlert(title: "Image Saved", message: "Your image has been saved into the Photos app", primaryAction: .ok)
+            presentAlert(title: NSLocalizedString("Done", comment: ""), primaryAction: .ok)
             Task { @MainActor in ReviewManager.shared.trackCompletedAction() }
         }
     }
@@ -716,7 +711,8 @@ extension DataManager {
         BackgroundRemovalManager.removeBackgroundSmart(from: selectedImage) { [weak self] result in
             guard let self = self, let removedBgImage = result else {
                 self?.isBackgroundRemovalEnabled = false
-                presentAlert(title: "Error", message: "Failed to remove background. This feature requires iOS 15 or later.")
+                presentAlert(title: NSLocalizedString("Couldn’t find a subject", comment: "Background removal failed title"),
+                             message: NSLocalizedString("Try a photo where the subject stands out from the background.", comment: "Background removal failed message"))
                 return
             }
 
@@ -740,7 +736,7 @@ extension DataManager {
 
         guard let pngData = image.pngData() else {
             print("⚠️ [DataManager] Failed to convert watermark image to PNG data")
-            presentAlert(title: "Error", message: "Failed to process watermark image. Please try a different image.")
+            presentAlert(title: NSLocalizedString("Error", comment: ""), message: NSLocalizedString("An unexpected error occurred. Please try again.", comment: ""))
             return
         }
 
@@ -752,7 +748,7 @@ extension DataManager {
             print("✅ [DataManager] Custom watermark saved successfully to \(watermarkPath.path)")
         } catch {
             print("⚠️ [DataManager] Failed to save custom watermark: \(error.localizedDescription)")
-            presentAlert(title: "Save Error", message: "Failed to save watermark image: \(error.localizedDescription)")
+            presentAlert(title: NSLocalizedString("Error", comment: ""), message: error.localizedDescription)
         }
     }
 

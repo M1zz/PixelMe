@@ -6,6 +6,22 @@
 //
 
 import UIKit
+import CoreImage
+
+// MARK: - Pixelate
+extension CIImage {
+    /// 한 변이 `cell` 인 칸으로 픽셀화한다. 크기는 그대로다.
+    /// 칸은 왼쪽 아래 모서리에서 시작하고(기준점을 칸 가운데로 주면 반 칸 밀린다), 가장자리 칸에는 그림 밖의
+    /// 투명한 곳이 섞이지 않는다 — 둘 중 하나라도 어긋나면 둘레에 사진에 없던 회색 테두리가 선다.
+    func pixellated(cell: CGFloat) -> CIImage {
+        clampedToExtent()
+            .applyingFilter("CIPixellate", parameters: [
+                kCIInputScaleKey: cell,
+                kCIInputCenterKey: CIVector(x: extent.minX, y: extent.minY)
+            ])
+            .cropped(to: extent)
+    }
+}
 
 // MARK: - Crop the image to a square even if the user select a rectangular image
 extension UIImage {
