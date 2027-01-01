@@ -8,6 +8,8 @@ import LeeoKit
 
 enum HantamSpec: LeeoAppSpec {
     static let appName = "PixelMe"
+    /// 설정의 "친구에게 소개하기" 가 이 번호로 링크를 만든다 — 없으면 그 줄이 숨는다.
+    static let appStoreID: String? = "6449769987"
     static let developerEmail = "leeo@kakao.com"
     static let feedback = LeeoFeedbackConfig(containerIdentifier: "iCloud.com.Ysoup.FeedbackHub", appIdentifier: "com.leeo.PixelMe")
 
