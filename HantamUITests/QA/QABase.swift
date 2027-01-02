@@ -77,17 +77,27 @@ class QABase: XCTestCase {
         return n2.count >= 2 ? (n2[0], n2[1]) : nil
     }
 
-    /// 고를 사진의 순서. 앞쪽에는 다른 시험이 넣은 글자 그림이 있을 수 있어, 색이 많은 풍경 사진을 고른다.
+    /// 시뮬레이터에 처음부터 든 풍경 사진 여섯 장 가운데 고를 순서(최근 것부터 0~5).
     var photoIndex = 3
+
+    /// 사진 고르기 화면에서 풍경 사진을 찾는다. 다른 앱의 시험이 글자 그림을 얼마든지 넣을 수 있어
+    /// 자리가 아니라 찍은 해(2009 · 2011 · 2012 · 2018)로 찾고, 보일 때까지 내린다.
+    func samplePhoto(_ i: Int) -> XCUIElement {
+        let grid = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info")
+        XCTAssertTrue(grid.firstMatch.waitForExistence(timeout: 15), "사진 앨범이 열리지 않음")
+        sleep(1)
+        let photo = grid.matching(NSPredicate(format: "label MATCHES %@", ".*(2009|2011|2012|2018).*")).element(boundBy: i)
+        for _ in 0..<12 where !(photo.exists && photo.isHittable && photo.frame.midY < 800) { app.swipeUp(); sleep(1) }
+        XCTAssertTrue(photo.exists, "풍경 사진을 찾지 못함")
+        return photo
+    }
 
     /// 사진으로 도안 → 앨범에서 사진 고르기 → 도안 만들기 화면
     func openMakerWithFirstPhoto() {
         let card = app.buttons.element(boundBy: 1) // 설정 다음 큰 카드
         let photoCard = app.buttons.allElementsBoundByIndex.first { $0.frame.minY > 100 && $0.frame.minY < 160 && $0.frame.width > 300 } ?? card
         photoCard.tap()
-        let first = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: photoIndex)
-        XCTAssertTrue(first.waitForExistence(timeout: 15), "사진 앨범이 열리지 않음")
-        first.tap()
+        samplePhoto(photoIndex).tap()
         XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 20), "도안 만들기 화면이 뜨지 않음")
         sleep(2)
     }

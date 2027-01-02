@@ -53,7 +53,7 @@ final class QAPatternTests: QABase {
     /// 배경 지우기를 켜면 비즈 수가 줄어든다(주인공만 남음).
     /// 주인공이 없는 사진이면 앱이 알려 주므로, 주인공을 찾는 사진이 나올 때까지 차례로 고른다.
     func testRemoveBackgroundReducesBeads() throws {
-        for i in [3, 8, 7, 4, 5, 6] {
+        for i in 0..<6 {
             photoIndex = i
             openMakerWithFirstPhoto()
             let before = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'cm'")).firstMatch.label
@@ -84,12 +84,13 @@ final class QAPatternTests: QABase {
         createPattern()
         let seg = app.buttons.allElementsBoundByIndex.filter { $0.frame.height == 32 && $0.frame.width > 120 && $0.frame.width < 140 }
         XCTAssertEqual(seg.count, 3, "보기 칸이 셋이 아니다")
-        let img = app.images.allElementsBoundByIndex.first { $0.frame.width > 300 && $0.frame.height > 300 }!
+        // 가로 사진이면 도안 판이 낮다(29×19 → 약 250pt)
+        guard let img = app.images.allElementsBoundByIndex.first(where: { $0.isHittable && $0.frame.width > 300 && $0.frame.height > 200 }) else { return XCTFail("도안 그림을 찾지 못함") }
         var pics: [Data] = [img.screenshot().pngRepresentation]
         for i in [1, 2] {
             seg[i].tap(); sleep(2)
             XCTAssertTrue(seg[i].isSelected, "보기 \(i) 가 선택되지 않음")
-            pics.append(img.screenshot().pngRepresentation)
+            pics.append(img.screenshot().pngRepresentation); shot("view-\(i)")
         }
         XCTAssertNotEqual(pics[0], pics[1], "색상 보기로 바꿔도 그림이 같다")
         XCTAssertNotEqual(pics[1], pics[2], "기호 보기로 바꿔도 그림이 같다")

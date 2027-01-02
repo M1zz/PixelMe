@@ -1,41 +1,12 @@
 {
-  "date": "2027-01-01",
-  "commit": "1c8dba7",
-  "verdict": "needs-human",
-  "passed": 36,
-  "failed": 4,
-  "bugs": [
-    {
-      "id": "pixelate-gray-border",
-      "title": "픽셀화한 그림 둘레에 사진에 없던 회색 테두리가 생긴다",
-      "severity": "medium",
-      "locale": "ko",
-      "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder"
-    },
-    {
-      "id": "no-tell-a-friend",
-      "title": "설정에 친구에게 앱을 소개하는 줄이 없다(2026.52.1 릴리즈 노트의 약속)",
-      "severity": "medium",
-      "locale": "ko",
-      "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend"
-    },
-    {
-      "id": "roadmap-lists-released",
-      "title": "앞으로 만들 기능에 이미 나온 기능이 아직 안 나온 것으로 적혀 있다",
-      "severity": "low",
-      "locale": "ko",
-      "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing"
-    },
-    {
-      "id": "alert-ok-untranslated",
-      "title": "한국어 화면의 \"주인공을 찾지 못했어요\" 알림 단추가 OK 로 나온다",
-      "severity": "low",
-      "locale": "ko",
-      "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean"
-    }
-  ],
+  "date": "2027-01-02",
+  "commit": "03e1b87",
+  "verdict": "pass",
+  "passed": 40,
+  "failed": 0,
+  "bugs": [],
   "notChecked": [
-    "배경 지우기: 시뮬레이터에서는 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다(지난번 실기기에서는 통과)",
+    "배경 지우기: 시뮬레이터에서는 풍경 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다",
     "구매 목록 복사: 눌러도 꺼지지 않는 것까지만 봤고, 복사된 내용은 시험이 읽을 수 없다",
     "결제와 Plus · Pro 기능: 실제 결제는 시뮬레이터에서 하지 않았다",
     "진행률 위젯: 홈 화면 위젯은 시험하지 않았다",
@@ -43,7 +14,9 @@
     "iCloud 백업: 시뮬레이터에 iCloud 로그인이 없어 못 봤다",
     "나머지 23개 언어와 아랍어 오른쪽에서 왼쪽 배치",
     "십자수 10칸마다 굵은 선과 보드 경계선",
-    "픽셀 아트 저장 · 공유 · .ase 가져오기와 내보내기, 유료 팔레트 · 필터"
+    "픽셀 아트 저장 · 공유 · .ase 가져오기와 내보내기, 유료 팔레트 · 필터",
+    "친구에게 소개하기: 줄이 있는 것만 봤고 눌러 보지 않았다",
+    "새 시험 쓰기와 새 문제 찾기: 좁힌 재검사라 다음 정기 검사로 미뤘다"
   ],
   "suspects": [
     {
@@ -73,6 +46,27 @@
       "severity": "low",
       "locale": "ko",
       "test": "HantamUITests/QAMoreTests/testMoreSettingsRows"
+    },
+    {
+      "id": "default-size-unmarked",
+      "title": "사진을 픽셀화한 직후 크기 목록에 고른 표시가 없다(8x8 을 누르면 표시가 생김)",
+      "severity": "low",
+      "locale": "ko",
+      "test": "HantamUITests/QAMoreTests/testRecordPixelateEdges"
+    },
+    {
+      "id": "en-apps-row-truncated",
+      "title": "영어 설정의 Apps that work together 설명이 Quick P… 로 잘린다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "HantamUITests/QALocaleEnTests/testEnglishTour"
+    },
+    {
+      "id": "en-onboarding-title-edge",
+      "title": "영어 첫 안내 2장의 제목이 화면 양옆 가장자리에 거의 닿는다(잘리지는 않음)",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "HantamUITests/QALocaleEnTests/testEnglishTour"
     }
   ],
   "device": "iPhone 16 Plus 시뮬레이터 (iOS 27.0)",
@@ -80,32 +74,7 @@
     "ko",
     "en-US"
   ],
-  "failures": [
-    {
-      "feature": "사진 픽셀화",
-      "what": "사진을 픽셀화했더니 그림 둘레 한 칸이 회색 테두리로 나왔다",
-      "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder",
-      "locale": "ko"
-    },
-    {
-      "feature": "친구에게 앱 소개",
-      "what": "설정을 끝까지 내려 봤지만 친구에게 소개하는 줄이 없었다",
-      "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend",
-      "locale": "ko"
-    },
-    {
-      "feature": "앞으로 만들 기능",
-      "what": "이미 쓸 수 있는 선물하기 · 도안 진행률 · 백업이 만들고 있는 것 · 다음에 만들 것으로 나왔다",
-      "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing",
-      "locale": "ko"
-    },
-    {
-      "feature": "배경 지우기 알림",
-      "what": "배경 지우기를 켰더니 한국어 알림에 영어 단추 OK 가 나왔다",
-      "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean",
-      "locale": "ko"
-    }
-  ],
+  "failures": [],
   "checks": [
     {
       "area": "핵심 기능",
@@ -270,7 +239,7 @@
     {
       "area": "저장",
       "feature": "도안 이름 바꾸기",
-      "what": "한글 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다(지난번 실패)",
+      "what": "한글 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다",
       "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAPersistenceTests/testRenameSurvivesRelaunch"
@@ -278,7 +247,7 @@
     {
       "area": "저장",
       "feature": "도안 이름 바꾸기",
-      "what": "영문 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다(지난번 실패)",
+      "what": "영문 이름을 넣고 저장을 누르니 창이 닫히고 다시 켠 뒤에도 그 이름이었다",
       "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAPersistenceTests/testRenameLatinSurvivesRelaunch"
@@ -398,39 +367,39 @@
     {
       "area": "핵심 기능",
       "feature": "사진 픽셀화",
-      "what": "사진을 픽셀화했더니 그림 둘레 한 칸이 회색 테두리로 나왔다",
-      "result": "fail",
+      "what": "사진을 픽셀화하니 그림이 둘레까지 사진으로 가득 차고 회색 테두리가 없었다(지난번 실패)",
+      "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAMoreTests/testPixelateHasNoBorder"
     },
     {
       "area": "핵심 기능",
       "feature": "친구에게 앱 소개",
-      "what": "설정을 끝까지 내려 봤지만 친구에게 소개하는 줄이 없었다",
-      "result": "fail",
+      "what": "설정을 내리니 친구에게 소개하기 줄이 보였다. 누르지는 않았다(지난번 실패)",
+      "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAMoreTests/testSettingsHasTellAFriend"
     },
     {
       "area": "핵심 기능",
       "feature": "앞으로 만들 기능",
-      "what": "이미 쓸 수 있는 선물하기 · 도안 진행률 · 백업이 만들고 있는 것 · 다음에 만들 것으로 나왔다",
-      "result": "fail",
+      "what": "선물하기 · 도안 진행률 · 백업이 최근에 나왔어요 아래로 옮겨져 있었다(지난번 실패)",
+      "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAMoreTests/testRoadmapDoesNotListReleasedFeaturesAsComing"
     },
     {
       "area": "다국어",
       "feature": "배경 지우기 알림",
-      "what": "배경 지우기를 켰더니 한국어 알림에 영어 단추 OK 가 나왔다",
-      "result": "fail",
+      "what": "주인공을 못 찾은 사진에서 배경 지우기를 켜니 알림 단추가 확인으로 나왔다(지난번 실패)",
+      "result": "pass",
       "locale": "ko",
       "test": "HantamUITests/QAMoreTests/testNoSubjectAlertButtonIsKorean"
     },
     {
       "area": "핵심 기능",
       "feature": "배경 지우기",
-      "what": "시뮬레이터에서는 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다(지난번 실기기에서는 통과)",
+      "what": "시뮬레이터에서는 풍경 사진 여섯 장 모두 주인공을 찾지 못해 결과를 못 봤다",
       "result": "skip",
       "locale": "ko",
       "test": "HantamUITests/QAPatternTests/testRemoveBackgroundReducesBeads"

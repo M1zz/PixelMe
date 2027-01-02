@@ -168,7 +168,7 @@ final class QAMoreTests: QABase {
         if app.alerts.count > 0 { app.alerts.buttons.firstMatch.tap(); sleep(1) }
         goHome(); deleteAllPatterns()
         open()
-        let item = app.buttons.matching(NSPredicate(format: "label CONTAINS '2026.53.1'")).firstMatch
+        let item = app.buttons.matching(NSPredicate(format: "label MATCHES '.*20[0-9]{2}\\.[0-9]+\\.[0-9]+.*'")).firstMatch
         XCTAssertTrue(item.exists, "백업 목록이 비어 있다"); item.tap(); sleep(2); record("backup-2")
         let yes = app.alerts.buttons.allElementsBoundByIndex.last ?? app.sheets.buttons.firstMatch
         if yes.exists { yes.tap() } else { app.buttons.matching(NSPredicate(format: "label CONTAINS '되살리' OR label CONTAINS '복원하'")).firstMatch.tap() }
@@ -220,7 +220,7 @@ final class QAMoreTests: QABase {
     func testRecordPixelate() {
         continueAfterFailure = true
         launch(); tile(0).tap()
-        let p = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: photoIndex)
+        let p = samplePhoto(photoIndex)
         XCTAssertTrue(p.waitForExistence(timeout: 15)); p.tap(); sleep(3); record("px-crop")
         at(405, 860).tap(); sleep(5); record("px-main")
         app.swipeUp(); sleep(1); record("px-main-2")
@@ -229,7 +229,7 @@ final class QAMoreTests: QABase {
     /// 사진 픽셀화: '픽셀화' 를 누르면 픽셀 그림이 나오고, 거기서 보이는 팔레트 · 필터를 기록한다.
     func testPixelateMakesPixelArt() {
         launch(); tile(0).tap()
-        let p = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: photoIndex)
+        let p = samplePhoto(photoIndex)
         XCTAssertTrue(p.waitForExistence(timeout: 15)); p.tap(); sleep(3)
         at(385, 860).tap(); sleep(4)
         let go = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '픽셀화'")).firstMatch
@@ -279,18 +279,24 @@ final class QAMoreTests: QABase {
         launch(); settingsButton.tap(); sleep(2); app.swipeUp(); sleep(1); app.buttons["앞으로 만들 기능"].tap(); sleep(3)
         record("roadmap")
         XCTAssertTrue(app.staticTexts["만들고 있어요"].exists, "앞으로 만들 기능 화면이 뜨지 않음")
-        let releasedY = app.staticTexts["최근에 나왔어요"].firstMatch.frame.minY
-        let coming = ["도안 진행률", "Pro 선물하기", "백업과 내보내기"].filter {
-            let t = app.staticTexts[$0].firstMatch
-            return t.exists && t.frame.minY < releasedY
+        // 목록이 길어 '최근에 나왔어요' 는 내려야 나온다. 그 제목이 나올 때까지 내리며 그 위에 있던 이름을 모은다
+        let names = ["도안 진행률", "Pro 선물하기", "백업과 내보내기"]
+        var coming = Set<String>()
+        let released = app.staticTexts["최근에 나왔어요"].firstMatch
+        for i in 0..<8 {
+            let releasedY = released.exists ? released.frame.minY : .infinity
+            for n in names { let t = app.staticTexts[n].firstMatch; if t.exists && t.frame.minY < releasedY { coming.insert(n) } }
+            if released.exists { break }
+            app.swipeUp(velocity: .slow); sleep(1); record("roadmap-\(i + 2)")
         }
+        XCTAssertTrue(released.exists, "'최근에 나왔어요' 를 찾지 못해 견줄 수 없다")
         XCTAssertTrue(coming.isEmpty, "이미 나온 기능이 앞으로 만들 것으로 적혀 있다: \(coming)")
     }
 
     /// 픽셀화 결과는 사진으로 가득 차야 한다: 위 · 아래 · 왼쪽 · 오른쪽 가장자리 칸이 모두 같은 회색이면 사진에 없던 테두리다.
     func testPixelateHasNoBorder() {
         launch(); tile(0).tap()
-        let p = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: 4)   // 폭포: 위는 하늘, 아래는 풀
+        let p = samplePhoto(1)   // 폭포: 위는 하늘, 아래는 풀
         XCTAssertTrue(p.waitForExistence(timeout: 15)); p.tap(); sleep(3)
         at(385, 860).tap(); sleep(4)
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH '픽셀화'")).firstMatch.tap(); sleep(6)
@@ -305,7 +311,7 @@ final class QAMoreTests: QABase {
     /// 크기 · 필터를 바꿔 가며 픽셀화 결과의 가장자리를 기록한다.
     func testRecordPixelateEdges() {
         launch(); tile(0).tap()
-        let p = app.descendants(matching: .any).matching(identifier: "PXGGridLayout-Info").element(boundBy: 4)
+        let p = samplePhoto(1)
         XCTAssertTrue(p.waitForExistence(timeout: 15)); p.tap(); sleep(3)
         at(385, 860).tap(); sleep(4); record("edge-source")
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH '픽셀화'")).firstMatch.tap(); sleep(6); record("edge-16")
